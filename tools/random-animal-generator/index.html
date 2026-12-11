@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولد تصادفی حیوانات | محمدمهدی نائیجی</title>
+<meta name="description" content="یک ابزار خلاقانه برای ترکیب تصادفی ۱۱ ویژگی جانوری و ساخت ایده‌های تازه برای طراحی موجودات خیالی.">
+<meta name="author" content="محمدمهدی نائیجی">
+<meta name="theme-color" content="#0a0c0f">
+<script src="/js/safari-svg-fix.js" defer></script>
+<style>
+       @font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Thin.woff2") format("woff2");
+    font-weight:100;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Light.woff2") format("woff2");
+    font-weight:300;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Regular.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Medium.woff2") format("woff2");
+    font-weight:500;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-SemiBold.woff2") format("woff2");
+    font-weight:600;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Bold.woff2") format("woff2");
+    font-weight:700;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-ExtraBold.woff2") format("woff2");
+    font-weight:800;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Black.woff2") format("woff2");
+    font-weight:900;
+    font-style:normal;
+    font-display:swap;
+}
+        :root{
+            --bg:#0a0c0f;
+            --surface:#111419;
+            --surface-2:#171b21;
+            --text:#f7f8fa;
+            --muted:#9ba3af;
+            --line:rgba(255,255,255,.09);
+            --accent:#10b981;
+            --accent-2:#10b981;
+            --shadow:0 24px 70px rgba(0,0,0,.35);
+            --radius:24px;
+            --nav-h:76px;
+        }
+
+        body.light{
+            --bg:#f5f6f8;
+            --surface:#fff;
+            --surface-2:#eef1f5;
+            --text:#101216;
+            --muted:#626b78;
+            --line:rgba(10,15,25,.1);
+            --shadow:0 24px 70px rgba(25,35,50,.12);
+        }
+
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            margin:0;
+            background:
+                radial-gradient(circle at 80% 8%,rgba(16,185,129,.12),transparent 28rem),
+                radial-gradient(circle at 10% 35%,rgba(16,185,129,.06),transparent 25rem),
+                var(--bg);
+            color:var(--text);
+            font-family:Peyda,sans-serif;
+            transition:background .35s,color .35s;
+            overflow-x:hidden;
+        }
+        a{color:inherit}
+        button{font:inherit}
+        ::selection{background:var(--accent);color:#fff}
+
+        .progress{
+            position:fixed;top:0;right:0;left:0;height:3px;z-index:5000;
+            transform-origin:right center;transform:scaleX(0);
+            background:linear-gradient(90deg,var(--accent-2),var(--accent));
+        }
+
+        /* Navigation */
+        .site-nav{
+            position:fixed;top:14px;right:18px;left:18px;z-index:3000;
+            height:var(--nav-h);border:1px solid var(--line);
+            background:rgba(10,12,15,.72);backdrop-filter:blur(22px);
+            -webkit-backdrop-filter:blur(22px);border-radius:22px;
+            box-shadow:0 10px 40px rgba(0,0,0,.18);
+        }
+        body.light .site-nav{background:rgba(255,255,255,.78)}
+        .nav-inner{height:100%;display:flex;align-items:center;gap:14px;padding:10px 14px}
+        .brand{
+            display:flex;align-items:center;gap:11px;text-decoration:none;min-width:210px;
+        }
+        .brand-mark{
+            width:45px;height:45px;border-radius:14px;display:grid;place-items:center;
+            background:linear-gradient(145deg,var(--accent),#0b6346);
+            color:#fff;font-weight:900;font-size:17px;box-shadow:0 10px 25px rgba(16,185,129,.2)
+        }
+        .favicon-mark{padding:0;overflow:hidden;background:transparent;border:0}
+         .favicon-mark img{width:100%;height:100%;display:block;object-fit:contain}
+         .brand-copy{display:flex;flex-direction:column;line-height:1.1}
+        .brand-copy strong{font-size:15px}
+        .brand-copy span{font-size:11px;color:var(--muted);margin-top:5px}
+        .nav-links{display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
+        .nav-links a{
+            text-decoration:none;padding:10px 12px;border-radius:12px;font-size:13px;
+            color:var(--muted);transition:.25s
+        }
+        .nav-links a:hover,.nav-links a.active{background:var(--surface-2);color:var(--text)}
+        .lang-toggle{
+            display:flex;align-items:center;gap:4px;direction:ltr;
+            white-space:nowrap;margin-inline:4px;
+        }
+        .lang-toggle button{
+            appearance:none;border:0;background:transparent;color:var(--muted);
+            padding:7px 5px;cursor:pointer;display:flex;align-items:center;gap:4px;
+            font-size:11px;font-weight:500;opacity:.72;transition:.2s;
+        }
+        .lang-toggle button.active{color:var(--text);font-weight:700;opacity:1}
+        .lang-toggle button:hover{color:var(--text);transform:translateY(-1px)}
+        .lang-toggle button img{
+            width:21px;height:16px;object-fit:cover;border-radius:2px;
+        }
+        .lang-toggle > span{color:var(--muted);opacity:.45;font-size:11px}
+        .nav-actions{display:flex;align-items:center;gap:8px}
+        .icon-btn,.menu-btn{
+            width:44px;height:44px;border:1px solid var(--line);border-radius:13px;
+            background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;
+            transition:.25s
+        }
+        .icon-btn:hover,.menu-btn:hover{transform:translateY(-2px);border-color:rgba(16,185,129,.5)}
+        body.light .icon-btn{background:#10b981;border-color:#10b981;color:#fff}
+        body.light .icon-btn:hover{background:#0b6346;border-color:#0b6346}
+        .icon-btn img{width:20px;height:20px}
+        .menu-btn{display:none}
+
+        /* Hero */
+        main{padding-top:calc(var(--nav-h) + 40px)}
+        .hero{
+            width:min(1180px,calc(100% - 40px));margin:auto;min-height:650px;
+            display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:50px;
+            padding:80px 0 90px;position:relative;
+        }
+        .hero::before{
+            content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+            border:1px solid var(--line);right:22%;top:18%;pointer-events:none
+        }
+        .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent-2);font-size:13px;font-weight:600}
+        .eyebrow i{width:35px;height:1px;background:var(--accent);display:block}
+        .hero h1{
+            font-size:clamp(3rem,7vw,6.8rem);line-height:.94;letter-spacing:-.055em;
+            margin:22px 0 18px;font-weight:900;max-width:850px
+        }
+        .hero h1 span{color:var(--text);-webkit-text-stroke:0;opacity:1}
+        .hero-role{font-size:clamp(1.1rem,2vw,1.55rem);color:var(--muted);margin:0 0 24px;font-weight:300}
+        .hero-bio{max-width:680px;color:var(--muted);font-size:16px;line-height:2;text-align:justify}
+        .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+        .btn{
+            min-height:48px;padding:0 21px;border-radius:14px;text-decoration:none;
+            display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);
+            transition:.25s;font-weight:600;font-size:14px
+        }
+        .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 12px 30px rgba(16,185,129,.2)}
+        .btn.primary:hover{transform:translateY(-3px);background:#0b6346;border-color:#0b6346;filter:none}
+        .btn.ghost:hover{background:var(--surface-2);transform:translateY(-3px)}
+        .hero-visual{display:flex;justify-content:center;position:relative}
+        .portrait-wrap{position:relative;width:min(360px,75vw);aspect-ratio:4/5}
+        .portrait-wrap::before{
+            content:"";position:absolute;inset:-18px;border:1px solid var(--line);
+            border-radius:36px;transform:rotate(5deg)
+        }
+        .portrait-wrap::after{
+            content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:30px;
+            background:var(--accent);opacity:.12;z-index:-1
+        }
+        .portrait{
+            width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;
+            box-shadow:var(--shadow)
+        }
+        .floating-tag{
+            position:absolute;bottom:20px;right:-25px;padding:12px 16px;border:1px solid var(--line);
+            border-radius:16px;background:rgba(17,20,25,.82);backdrop-filter:blur(14px);
+            font-size:12px;color:var(--text)
+        }
+        body.light .floating-tag{background:rgba(255,255,255,.88)}
+
+        /* Stats */
+        .stats{width:min(1180px,calc(100% - 40px));margin:0 auto 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+        .stat{padding:23px;border:1px solid var(--line);background:var(--surface);border-radius:18px}
+        .stat strong{font-size:28px;font-weight:800;display:block}
+        .stat span{font-size:12px;color:var(--muted)}
+
+        /* Work */
+        .work{width:min(1180px,calc(100% - 40px));margin:auto;padding-bottom:100px}
+        .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+        .section-kicker{color:var(--accent-2);font-size:12px;font-weight:700}
+        .section-title{font-size:clamp(2rem,4vw,3.3rem);margin:5px 0 0;font-weight:900;letter-spacing:-.04em}
+        .section-desc{color:var(--muted);font-size:13px;max-width:430px;line-height:1.9}
+        .toolbar{
+            display:flex;align-items:center;justify-content:space-between;gap:15px;
+            padding:10px;border:1px solid var(--line);background:var(--surface);
+            border-radius:18px;margin-bottom:18px;position:sticky;top:105px;z-index:20
+        }
+        .filters{display:flex;gap:6px;flex-wrap:wrap}
+        .filter{
+            border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:11px;
+            cursor:pointer;font-size:12px;transition:.2s
+        }
+        .filter:hover,.filter.active{background:var(--surface-2);color:var(--text)}
+        .search{
+            width:210px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);
+            outline:0;border-radius:11px;padding:10px 12px;font-size:12px
+        }
+        .search:focus{border-color:rgba(16,185,129,.6)}
+
+        .gallery{
+            display:grid;grid-template-columns:repeat(12,1fr);gap:14px;
+        }
+        .project-card{
+            grid-column:span 3;min-height:330px;position:relative;overflow:hidden;
+            border-radius:22px;border:1px solid var(--line);background:var(--surface);
+            text-decoration:none;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s;
+        }
+        .project-card:nth-child(1),.project-card:nth-child(4){grid-column:span 3}
+        .project-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(16,185,129,.45)}
+        .project-card img{
+            width:100%;height:100%;min-height:330px;object-fit:cover;display:block;
+            transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s
+        }
+        .project-card:hover img{transform:scale(1.055);filter:saturate(1.08)}
+        .project-card::after{
+            content:"";position:absolute;inset:0;
+            background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.08) 65%,transparent);
+            z-index:1
+        }
+        .card-info{position:absolute;right:20px;left:20px;bottom:18px;z-index:2;color:#fff}
+        .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+        .card-index{font-size:10px;opacity:.7;direction:ltr}
+        .card-category{font-size:10px;padding:4px 8px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(0,0,0,.15)}
+        .card-title{font-size:20px;font-weight:800;display:block}
+        .card-subtitle{font-size:11px;opacity:.72;display:block;margin-top:4px}
+        .card-arrow{
+            position:absolute;top:18px;left:18px;z-index:3;width:38px;height:38px;border-radius:50%;
+            display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);
+            color:#fff;font-size:17px;transition:.3s
+        }
+        .project-card:hover .card-arrow{transform:translate(-3px,3px);background:#0b6346;border-color:#0b6346}
+        .project-card.is-hidden{display:none}
+        .empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);display:none}
+
+        /* Contact */
+.contact-section{
+    width:min(1180px,calc(100% - 40px));
+    margin:0 auto 70px
+}
+
+.contact-box{
+    border:1px solid var(--line);
+    border-radius:28px;
+    background:
+        linear-gradient(135deg,rgba(16,185,129,.13),transparent 55%),
+        var(--surface);
+    padding:45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px
+}
+
+.contact-box h2{
+    font-size:clamp(1.8rem,4vw,3.4rem);
+    margin:0 0 10px;
+    font-weight:900
+}
+
+.contact-box p{
+    margin:0;
+    color:var(--muted);
+    font-size:13px
+}
+
+.socials{
+    display:flex;
+    gap:8px
+}
+
+.socials a{
+    width:48px;
+    height:48px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:var(--surface-2);
+    display:grid;
+    place-items:center;
+    transition:.25s
+}
+
+body.light .socials a{
+    background:#10b981;
+    border-color:#10b981;
+    color:#fff
+}
+
+body.light .socials a:hover{
+    transform:translateY(-4px);
+    background:#0b6346;
+    border-color:#0b6346
+}
+
+.socials img{
+    width:22px;
+    height:22px
+}
+
+.contact-fab{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    z-index:2000;
+    width:54px;
+    height:54px;
+    border:0;
+    border-radius:18px;
+    background:var(--accent);
+    display:grid;
+    place-items:center;
+    box-shadow:0 15px 35px rgba(16,185,129,.3);
+    cursor:pointer;
+    transition:.25s
+}
+
+.contact-fab:hover{
+    transform:translateY(-4px) rotate(-4deg)
+}
+
+.contact-fab img{
+    width:23px;
+    filter:brightness(0) invert(1)
+}
+
+.contact-menu{
+    position:fixed;
+    bottom:88px;
+    right:22px;
+    z-index:1999;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(12px);
+    transition:.25s
+}
+
+.contact-menu.open{
+    opacity:1;
+    pointer-events:auto;
+    transform:none
+}
+
+.contact-menu a{
+    width:48px;
+    height:48px;
+    border-radius:15px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    display:grid;
+    place-items:center;
+    box-shadow:var(--shadow)
+}
+
+body.light .contact-menu a{
+    background:#10b981;
+    border-color:#10b981;
+    color:#fff
+}
+
+body.light .contact-menu a:hover{
+    background:#0b6346;
+    border-color:#0b6346;
+    color:#fff
+}
+
+.contact-menu img{
+    width:22px;
+    height:22px
+}
+
+        
+
+        footer{width:min(1180px,calc(100% - 40px));margin:auto;padding:25px 0 45px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}
+         .footer-socials{display:flex;align-items:center;gap:7px}
+         .footer-socials a{width:34px;height:34px;border-radius:10px;background:#10b981;border:1px solid #10b981;display:grid;place-items:center;transition:.25s}
+         .footer-socials a:hover{background:#0b6346;border-color:#0b6346;transform:translateY(-3px)}
+         .footer-socials img{width:16px;height:16px;filter:brightness(0) invert(1)}
+
+        .contact-fab{
+            position:fixed;bottom:22px;right:22px;z-index:2000;width:54px;height:54px;border:0;border-radius:18px;
+            background:var(--accent);display:grid;place-items:center;box-shadow:0 15px 35px rgba(16,185,129,.3);cursor:pointer;transition:.25s
+        }
+        .contact-fab:hover{transform:translateY(-4px) rotate(-4deg)}
+        .contact-fab img{width:23px;filter:brightness(0) invert(1)}
+        .contact-menu{
+            position:fixed;bottom:88px;right:22px;z-index:1999;display:flex;flex-direction:column;gap:8px;
+            opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s
+        }
+        .contact-menu.open{opacity:1;pointer-events:auto;transform:none}
+        .contact-menu a{
+            width:48px;height:48px;border-radius:15px;background:var(--surface);border:1px solid var(--line);
+            display:grid;place-items:center;box-shadow:var(--shadow)
+        }
+        body.light .contact-menu a{background:#10b981;border-color:#10b981;color:#fff}
+        body.light .contact-menu a:hover{background:#0b6346;border-color:#0b6346;color:#fff}
+        .contact-menu img{width:22px;height:22px}
+
+        .toast{
+            position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);z-index:6000;
+            padding:11px 17px;border:1px solid var(--line);border-radius:13px;background:var(--surface);
+            box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;font-size:12px
+        }
+        .toast.show{opacity:1;transform:translate(-50%,0)}
+
+        @media(max-width:900px){
+            .nav-links{display:none}
+            .menu-btn{display:grid}
+            .brand{min-width:0}
+            .brand-copy span{display:none}
+            .hero{grid-template-columns:1fr;min-height:auto;padding-top:70px;text-align:center}
+            .hero-copy{display:flex;flex-direction:column;align-items:center}
+            .hero h1{font-size:clamp(3.2rem,13vw,5.5rem)}
+            .hero-bio{text-align:center}
+            .hero-visual{order:-1}
+            .portrait-wrap{width:230px}
+            .stats{margin-bottom:60px}
+            .project-card{grid-column:span 6!important}
+            .toolbar{top:90px;align-items:stretch;flex-direction:column}
+            .search{width:100%}
+            .filters{overflow:auto;flex-wrap:nowrap}
+            .filter{white-space:nowrap}
+        }
+
+        @media(max-width:600px){
+            :root{--nav-h:64px}
+            .site-nav{top:9px;right:9px;left:9px;height:64px;border-radius:18px}
+            .nav-inner{padding:8px 10px}
+            .brand-mark{width:40px;height:40px;border-radius:12px}
+            .brand-copy strong{font-size:13px}
+            .lang-toggle button{padding:6px 3px;font-size:10px}
+            .lang-toggle button img{width:19px;height:14px}
+            .icon-btn,.menu-btn{width:40px;height:40px}
+            main{padding-top:calc(var(--nav-h) + 20px)}
+            .hero{width:min(100% - 28px,1180px);padding:55px 0 65px}
+            .hero h1{margin-top:17px}
+            .hero-bio{font-size:14px;line-height:1.9}
+            .hero-actions{justify-content:center}
+            .stats{width:calc(100% - 28px);grid-template-columns:1fr;margin-bottom:50px}
+            .stat{padding:17px}
+            .work,.contact-section,footer{width:calc(100% - 28px)}
+            .section-head{display:block}
+            .section-desc{margin-top:12px}
+            .gallery{gap:10px}
+            .project-card{grid-column:span 12!important;min-height:380px}
+            .project-card img{min-height:380px}
+            .contact-box{padding:28px 22px;display:block}
+            .socials{margin-top:22px}
+            footer{display:block}
+            footer span{display:block;margin-top:8px}
+            .contact-fab{
+                right:14px;
+                bottom:14px
+            }
+
+            .contact-menu{
+                right:14px;
+                bottom:80px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+        }
+    
+
+.about-page{padding-top:calc(var(--nav-h) + 40px)}
+.about-header{width:min(1180px,calc(100% - 40px));margin:0 auto 55px;padding:55px 0 10px}
+.about-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.about-title{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.95;margin:10px 0 12px;font-weight:900;letter-spacing:-.055em}
+.about-subtitle{margin:0;color:var(--muted);font-size:16px}
+.about-gallery{width:min(1000px,calc(100% - 40px));margin:0 auto 80px;display:flex;flex-direction:column;gap:18px}
+.about-frame{width:100%;aspect-ratio:297/210;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.about-frame:hover{transform:translateY(-5px)}
+.about-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.next-page{width:min(1180px,calc(100% - 40px));margin:0 auto 70px;display:flex;justify-content:flex-end}
+.next-page a{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-decoration:none;transition:.25s}
+.next-page a:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.5);background:var(--surface-2)}
+@media(max-width:600px){
+ .about-page{padding-top:calc(var(--nav-h) + 20px)}
+ .about-header,.about-gallery,.next-page,.contact-section,footer{width:calc(100% - 28px)}
+ .about-header{padding:45px 0 5px;margin-bottom:35px}
+ .about-gallery{gap:10px}
+ .about-frame{border-radius:16px}
+}
+@media(max-width:900px){
+ .nav-links.mobile-open{
+   display:flex;position:absolute;top:calc(100% + 8px);right:0;left:0;
+   flex-direction:column;align-items:stretch;padding:10px;
+   border:1px solid var(--line);border-radius:18px;background:var(--surface);
+   box-shadow:var(--shadow);z-index:20
+ }
+ .nav-links.mobile-open a{text-align:center}
+}
+
+/* Caravan page — same visual system as About Me */
+.about-page{padding-top:calc(var(--nav-h) + 40px)}
+.about-header{width:min(1180px,calc(100% - 40px));margin:0 auto 55px;padding:55px 0 10px;text-align:right}
+.about-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.about-title{font-size:clamp(2.5rem,6vw,5.4rem);line-height:1.05;margin:10px 0 12px;font-weight:900;letter-spacing:-.055em}
+.about-subtitle{margin:0;color:var(--muted);font-size:16px}
+.about-gallery{width:min(1000px,calc(100% - 40px));margin:0 auto 80px;display:flex;flex-direction:column;gap:18px}
+.about-frame{width:100%;aspect-ratio:297/210;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.about-frame:hover{transform:translateY(-5px)}
+.about-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.next-page{width:min(1180px,calc(100% - 40px));margin:0 auto 70px;display:flex;justify-content:flex-end}
+.next-page a{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-decoration:none;transition:.25s}
+.next-page a:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.5);background:var(--surface-2)}
+@media(max-width:600px){.about-page{padding-top:calc(var(--nav-h) + 20px)}.about-header,.about-gallery,.next-page,.contact-section,footer{width:calc(100% - 28px)}.about-header{padding:45px 0 5px;margin-bottom:35px}.about-title{font-size:clamp(2.4rem,12vw,4rem)}.about-gallery{gap:10px}.about-frame{border-radius:16px}}
+
+/* Hoveid page sizing/content */
+.about-page{padding-top:calc(var(--nav-h) + 40px)}
+.about-header{width:min(1180px,calc(100% - 40px));margin:0 auto 55px;padding:55px 0 10px;text-align:right}
+.about-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.about-title{font-size:clamp(2.5rem,6vw,5.4rem);line-height:1.05;margin:10px 0 12px;font-weight:900;letter-spacing:-.055em}
+.about-subtitle{margin:0;color:var(--muted);font-size:16px}
+.about-gallery{width:min(1000px,calc(100% - 40px));margin:0 auto 80px;display:flex;flex-direction:column;gap:18px}
+.about-frame{width:100%;aspect-ratio:297/210;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.about-frame:hover{transform:translateY(-5px)}
+.about-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.next-page{width:min(1180px,calc(100% - 40px));margin:0 auto 70px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.next-page a{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-decoration:none;transition:.25s}
+.next-page a:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.5);background:var(--surface-2)}
+@media(max-width:600px){
+ .about-page{padding-top:calc(var(--nav-h) + 20px)}
+ .about-header,.about-gallery,.next-page,.contact-section,footer{width:calc(100% - 28px)}
+ .about-header{padding:45px 0 5px;margin-bottom:35px}
+ .about-title{font-size:clamp(2.4rem,12vw,4rem)}
+ .about-gallery{gap:10px}
+ .about-frame{border-radius:16px}
+}
+
+        /* Blog page */
+        .blog-page{padding-top:calc(var(--nav-h) + 40px)}
+        .blog-header{
+            width:min(1180px,calc(100% - 40px));
+            margin:0 auto 42px;
+            padding:55px 0 5px;
+            text-align:right;
+        }
+        .blog-kicker{
+            color:var(--accent);
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:.08em;
+        }
+        .blog-title{
+            font-size:clamp(3rem,7vw,6rem);
+            line-height:.95;
+            margin:10px 0 16px;
+            font-weight:900;
+            letter-spacing:-.055em;
+        }
+        .blog-subtitle{
+            margin:0;
+            color:var(--muted);
+            font-size:16px;
+            line-height:2;
+            max-width:700px;
+        }
+        .blog-grid{
+            width:min(1180px,calc(100% - 40px));
+            margin:0 auto 90px;
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:18px;
+            align-items:stretch;
+            grid-auto-rows:1fr;
+        }
+        .blog-card{
+            min-width:0;
+            display:flex;
+            flex-direction:column;
+            height:100%;
+            color:inherit;
+            text-decoration:none;
+            border:1px solid var(--line);
+            border-radius:22px;
+            overflow:hidden;
+            background:var(--surface);
+            transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s;
+        }
+        .blog-card:hover{
+            transform:translateY(-7px);
+            box-shadow:var(--shadow);
+            border-color:rgba(16,185,129,.45);
+        }
+        .blog-cover{
+            width:100%;
+            aspect-ratio:4/3;
+            flex:0 0 auto;
+            overflow:hidden;
+            background:var(--surface-2);
+        }
+        .blog-cover img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+            transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;
+        }
+        .blog-card:hover .blog-cover img{
+            transform:scale(1.045);
+            filter:saturate(1.06);
+        }
+        .blog-card-body{padding:18px 18px 20px;flex:1;min-height:0}
+        .blog-meta{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:10px;
+            margin-bottom:9px;
+            color:var(--muted);
+            font-size:10px;
+        }
+        .blog-category{
+            color:var(--accent);
+            font-weight:700;
+        }
+        .blog-title-card{
+            margin:0;
+            font-size:20px;
+            line-height:1.5;
+            font-weight:800;
+            display:-webkit-box;
+            -webkit-box-orient:vertical;
+            -webkit-line-clamp:2;
+            overflow:hidden;
+        }
+        .blog-excerpt{
+            margin:8px 0 0;
+            color:var(--muted);
+            font-size:12px;
+            line-height:1.9;
+            display:-webkit-box;
+            -webkit-box-orient:vertical;
+            -webkit-line-clamp:3;
+            overflow:hidden;
+        }
+        @media(max-width:900px){
+            .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        }
+        @media(max-width:600px){
+            .blog-page{padding-top:calc(var(--nav-h) + 20px)}
+            .blog-header,.blog-grid,.contact-section,footer{width:calc(100% - 28px)}
+            .blog-header{padding:45px 0 5px;margin-bottom:30px}
+            .blog-title{font-size:clamp(2.7rem,13vw,4.2rem)}
+            .blog-subtitle{font-size:14px;line-height:1.9}
+            .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:65px}
+            .blog-card{border-radius:16px}
+            .blog-card-body{padding:12px 12px 14px}
+            .blog-title-card{font-size:15px;line-height:1.55}
+            .blog-excerpt{font-size:10px;line-height:1.8}
+            .blog-meta{font-size:9px;margin-bottom:6px}
+        }
+
+    
+
+/* Random Animal Generator — page-specific styles */
+.animal-page{padding-top:calc(var(--nav-h) + 28px);min-height:65vh}
+.animal-wrap{width:min(1050px,calc(100% - 40px));margin:0 auto 82px}
+.animal-heading{padding:42px 0 28px}
+.animal-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em}
+.animal-title{font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;margin:12px 0 14px;font-weight:900;letter-spacing:-.055em}
+.animal-intro{max-width:690px;color:var(--muted);font-size:15px;line-height:2;margin:0}
+.animal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface);padding:13px;border-radius:18px;margin:8px 0 14px}
+.animal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.animal-btn{min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.2s}
+.animal-btn:hover{transform:translateY(-2px);border-color:rgba(16,185,129,.55)}
+.animal-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.animal-btn.primary:hover{background:#0b6346}
+.animal-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.animal-progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;direction:ltr}
+.animal-progress-track{width:110px;height:5px;background:var(--surface-2);border-radius:9px;overflow:hidden}
+.animal-progress-fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+.animal-filters{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:15px 16px;margin-bottom:16px}
+.animal-filter-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+.animal-filter-title{font-size:12px;font-weight:750}
+.animal-filter-hint{font-size:11px;color:var(--muted)}
+.animal-filter-list{display:flex;gap:7px;flex-wrap:wrap}
+.animal-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;transition:.2s}
+.animal-chip.active{color:var(--text);background:rgba(16,185,129,.11);border-color:rgba(16,185,129,.45)}
+.animal-chip input{accent-color:var(--accent);margin:0}
+.animal-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.animal-slot{min-width:0;display:grid;grid-template-columns:105px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:var(--surface);transition:border-color .2s,transform .2s}
+.animal-slot.filled{border-color:rgba(16,185,129,.24)}
+.animal-slot:hover{border-color:rgba(16,185,129,.48)}
+.animal-slot-label{font-size:12px;color:var(--muted);font-weight:650}
+.animal-slot-value{font-size:14px;font-weight:750;min-width:0;overflow-wrap:anywhere}
+.animal-slot-value.empty{font-size:12px;color:var(--muted);font-weight:400}
+.animal-slot-actions{display:flex;align-items:center;gap:5px}
+.animal-icon-btn{width:33px;height:33px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);cursor:pointer;transition:.2s}
+.animal-icon-btn:hover,.animal-icon-btn.locked{border-color:var(--accent);color:var(--accent)}
+.animal-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.animal-empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:16px;padding:28px 16px;color:var(--muted);font-size:13px}
+.animal-note{margin:16px 0 0;color:var(--muted);font-size:11px;line-height:1.9}
+.animal-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:6500;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow);font-size:12px;transition:.25s}
+.animal-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.animal-slots{grid-template-columns:1fr}.animal-slot{grid-template-columns:90px minmax(0,1fr) auto}.animal-heading{padding-top:28px}}
+@media(max-width:600px){.animal-page{padding-top:calc(var(--nav-h) + 15px)}.animal-wrap{width:calc(100% - 28px)}.animal-heading{padding:28px 0 23px}.animal-intro{font-size:13px}.animal-toolbar{align-items:flex-start}.animal-actions{width:100%}.animal-btn{flex:1;padding:0 10px}.animal-progress{width:100%;justify-content:flex-end}.animal-filter-list{gap:6px}.animal-chip{font-size:10px;padding:7px 9px}.animal-slot{padding:11px 10px;gap:8px;grid-template-columns:78px minmax(0,1fr) auto}.animal-slot-value{font-size:13px}.animal-icon-btn{width:31px;height:31px}}
+
+ 
+.animal-reference-board{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.animal-reference-board[hidden]{display:none}
+.animal-reference-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.animal-reference-head h2{font-size:clamp(1.4rem,3vw,2rem);margin:5px 0}
+.animal-reference-head p{font-size:12px;color:var(--muted);margin:0}
+.animal-reference-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.animal-reference-card{min-width:0;border:1px solid var(--line);background:var(--surface-2);border-radius:15px;overflow:hidden}
+.animal-reference-image-wrap{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface)}
+.animal-reference-image-wrap img{display:block;width:100%;height:100%;object-fit:cover;background:var(--surface);transition:transform .3s}
+.animal-reference-image-wrap:hover img{transform:scale(1.025)}
+.animal-reference-enlarge{position:absolute;left:10px;bottom:10px;z-index:2;min-width:36px;height:36px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(10,12,15,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:inherit;font-size:11px;cursor:pointer;transition:.2s}
+.animal-reference-enlarge:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.animal-reference-enlarge:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.animal-reference-enlarge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.animal-image-modal[hidden]{display:none}
+.animal-image-modal{position:fixed;inset:0;z-index:7000;display:flex;align-items:center;justify-content:center;padding:55px 24px 24px;background:rgba(5,7,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.animal-image-modal img{display:block;max-width:min(100%,1500px);max-height:calc(100vh - 90px);width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.animal-image-modal-close{position:absolute;top:18px;right:18px;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:25px;line-height:1;cursor:pointer;transition:.2s}
+.animal-image-modal-close:hover{background:var(--accent);border-color:var(--accent);transform:rotate(90deg)}
+.animal-slot-colour-value{display:flex;align-items:center;gap:9px}
+.animal-colour-swatch{display:inline-block;width:21px;height:21px;flex:0 0 21px;border:1px solid rgba(255,255,255,.28);border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+body.light .animal-colour-swatch{border-color:rgba(10,15,25,.24)}
+.animal-reference-info{padding:11px}
+.animal-reference-meta{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:10px;color:var(--muted)}
+.animal-reference-tag{background:rgba(16,185,129,.13);color:var(--accent);padding:4px 7px;border-radius:7px}
+.animal-reference-name{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.animal-reference-credit{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.7}
+.animal-reference-credit a{color:var(--accent)}
+.animal-slot-actions .animal-reference-btn{width:auto;min-width:52px;padding:0 7px;font-size:10px;white-space:nowrap}
+.animal-credit{width:min(1050px,calc(100% - 40px));margin:0 auto 24px;color:var(--muted);font-size:11px;line-height:1.9;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.animal-reference-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.animal-reference-board{padding:12px}.animal-reference-head{align-items:flex-start;flex-direction:column}.animal-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.animal-credit{width:calc(100% - 28px)}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-nav" id="siteNav">
+<div class="nav-inner">
+<a class="brand" href="https://mohammadmahdinaeiji.github.io/portfolio/" aria-label="Portfolio">
+<span class="brand-mark favicon-mark"><img src="/images/iconsite.webp" alt="MN"></span>
+<span class="brand-copy"><strong>Mohammadmahdi Naeiji</strong><span>Graphic Designer · Portfolio</span></span>
+</a>
+<nav class="nav-links" id="navLinks" aria-label="Main navigation">
+<a href="https://mohammadmahdinaeiji.github.io/portfolio/" data-fa="خانه" data-en="Home">خانه</a>
+<a href="https://mohammadmahdinaeiji.github.io/portfolio/#work" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a>
+<a href="https://mohammadmahdinaeiji.github.io/portfolio/aboutme" data-fa="درباره من" data-en="About Me">درباره من</a>
+<a href="/Tools" data-fa="ابزارها" data-en="Tools">ابزارها</a>
+<a href="#contact" data-fa="تماس" data-en="Contact">تماس</a>
+</nav>
+<div class="lang-toggle" id="langToggle" aria-label="Language"><button type="button" data-lang="en" class="active"><img src="/images/gb.png" alt="English Flag"> EN</button><span>/</span><button type="button" data-lang="fa"> <img src="/images/ir.png" alt="Farsi Flag"> FA</button></div>
+<div class="nav-actions"><button class="icon-btn" id="themeToggle" aria-label="تغییر تم"><img src="/images/sun.svg" alt=""></button><button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button></div>
+</div></header>
+<main id="top" class="animal-page">
+ <div class="animal-wrap">
+  <header class="animal-heading">
+   <div class="animal-kicker">TOOLS / CREATURE DESIGN</div>
+   <h1 class="animal-title" data-fa="مولد تصادفی حیوانات" data-en="Random Animal Generator">مولد تصادفی حیوانات</h1>
+   <p class="animal-intro" data-fa="۱۱ ویژگی را تصادفی انتخاب کن و از ترکیب آن‌ها برای طراحی یک موجود تازه ایده بگیر. هر بخش را جداگانه تغییر بده، قفل کن یا برای شناخت بیشتر در گوگل جست‌وجو کن." data-en="Randomize eleven animal traits and use the combination as a starting point for an original creature. Reroll individual parts, lock the ones you like, or search each result on Google.">۱۱ ویژگی را تصادفی انتخاب کن و از ترکیب آن‌ها برای طراحی یک موجود تازه ایده بگیر. هر بخش را جداگانه تغییر بده، قفل کن یا برای شناخت بیشتر در گوگل جست‌وجو کن.</p>
+  </header>
+  <section class="animal-toolbar" aria-label="Generator controls">
+   <div class="animal-actions">
+    <button class="animal-btn primary" id="generateAll" type="button" data-fa="تولید همه" data-en="Generate All">تولید همه</button>
+    <button class="animal-btn" id="resetAll" type="button" data-fa="بازنشانی" data-en="Reset">بازنشانی</button>
+     <button class="animal-btn" id="showAllReferences" type="button" data-fa="نمایش همه رفرنس‌ها" data-en="Show all references">نمایش همه رفرنس‌ها</button>
+   </div>
+   <div class="animal-progress"><span id="progressCount">0 / 11</span><span class="animal-progress-track"><span class="animal-progress-fill" id="progressFill"></span></span></div>
+  </section>
+  <section class="animal-filters" aria-label="Animal category filters">
+   <div class="animal-filter-head"><span class="animal-filter-title" data-fa="فیلتر گروه جانوری" data-en="Animal categories">فیلتر گروه جانوری</span><span class="animal-filter-hint" data-fa="چند مورد را می‌توانی انتخاب کنی" data-en="Select multiple categories">چند مورد را می‌توانی انتخاب کنی</span></div>
+   <div class="animal-filter-list" id="animalFilters"></div>
+  </section>
+  <section class="animal-slots" id="animalSlots" aria-live="polite"></section>
+  <section class="animal-reference-board" id="animalReferenceBoard" hidden aria-live="polite">
+   <div class="animal-reference-head">
+    <div><div class="animal-kicker" data-fa="VISUAL REFERENCE BOARD" data-en="VISUAL REFERENCE BOARD">VISUAL REFERENCE BOARD</div>
+    <h2 data-fa="رفرنس‌های انتخاب‌شده" data-en="Selected references">رفرنس‌های انتخاب‌شده</h2>
+    <p id="referenceCount" data-fa="تصاویر مرجع بخش‌های جانوری انتخاب‌شده" data-en="Visual references for selected animal parts">تصاویر مرجع بخش‌های جانوری انتخاب‌شده</p></div>
+    <button class="animal-btn" id="hideReferences" type="button" data-fa="بستن قاب" data-en="Hide board">بستن قاب</button>
+   </div>
+   <div class="animal-reference-grid" id="animalReferenceGrid"></div>
+  </section>
+  <p class="animal-note" data-fa="فیلترها روی همه بخش‌های جانوری از جمله رنگ اثر می‌گذارند؛ ویژگی اضافه از مجموعه‌ای مستقل انتخاب می‌شود. دکمه قفل کنار هر ردیف، نتیجه آن را هنگام «تولید همه» حفظ می‌کند." data-en="Filters affect all animal-based parts, including Colour. Extra uses an independent collection. Lock a row to keep its result when using Generate All.">فیلترها روی همه بخش‌های جانوری از جمله رنگ اثر می‌گذارند؛ ویژگی اضافه از مجموعه‌ای مستقل انتخاب می‌شود. دکمه قفل کنار هر ردیف، نتیجه آن را هنگام «تولید همه» حفظ می‌کند.</p>
+ </div>
+</main>
+<section class="contact-section" id="contact"><div class="contact-box"><div><div class="section-kicker">LET'S CONNECT</div><h2 data-fa="بیایید چیزی خلق کنیم." data-en="Let’s create something.">بیایید چیزی خلق کنیم.</h2><p data-fa="برای همکاری، پروژه یا گفت‌وگو درباره طراحی با من در ارتباط باشید." data-en="For collaborations, projects or a design conversation, get in touch.">برای همکاری، پروژه یا گفت‌وگو درباره طراحی با من در ارتباط باشید.</p></div><div class="socials"><a href="https://www.behance.net/mohammadmahdi_naeiji" target="_blank" rel="noopener" aria-label="Behance"><img src="/images/behance.svg" alt=""></a><a href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/images/linkedin.svg" alt=""></a><a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/instagram.svg" alt=""></a></div></div></section>
+<section class="animal-credit" aria-label="Project credits">
+ <p data-fa="ترجمه و بازسازی فارسی؛ نسخه‌ای غیررسمی و ارتقایافته. ایده اصلی از Tuimiz است و این پروژه بر پایه نسخه متن‌باز دارای مجوز MIT اثر gracewqma ساخته شده است."
+ data-en="Persian translation and reconstruction — An unofficial enhanced version. Original concept by Tuimiz. Based on the MIT-licensed open-source project by gracewqma.">ترجمه و بازسازی فارسی؛ نسخه‌ای غیررسمی و ارتقایافته. ایده اصلی از Tuimiz است و این پروژه بر پایه نسخه متن‌باز دارای مجوز MIT اثر gracewqma ساخته شده است.</p>
+</section>
+<footer><div class="footer-socials"><a href="https://www.behance.net/mohammadmahdi_naeiji" target="_blank" rel="noopener"><img src="/images/behance.svg" alt="Behance"></a><a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener"><img src="/images/instagram.svg" alt="Instagram"></a><a href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener"><img src="/images/linkedin.svg" alt="LinkedIn"></a></div><span data-fa="© 1404 محمدمهدی نائیجی. کلیه حقوق محفوظ است." data-en="© 2025 Mohammadmahdi Naeiji. All rights reserved.">© 1404 محمدمهدی نائیجی. کلیه حقوق محفوظ است.</span></footer>
+<div class="contact-menu" id="contactMenu"><a href="https://www.behance.net/mohammadmahdi_naeiji" target="_blank" rel="noopener" aria-label="Behance"><img src="/images/behance.svg" alt=""></a><a href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/images/linkedin.svg" alt=""></a><a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/instagram.svg" alt=""></a></div>
+<button class="contact-fab" id="contactFab" aria-label="باز کردن راه‌های ارتباطی"><img src="/images/contact.svg" alt=""></button>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="animal-image-modal" id="animalImageModal" hidden role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر رفرنس">
+ <button class="animal-image-modal-close" id="animalImageModalClose" type="button" aria-label="بستن تصویر">×</button>
+ <img id="animalImageModalImg" alt="">
+</div>
+<div class="animal-toast" id="animalToast" role="status" aria-live="polite"></div>
+<script type="application/json" id="slot-data">[["base", "پایه بدن", "Base"], ["head", "سر", "Head"], ["ears", "گوش‌ها", "Ears"], ["eyes", "چشم‌ها", "Eyes"], ["nose", "بینی", "Nose"], ["legs", "پاها", "Legs"], ["feet", "کف پا", "Feet"], ["tail", "دم", "Tail"], ["coat", "پوشش بدن", "Coat"], ["colour", "رنگ", "Colour"], ["extra", "ویژگی اضافه", "Extra"]]</script>
+<script type="application/json" id="animal-data">[{"id":"red-fox","category":"mammals","name":{"fa":"روباه قرمز","en":"Red Fox"}},{"id":"arctic-fox","category":"mammals","name":{"fa":"روباه قطبی","en":"Arctic Fox"}},{"id":"fennec-fox","category":"mammals","name":{"fa":"روباه فنک","en":"Fennec Fox"}},{"id":"gray-wolf","category":"mammals","name":{"fa":"گرگ خاکستری","en":"Gray Wolf"}},{"id":"red-wolf","category":"mammals","name":{"fa":"گرگ سرخ","en":"Red Wolf"}},{"id":"african-lion","category":"mammals","name":{"fa":"شیر آفریقایی","en":"African Lion"}},{"id":"tiger","category":"mammals","name":{"fa":"ببر","en":"Tiger"}},{"id":"snow-leopard","category":"mammals","name":{"fa":"پلنگ برفی","en":"Snow Leopard"}},{"id":"cheetah","category":"mammals","name":{"fa":"یوزپلنگ","en":"Cheetah"}},{"id":"jaguar","category":"mammals","name":{"fa":"جگوار","en":"Jaguar"}},{"id":"leopard","category":"mammals","name":{"fa":"پلنگ","en":"Leopard"}},{"id":"clouded-leopard","category":"mammals","name":{"fa":"پلنگ ابری","en":"Clouded Leopard"}},{"id":"brown-bear","category":"mammals","name":{"fa":"خرس قهوه‌ای","en":"Brown Bear"}},{"id":"polar-bear","category":"mammals","name":{"fa":"خرس قطبی","en":"Polar Bear"}},{"id":"giant-panda","category":"mammals","name":{"fa":"پاندای بزرگ","en":"Giant Panda"}},{"id":"red-panda","category":"mammals","name":{"fa":"پاندای سرخ","en":"Red Panda"}},{"id":"raccoon","category":"mammals","name":{"fa":"راکون","en":"Raccoon"}},{"id":"raccoon-dog","category":"mammals","name":{"fa":"سگ راکونی","en":"Raccoon Dog"}},{"id":"river-otter","category":"mammals","name":{"fa":"سمور آبی","en":"River Otter"}},{"id":"sea-otter","category":"mammals","name":{"fa":"سمور دریایی","en":"Sea Otter"}},{"id":"european-hedgehog","category":"mammals","name":{"fa":"جوجه‌تیغی اروپایی","en":"European Hedgehog"}},{"id":"echidna","category":"mammals","name":{"fa":"اکیدنه","en":"Echidna"}},{"id":"platypus","category":"mammals","name":{"fa":"نوک‌اردکی","en":"Platypus"}},{"id":"red-kangaroo","category":"mammals","name":{"fa":"کانگوروی قرمز","en":"Red Kangaroo"}},{"id":"koala","category":"mammals","name":{"fa":"کوالا","en":"Koala"}},{"id":"wombat","category":"mammals","name":{"fa":"ومبت","en":"Wombat"}},{"id":"sloth","category":"mammals","name":{"fa":"تنبل","en":"Sloth"}},{"id":"giant-anteater","category":"mammals","name":{"fa":"مورچه‌خوار بزرگ","en":"Giant Anteater"}},{"id":"armadillo","category":"mammals","name":{"fa":"آرمادیلو","en":"Armadillo"}},{"id":"african-elephant","category":"mammals","name":{"fa":"فیل آفریقایی","en":"African Elephant"}},{"id":"giraffe","category":"mammals","name":{"fa":"زرافه","en":"Giraffe"}},{"id":"zebra","category":"mammals","name":{"fa":"گورخر","en":"Zebra"}},{"id":"okapi","category":"mammals","name":{"fa":"اوکاپی","en":"Okapi"}},{"id":"moose","category":"mammals","name":{"fa":"گوزن شمالی","en":"Moose"}},{"id":"reindeer","category":"mammals","name":{"fa":"گوزن شمالی قطبی","en":"Reindeer"}},{"id":"red-deer","category":"mammals","name":{"fa":"گوزن قرمز","en":"Red Deer"}},{"id":"mountain-goat","category":"mammals","name":{"fa":"بز کوهی","en":"Mountain Goat"}},{"id":"bighorn-sheep","category":"mammals","name":{"fa":"گوسفند شاخ‌بزرگ","en":"Bighorn Sheep"}},{"id":"alpaca","category":"mammals","name":{"fa":"آلپاکا","en":"Alpaca"}},{"id":"llama","category":"mammals","name":{"fa":"لاما","en":"Llama"}},{"id":"dromedary","category":"mammals","name":{"fa":"شتر یک‌کوهانه","en":"Dromedary"}},{"id":"wild-boar","category":"mammals","name":{"fa":"گراز وحشی","en":"Wild Boar"}},{"id":"hippopotamus","category":"mammals","name":{"fa":"اسب آبی","en":"Hippopotamus"}},{"id":"meerkat","category":"mammals","name":{"fa":"میرکت","en":"Meerkat"}},{"id":"fennec","category":"mammals","name":{"fa":"روباه فنک","en":"Fennec"}},{"id":"capybara","category":"mammals","name":{"fa":"کاپی‌بارا","en":"Capybara"}},{"id":"beaver","category":"mammals","name":{"fa":"سگ آبی","en":"Beaver"}},{"id":"porcupine","category":"mammals","name":{"fa":"تشی","en":"Porcupine"}},{"id":"bottlenose-dolphin","category":"mammals","name":{"fa":"دلفین پوزه‌بطری","en":"Bottlenose Dolphin"}},{"id":"blue-whale","category":"mammals","name":{"fa":"نهنگ آبی","en":"Blue Whale"}},{"id":"humpback-whale","category":"mammals","name":{"fa":"نهنگ گوژپشت","en":"Humpback Whale"}},{"id":"narwhal","category":"mammals","name":{"fa":"ناروال","en":"Narwhal"}},{"id":"harbor-seal","category":"mammals","name":{"fa":"فک بندرگاهی","en":"Harbor Seal"}},{"id":"walrus","category":"mammals","name":{"fa":"گراز دریایی","en":"Walrus"}},{"id":"chimpanzee","category":"mammals","name":{"fa":"شامپانزه","en":"Chimpanzee"}},{"id":"orangutan","category":"mammals","name":{"fa":"اورانگوتان","en":"Orangutan"}},{"id":"mandrill","category":"mammals","name":{"fa":"مندریل","en":"Mandrill"}},{"id":"baboon","category":"mammals","name":{"fa":"بابون","en":"Baboon"}},{"id":"black-howler-monkey","category":"mammals","name":{"fa":"میمون زوزه‌کش سیاه","en":"Black Howler Monkey"}},{"id":"bat","category":"mammals","name":{"fa":"خفاش","en":"Bat"}},{"id":"flying-fox","category":"mammals","name":{"fa":"روباه پرنده","en":"Flying Fox"}},{"id":"bald-eagle","category":"birds","name":{"fa":"عقاب سرسفید","en":"Bald Eagle"}},{"id":"golden-eagle","category":"birds","name":{"fa":"عقاب طلایی","en":"Golden Eagle"}},{"id":"peregrine-falcon","category":"birds","name":{"fa":"شاهین بحری","en":"Peregrine Falcon"}},{"id":"snowy-owl","category":"birds","name":{"fa":"جغد برفی","en":"Snowy Owl"}},{"id":"barn-owl","category":"birds","name":{"fa":"جغد انبار","en":"Barn Owl"}},{"id":"great-horned-owl","category":"birds","name":{"fa":"جغد شاخدار بزرگ","en":"Great Horned Owl"}},{"id":"peacock","category":"birds","name":{"fa":"طاووس","en":"Peacock"}},{"id":"flamingo","category":"birds","name":{"fa":"فلامینگو","en":"Flamingo"}},{"id":"kingfisher","category":"birds","name":{"fa":"ماهی‌خورک","en":"Kingfisher"}},{"id":"toucan","category":"birds","name":{"fa":"توکان","en":"Toucan"}},{"id":"shoebill","category":"birds","name":{"fa":"کفش‌نوک","en":"Shoebill"}},{"id":"secretary-bird","category":"birds","name":{"fa":"دبیرمرغ","en":"Secretary Bird"}},{"id":"cassowary","category":"birds","name":{"fa":"کاسواری","en":"Cassowary"}},{"id":"emu","category":"birds","name":{"fa":"امو","en":"Emu"}},{"id":"ostrich","category":"birds","name":{"fa":"شترمرغ","en":"Ostrich"}},{"id":"kiwi","category":"birds","name":{"fa":"کیوی","en":"Kiwi"}},{"id":"penguin","category":"birds","name":{"fa":"پنگوئن","en":"Penguin"}},{"id":"macaw","category":"birds","name":{"fa":"ماکائو","en":"Macaw"}},{"id":"cockatoo","category":"birds","name":{"fa":"کاکادو","en":"Cockatoo"}},{"id":"hummingbird","category":"birds","name":{"fa":"مرغ مگس‌خوار","en":"Hummingbird"}},{"id":"lyrebird","category":"birds","name":{"fa":"پرنده چنگی","en":"Lyrebird"}},{"id":"raven","category":"birds","name":{"fa":"غراب","en":"Raven"}},{"id":"magpie","category":"birds","name":{"fa":"زاغی","en":"Magpie"}},{"id":"blue-jay","category":"birds","name":{"fa":"جیجاق آبی","en":"Blue Jay"}},{"id":"roadrunner","category":"birds","name":{"fa":"دونده جاده","en":"Roadrunner"}},{"id":"albatross","category":"birds","name":{"fa":"آلباتروس","en":"Albatross"}},{"id":"puffin","category":"birds","name":{"fa":"پافین","en":"Puffin"}},{"id":"partridge","category":"birds","name":{"fa":"کبک","en":"Partridge"}},{"id":"turkey","category":"birds","name":{"fa":"بوقلمون","en":"Turkey"}},{"id":"swan","category":"birds","name":{"fa":"قو","en":"Swan"}},{"id":"heron","category":"birds","name":{"fa":"حواصیل","en":"Heron"}},{"id":"ibis","category":"birds","name":{"fa":"اکراس","en":"Ibis"}},{"id":"hornbill","category":"birds","name":{"fa":"نوک‌شاخ","en":"Hornbill"}},{"id":"bearded-vulture","category":"birds","name":{"fa":"هما","en":"Bearded Vulture"}},{"id":"red-tailed-hawk","category":"birds","name":{"fa":"باز دم‌سرخ","en":"Red-tailed Hawk"}},{"id":"green-peafowl","category":"birds","name":{"fa":"طاووس سبز","en":"Green Peafowl"}},{"id":"leopard-gecko","category":"reptiles","name":{"fa":"گکوی پلنگی","en":"Leopard Gecko"}},{"id":"tokay-gecko","category":"reptiles","name":{"fa":"گکوی توکی","en":"Tokay Gecko"}},{"id":"komodo-dragon","category":"reptiles","name":{"fa":"اژدهای کومودو","en":"Komodo Dragon"}},{"id":"green-iguana","category":"reptiles","name":{"fa":"ایگوانای سبز","en":"Green Iguana"}},{"id":"marine-iguana","category":"reptiles","name":{"fa":"ایگوانای دریایی","en":"Marine Iguana"}},{"id":"chameleon","category":"reptiles","name":{"fa":"آفتاب‌پرست","en":"Chameleon"}},{"id":"veiled-chameleon","category":"reptiles","name":{"fa":"آفتاب‌پرست یمنی","en":"Veiled Chameleon"}},{"id":"frilled-lizard","category":"reptiles","name":{"fa":"مارمولک یقه‌دار","en":"Frilled Lizard"}},{"id":"thorny-devil","category":"reptiles","name":{"fa":"شیطان خاردار","en":"Thorny Devil"}},{"id":"blue-tongued-skink","category":"reptiles","name":{"fa":"اسکینک زبان‌آبی","en":"Blue-tongued Skink"}},{"id":"tuatara","category":"reptiles","name":{"fa":"توآتارا","en":"Tuatara"}},{"id":"green-sea-turtle","category":"reptiles","name":{"fa":"لاک‌پشت سبز دریایی","en":"Green Sea Turtle"}},{"id":"hawksbill-turtle","category":"reptiles","name":{"fa":"لاک‌پشت منقار عقابی","en":"Hawksbill Turtle"}},{"id":"leatherback-turtle","category":"reptiles","name":{"fa":"لاک‌پشت پشت‌چرمی","en":"Leatherback Turtle"}},{"id":"alligator-snapping-turtle","category":"reptiles","name":{"fa":"لاک‌پشت تمساحی","en":"Alligator Snapping Turtle"}},{"id":"galapagos-tortoise","category":"reptiles","name":{"fa":"لاک‌پشت غول‌پیکر گالاپاگوس","en":"Galápagos Tortoise"}},{"id":"american-alligator","category":"reptiles","name":{"fa":"تمساح آمریکایی","en":"American Alligator"}},{"id":"saltwater-crocodile","category":"reptiles","name":{"fa":"تمساح آب‌شور","en":"Saltwater Crocodile"}},{"id":"gharial","category":"reptiles","name":{"fa":"گاریال","en":"Gharial"}},{"id":"king-cobra","category":"reptiles","name":{"fa":"شاه‌کبرا","en":"King Cobra"}},{"id":"green-anaconda","category":"reptiles","name":{"fa":"آناکوندای سبز","en":"Green Anaconda"}},{"id":"reticulated-python","category":"reptiles","name":{"fa":"پایتون مشبک","en":"Reticulated Python"}},{"id":"ball-python","category":"reptiles","name":{"fa":"پایتون توپی","en":"Ball Python"}},{"id":"gaboon-viper","category":"reptiles","name":{"fa":"افعی گابون","en":"Gaboon Viper"}},{"id":"horned-viper","category":"reptiles","name":{"fa":"افعی شاخدار","en":"Horned Viper"}},{"id":"coral-snake","category":"reptiles","name":{"fa":"مار مرجانی","en":"Coral Snake"}},{"id":"western-diamondback","category":"reptiles","name":{"fa":"مار زنگی پشت‌لوزی","en":"Western Diamondback"}},{"id":"axolotl","category":"amphibians","name":{"fa":"آکسولوتل","en":"Axolotl"}},{"id":"fire-salamander","category":"amphibians","name":{"fa":"سمندر آتشین","en":"Fire Salamander"}},{"id":"tiger-salamander","category":"amphibians","name":{"fa":"سمندر ببری","en":"Tiger Salamander"}},{"id":"olm","category":"amphibians","name":{"fa":"سمندر غار","en":"Olm"}},{"id":"red-eyed-tree-frog","category":"amphibians","name":{"fa":"قورباغه درختی چشم‌قرمز","en":"Red-eyed Tree Frog"}},{"id":"glass-frog","category":"amphibians","name":{"fa":"قورباغه شیشه‌ای","en":"Glass Frog"}},{"id":"poison-dart-frog","category":"amphibians","name":{"fa":"قورباغه زهرآگین","en":"Poison Dart Frog"}},{"id":"tomato-frog","category":"amphibians","name":{"fa":"قورباغه گوجه‌ای","en":"Tomato Frog"}},{"id":"surinam-toad","category":"amphibians","name":{"fa":"وزغ سورینام","en":"Surinam Toad"}},{"id":"bullfrog","category":"amphibians","name":{"fa":"قورباغه گاوی","en":"Bullfrog"}},{"id":"common-toad","category":"amphibians","name":{"fa":"وزغ معمولی","en":"Common Toad"}},{"id":"purple-frog","category":"amphibians","name":{"fa":"قورباغه بنفش","en":"Purple Frog"}},{"id":"clownfish","category":"fish","name":{"fa":"دلقک‌ماهی","en":"Clownfish"}},{"id":"blue-tang","category":"fish","name":{"fa":"جراح‌ماهی آبی","en":"Blue Tang"}},{"id":"lionfish","category":"fish","name":{"fa":"شیرماهی","en":"Lionfish"}},{"id":"mandarinfish","category":"fish","name":{"fa":"ماهی ماندارین","en":"Mandarinfish"}},{"id":"seahorse","category":"fish","name":{"fa":"اسب دریایی","en":"Seahorse"}},{"id":"ocean-sunfish","category":"fish","name":{"fa":"ماهی خورشیدی","en":"Ocean Sunfish"}},{"id":"great-white-shark","category":"fish","name":{"fa":"کوسه سفید بزرگ","en":"Great White Shark"}},{"id":"whale-shark","category":"fish","name":{"fa":"کوسه‌نهنگ","en":"Whale Shark"}},{"id":"hammerhead-shark","category":"fish","name":{"fa":"کوسه سرچکشی","en":"Hammerhead Shark"}},{"id":"manta-ray","category":"fish","name":{"fa":"سفره‌ماهی مانتا","en":"Manta Ray"}},{"id":"electric-eel","category":"fish","name":{"fa":"مارماهی الکتریکی","en":"Electric Eel"}},{"id":"anglerfish","category":"fish","name":{"fa":"ماهی راهب","en":"Anglerfish"}},{"id":"pufferfish","category":"fish","name":{"fa":"بادکنک‌ماهی","en":"Pufferfish"}},{"id":"arapaima","category":"fish","name":{"fa":"آراپایما","en":"Arapaima"}},{"id":"coelacanth","category":"fish","name":{"fa":"سیلکانت","en":"Coelacanth"}},{"id":"betta","category":"fish","name":{"fa":"ماهی فایتر","en":"Betta Fish"}},{"id":"koi","category":"fish","name":{"fa":"کوی","en":"Koi"}},{"id":"mudskipper","category":"fish","name":{"fa":"ماهی گل‌خورک","en":"Mudskipper"}},{"id":"flying-fish","category":"fish","name":{"fa":"ماهی پرنده","en":"Flying Fish"}},{"id":"viperfish","category":"fish","name":{"fa":"افعی‌ماهی","en":"Viperfish"}},{"id":"blobfish","category":"fish","name":{"fa":"ماهی قطره‌ای","en":"Blobfish"}},{"id":"goblin-shark","category":"fish","name":{"fa":"کوسه گابلین","en":"Goblin Shark"}},{"id":"cuttlefish","category":"invertebrates","name":{"fa":"ماهی مرکب","en":"Cuttlefish"}},{"id":"blue-ringed-octopus","category":"invertebrates","name":{"fa":"اختاپوس حلقه‌آبی","en":"Blue-ringed Octopus"}},{"id":"giant-pacific-octopus","category":"invertebrates","name":{"fa":"اختاپوس غول‌پیکر آرام","en":"Giant Pacific Octopus"}},{"id":"nautilus","category":"invertebrates","name":{"fa":"ناتیلوس","en":"Nautilus"}},{"id":"jellyfish","category":"invertebrates","name":{"fa":"عروس دریایی","en":"Jellyfish"}},{"id":"portuguese-man-o-war","category":"invertebrates","name":{"fa":"فیزالیا","en":"Portuguese Man o' War"}},{"id":"peacock-mantis-shrimp","category":"invertebrates","name":{"fa":"میگوی آخوندکی طاووسی","en":"Peacock Mantis Shrimp"}},{"id":"mantis-shrimp","category":"invertebrates","name":{"fa":"میگوی آخوندکی","en":"Mantis Shrimp"}},{"id":"horseshoe-crab","category":"invertebrates","name":{"fa":"خرچنگ نعل‌اسبی","en":"Horseshoe Crab"}},{"id":"coconut-crab","category":"invertebrates","name":{"fa":"خرچنگ نارگیلی","en":"Coconut Crab"}},{"id":"hermit-crab","category":"invertebrates","name":{"fa":"خرچنگ گوشه‌گیر","en":"Hermit Crab"}},{"id":"leaf-insect","category":"invertebrates","name":{"fa":"حشره برگ‌مانند","en":"Leaf Insect"}},{"id":"orchid-mantis","category":"invertebrates","name":{"fa":"آخوندک ارکیده‌ای","en":"Orchid Mantis"}},{"id":"praying-mantis","category":"invertebrates","name":{"fa":"آخوندک","en":"Praying Mantis"}},{"id":"atlas-moth","category":"invertebrates","name":{"fa":"شب‌پره اطلس","en":"Atlas Moth"}},{"id":"luna-moth","category":"invertebrates","name":{"fa":"شب‌پره لونا","en":"Luna Moth"}},{"id":"emperor-butterfly","category":"invertebrates","name":{"fa":"پروانه امپراتور","en":"Emperor Butterfly"}},{"id":"blue-morpho","category":"invertebrates","name":{"fa":"پروانه مورفو آبی","en":"Blue Morpho"}},{"id":"goliath-beetle","category":"invertebrates","name":{"fa":"سوسک جالوت","en":"Goliath Beetle"}},{"id":"rhinoceros-beetle","category":"invertebrates","name":{"fa":"سوسک کرگدنی","en":"Rhinoceros Beetle"}},{"id":"stag-beetle","category":"invertebrates","name":{"fa":"سوسک گوزنی","en":"Stag Beetle"}},{"id":"firefly","category":"invertebrates","name":{"fa":"کرم شب‌تاب","en":"Firefly"}},{"id":"dragonfly","category":"invertebrates","name":{"fa":"سنجاقک","en":"Dragonfly"}},{"id":"tarantula","category":"invertebrates","name":{"fa":"رتیل","en":"Tarantula"}},{"id":"peacock-spider","category":"invertebrates","name":{"fa":"عنکبوت طاووسی","en":"Peacock Spider"}},{"id":"scorpion","category":"invertebrates","name":{"fa":"عقرب","en":"Scorpion"}},{"id":"giant-centipede","category":"invertebrates","name":{"fa":"صدپای غول‌پیکر","en":"Giant Centipede"}},{"id":"giant-isopod","category":"invertebrates","name":{"fa":"خرخاکی غول‌پیکر","en":"Giant Isopod"}},{"id":"trilobite","category":"prehistoric","name":{"fa":"تریلوبیت","en":"Trilobite"}},{"id":"ammonite","category":"prehistoric","name":{"fa":"آمونیت","en":"Ammonite"}},{"id":"dunkleosteus","category":"prehistoric","name":{"fa":"دانکلئوستئوس","en":"Dunkleosteus"}},{"id":"megalodon","category":"prehistoric","name":{"fa":"مگالودون","en":"Megalodon"}},{"id":"mosasaurus","category":"prehistoric","name":{"fa":"موساسور","en":"Mosasaurus"}},{"id":"plesiosaurus","category":"prehistoric","name":{"fa":"پلیسیوسور","en":"Plesiosaurus"}},{"id":"ichthyosaur","category":"prehistoric","name":{"fa":"ایکتیوسور","en":"Ichthyosaur"}},{"id":"spinosaurus","category":"prehistoric","name":{"fa":"اسپینوسور","en":"Spinosaurus"}},{"id":"tyrannosaurus-rex","category":"prehistoric","name":{"fa":"تیرانوسوروس رکس","en":"Tyrannosaurus Rex"}},{"id":"triceratops","category":"prehistoric","name":{"fa":"تریسراتوپس","en":"Triceratops"}},{"id":"stegosaurus","category":"prehistoric","name":{"fa":"استگوسور","en":"Stegosaurus"}},{"id":"ankylosaurus","category":"prehistoric","name":{"fa":"آنکیلوسور","en":"Ankylosaurus"}},{"id":"parasaurolophus","category":"prehistoric","name":{"fa":"پاراسورولوفوس","en":"Parasaurolophus"}},{"id":"pachycephalosaurus","category":"prehistoric","name":{"fa":"پاچیسفالوسور","en":"Pachycephalosaurus"}},{"id":"therizinosaurus","category":"prehistoric","name":{"fa":"تریزینوسور","en":"Therizinosaurus"}},{"id":"quetzalcoatlus","category":"prehistoric","name":{"fa":"کتزالکواتلوس","en":"Quetzalcoatlus"}},{"id":"pteranodon","category":"prehistoric","name":{"fa":"پترانودون","en":"Pteranodon"}},{"id":"smilodon","category":"prehistoric","name":{"fa":"اسمایلودون","en":"Smilodon"}},{"id":"woolly-mammoth","category":"prehistoric","name":{"fa":"ماموت پشمالو","en":"Woolly Mammoth"}},{"id":"dire-wolf","category":"prehistoric","name":{"fa":"گرگ وحشت","en":"Dire Wolf"}},{"id":"giant-ground-sloth","category":"prehistoric","name":{"fa":"تنبل زمینی غول‌پیکر","en":"Giant Ground Sloth"}},{"id":"glyptodon","category":"prehistoric","name":{"fa":"گلیپتودون","en":"Glyptodon"}},{"id":"deinonychus","category":"prehistoric","name":{"fa":"دینونیکوس","en":"Deinonychus"}}]</script>
+<script>
+(()=>{
+const body=document.body,progress=document.getElementById('progress'),themeToggle=document.getElementById('themeToggle'),themeIcon=themeToggle?.querySelector('img'),menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks'),contactFab=document.getElementById('contactFab'),contactMenu=document.getElementById('contactMenu'),langToggle=document.getElementById('langToggle');
+const savedTheme=localStorage.getItem('portfolio-theme');if(savedTheme==='light')body.classList.add('light');
+function updateThemeIcon(){if(themeIcon)themeIcon.src=body.classList.contains('light')?'/images/moon.svg':'/images/sun.svg'}updateThemeIcon();
+themeToggle?.addEventListener('click',()=>{body.classList.toggle('light');localStorage.setItem('portfolio-theme',body.classList.contains('light')?'light':'dark');updateThemeIcon()});
+menuBtn?.addEventListener('click',()=>{const open=navLinks.classList.toggle('mobile-open');menuBtn.setAttribute('aria-expanded',String(open));if(open){navLinks.style.display='flex';navLinks.style.position='absolute';navLinks.style.top='72px';navLinks.style.right='0';navLinks.style.left='0';navLinks.style.padding='10px';navLinks.style.flexDirection='column';navLinks.style.background='var(--surface)';navLinks.style.border='1px solid var(--line)';navLinks.style.borderRadius='18px'}else navLinks.removeAttribute('style')});
+navLinks?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=900){navLinks.classList.remove('mobile-open');navLinks.removeAttribute('style');menuBtn?.setAttribute('aria-expanded','false')}}));
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')'}addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+contactFab?.addEventListener('click',()=>contactMenu?.classList.toggle('open'));document.addEventListener('click',e=>{if(!contactFab?.contains(e.target)&&!contactMenu?.contains(e.target))contactMenu?.classList.remove('open')});
+const buttons=langToggle?.querySelectorAll('button')||[],targets=document.querySelectorAll('[data-fa][data-en]');
+function setCookie(lang){const d=new Date();d.setTime(d.getTime()+365*864e5);document.cookie=`lang=${lang};expires=${d.toUTCString()};path=/;SameSite=Lax`}
+function getCookie(){return document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith('lang='))?.slice(5)||null}
+function applyLanguage(lang){const safe=lang==='en'?'en':'fa';buttons.forEach(b=>b.classList.toggle('active',b.dataset.lang===safe));targets.forEach(el=>{if(el.dataset[safe]!==undefined)el.innerHTML=el.dataset[safe]});document.documentElement.lang=safe;document.documentElement.dir=safe==='fa'?'rtl':'ltr';localStorage.setItem('animal-generator-lang',safe);setCookie(safe);if(window.renderAnimalSlots)window.renderAnimalSlots();if(window.renderAnimalFilters)window.renderAnimalFilters();if(window.renderAnimalReferences)window.renderAnimalReferences()}
+buttons.forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
+applyLanguage(localStorage.getItem('animal-generator-lang')||getCookie()||'fa');
+})();
+</script>
+<script type="application/json" id="animal-reference-data">[{"id": "red-fox", "category": "پستانداران", "fa": "روباه قرمز", "en": "Red Fox", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Red%20Fox%20animal"}, {"id": "arctic-fox", "category": "پستانداران", "fa": "روباه قطبی", "en": "Arctic Fox", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Arctic%20Fox%20animal"}, {"id": "fennec-fox", "category": "پستانداران", "fa": "روباه فنک", "en": "Fennec Fox", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Fennec%20Fox%20animal"}, {"id": "gray-wolf", "category": "پستانداران", "fa": "گرگ خاکستری", "en": "Gray Wolf", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Gray%20Wolf%20animal"}, {"id": "red-wolf", "category": "پستانداران", "fa": "گرگ سرخ", "en": "Red Wolf", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Red%20Wolf%20animal"}, {"id": "african-lion", "category": "پستانداران", "fa": "شیر آفریقایی", "en": "African Lion", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=African%20Lion%20animal"}, {"id": "tiger", "category": "پستانداران", "fa": "ببر", "en": "Tiger", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Tiger%20animal"}, {"id": "snow-leopard", "category": "پستانداران", "fa": "پلنگ برفی", "en": "Snow Leopard", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Snow%20Leopard%20animal"}, {"id": "cheetah", "category": "پستانداران", "fa": "یوزپلنگ", "en": "Cheetah", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Cheetah%20animal"}, {"id": "jaguar", "category": "پستانداران", "fa": "جگوار", "en": "Jaguar", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Jaguar%20animal"}, {"id": "leopard", "category": "پستانداران", "fa": "پلنگ", "en": "Leopard", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Leopard%20animal"}, {"id": "clouded-leopard", "category": "پستانداران", "fa": "پلنگ ابری", "en": "Clouded Leopard", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Clouded%20Leopard%20animal"}, {"id": "brown-bear", "category": "پستانداران", "fa": "خرس قهوه‌ای", "en": "Brown Bear", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Brown%20Bear%20animal"}, {"id": "polar-bear", "category": "پستانداران", "fa": "خرس قطبی", "en": "Polar Bear", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Polar%20Bear%20animal"}, {"id": "giant-panda", "category": "پستانداران", "fa": "پاندای بزرگ", "en": "Giant Panda", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Giant%20Panda%20animal"}, {"id": "red-panda", "category": "پستانداران", "fa": "پاندای سرخ", "en": "Red Panda", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Red%20Panda%20animal"}, {"id": "raccoon", "category": "پستانداران", "fa": "راکون", "en": "Raccoon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Raccoon%20animal"}, {"id": "raccoon-dog", "category": "پستانداران", "fa": "سگ راکونی", "en": "Raccoon Dog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Raccoon%20Dog%20animal"}, {"id": "river-otter", "category": "پستانداران", "fa": "سمور آبی", "en": "River Otter", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=River%20Otter%20animal"}, {"id": "sea-otter", "category": "پستانداران", "fa": "سمور دریایی", "en": "Sea Otter", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Sea%20Otter%20animal"}, {"id": "european-hedgehog", "category": "پستانداران", "fa": "جوجه‌تیغی اروپایی", "en": "European Hedgehog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=European%20Hedgehog%20animal"}, {"id": "echidna", "category": "پستانداران", "fa": "اکیدنه", "en": "Echidna", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Echidna%20animal"}, {"id": "platypus", "category": "پستانداران", "fa": "نوک‌اردکی", "en": "Platypus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Platypus%20animal"}, {"id": "red-kangaroo", "category": "پستانداران", "fa": "کانگوروی قرمز", "en": "Red Kangaroo", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Red%20Kangaroo%20animal"}, {"id": "koala", "category": "پستانداران", "fa": "کوالا", "en": "Koala", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Koala%20animal"}, {"id": "wombat", "category": "پستانداران", "fa": "ومبت", "en": "Wombat", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Wombat%20animal"}, {"id": "sloth", "category": "پستانداران", "fa": "تنبل", "en": "Sloth", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Sloth%20animal"}, {"id": "giant-anteater", "category": "پستانداران", "fa": "مورچه‌خوار بزرگ", "en": "Giant Anteater", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Giant%20Anteater%20animal"}, {"id": "armadillo", "category": "پستانداران", "fa": "آرمادیلو", "en": "Armadillo", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Armadillo%20animal"}, {"id": "african-elephant", "category": "پستانداران", "fa": "فیل آفریقایی", "en": "African Elephant", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=African%20Elephant%20animal"}, {"id": "giraffe", "category": "پستانداران", "fa": "زرافه", "en": "Giraffe", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Giraffe%20animal"}, {"id": "zebra", "category": "پستانداران", "fa": "گورخر", "en": "Zebra", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Zebra%20animal"}, {"id": "okapi", "category": "پستانداران", "fa": "اوکاپی", "en": "Okapi", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Okapi%20animal"}, {"id": "moose", "category": "پستانداران", "fa": "گوزن شمالی", "en": "Moose", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Moose%20animal"}, {"id": "reindeer", "category": "پستانداران", "fa": "گوزن شمالی قطبی", "en": "Reindeer", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Reindeer%20animal"}, {"id": "red-deer", "category": "پستانداران", "fa": "گوزن قرمز", "en": "Red Deer", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Red%20Deer%20animal"}, {"id": "mountain-goat", "category": "پستانداران", "fa": "بز کوهی", "en": "Mountain Goat", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Mountain%20Goat%20animal"}, {"id": "bighorn-sheep", "category": "پستانداران", "fa": "گوسفند شاخ‌بزرگ", "en": "Bighorn Sheep", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Bighorn%20Sheep%20animal"}, {"id": "alpaca", "category": "پستانداران", "fa": "آلپاکا", "en": "Alpaca", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Alpaca%20animal"}, {"id": "llama", "category": "پستانداران", "fa": "لاما", "en": "Llama", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Llama%20animal"}, {"id": "dromedary", "category": "پستانداران", "fa": "شتر یک‌کوهانه", "en": "Dromedary", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Dromedary%20animal"}, {"id": "wild-boar", "category": "پستانداران", "fa": "گراز وحشی", "en": "Wild Boar", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Wild%20Boar%20animal"}, {"id": "hippopotamus", "category": "پستانداران", "fa": "اسب آبی", "en": "Hippopotamus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Hippopotamus%20animal"}, {"id": "meerkat", "category": "پستانداران", "fa": "میرکت", "en": "Meerkat", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Meerkat%20animal"}, {"id": "fennec", "category": "پستانداران", "fa": "روباه فنک", "en": "Fennec", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Fennec%20animal"}, {"id": "capybara", "category": "پستانداران", "fa": "کاپی‌بارا", "en": "Capybara", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Capybara%20animal"}, {"id": "beaver", "category": "پستانداران", "fa": "سگ آبی", "en": "Beaver", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Beaver%20animal"}, {"id": "porcupine", "category": "پستانداران", "fa": "تشی", "en": "Porcupine", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Porcupine%20animal"}, {"id": "bottlenose-dolphin", "category": "پستانداران", "fa": "دلفین پوزه‌بطری", "en": "Bottlenose Dolphin", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Bottlenose%20Dolphin%20animal"}, {"id": "blue-whale", "category": "پستانداران", "fa": "نهنگ آبی", "en": "Blue Whale", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Blue%20Whale%20animal"}, {"id": "humpback-whale", "category": "پستانداران", "fa": "نهنگ گوژپشت", "en": "Humpback Whale", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Humpback%20Whale%20animal"}, {"id": "narwhal", "category": "پستانداران", "fa": "ناروال", "en": "Narwhal", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Narwhal%20animal"}, {"id": "harbor-seal", "category": "پستانداران", "fa": "فک بندرگاهی", "en": "Harbor Seal", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Harbor%20Seal%20animal"}, {"id": "walrus", "category": "پستانداران", "fa": "گراز دریایی", "en": "Walrus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Walrus%20animal"}, {"id": "chimpanzee", "category": "پستانداران", "fa": "شامپانزه", "en": "Chimpanzee", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Chimpanzee%20animal"}, {"id": "orangutan", "category": "پستانداران", "fa": "اورانگوتان", "en": "Orangutan", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Orangutan%20animal"}, {"id": "mandrill", "category": "پستانداران", "fa": "مندریل", "en": "Mandrill", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Mandrill%20animal"}, {"id": "baboon", "category": "پستانداران", "fa": "بابون", "en": "Baboon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Baboon%20animal"}, {"id": "black-howler-monkey", "category": "پستانداران", "fa": "میمون زوزه‌کش سیاه", "en": "Black Howler Monkey", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Black%20Howler%20Monkey%20animal"}, {"id": "bat", "category": "پستانداران", "fa": "خفاش", "en": "Bat", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Bat%20animal"}, {"id": "flying-fox", "category": "پستانداران", "fa": "روباه پرنده", "en": "Flying Fox", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Flying%20Fox%20animal"}, {"id": "bald-eagle", "category": "پرندگان", "fa": "عقاب سرسفید", "en": "Bald Eagle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Bald%20Eagle%20animal"}, {"id": "golden-eagle", "category": "پرندگان", "fa": "عقاب طلایی", "en": "Golden Eagle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Golden%20Eagle%20animal"}, {"id": "peregrine-falcon", "category": "پرندگان", "fa": "شاهین بحری", "en": "Peregrine Falcon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Peregrine%20Falcon%20animal"}, {"id": "snowy-owl", "category": "پرندگان", "fa": "جغد برفی", "en": "Snowy Owl", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Snowy%20Owl%20animal"}, {"id": "barn-owl", "category": "پرندگان", "fa": "جغد انبار", "en": "Barn Owl", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Barn%20Owl%20animal"}, {"id": "great-horned-owl", "category": "پرندگان", "fa": "جغد شاخدار بزرگ", "en": "Great Horned Owl", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Great%20Horned%20Owl%20animal"}, {"id": "peacock", "category": "پرندگان", "fa": "طاووس", "en": "Peacock", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Peacock%20animal"}, {"id": "flamingo", "category": "پرندگان", "fa": "فلامینگو", "en": "Flamingo", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Flamingo%20animal"}, {"id": "kingfisher", "category": "پرندگان", "fa": "ماهی‌خورک", "en": "Kingfisher", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Kingfisher%20animal"}, {"id": "toucan", "category": "پرندگان", "fa": "توکان", "en": "Toucan", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Toucan%20animal"}, {"id": "shoebill", "category": "پرندگان", "fa": "کفش‌نوک", "en": "Shoebill", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Shoebill%20animal"}, {"id": "secretary-bird", "category": "پرندگان", "fa": "دبیرمرغ", "en": "Secretary Bird", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Secretary%20Bird%20animal"}, {"id": "cassowary", "category": "پرندگان", "fa": "کاسواری", "en": "Cassowary", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Cassowary%20animal"}, {"id": "emu", "category": "پرندگان", "fa": "امو", "en": "Emu", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Emu%20animal"}, {"id": "ostrich", "category": "پرندگان", "fa": "شترمرغ", "en": "Ostrich", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ostrich%20animal"}, {"id": "kiwi", "category": "پرندگان", "fa": "کیوی", "en": "Kiwi", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Kiwi%20animal"}, {"id": "penguin", "category": "پرندگان", "fa": "پنگوئن", "en": "Penguin", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Penguin%20animal"}, {"id": "macaw", "category": "پرندگان", "fa": "ماکائو", "en": "Macaw", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Macaw%20animal"}, {"id": "cockatoo", "category": "پرندگان", "fa": "کاکادو", "en": "Cockatoo", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Cockatoo%20animal"}, {"id": "hummingbird", "category": "پرندگان", "fa": "مرغ مگس‌خوار", "en": "Hummingbird", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Hummingbird%20animal"}, {"id": "lyrebird", "category": "پرندگان", "fa": "پرنده چنگی", "en": "Lyrebird", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Lyrebird%20animal"}, {"id": "raven", "category": "پرندگان", "fa": "غراب", "en": "Raven", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Raven%20animal"}, {"id": "magpie", "category": "پرندگان", "fa": "زاغی", "en": "Magpie", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Magpie%20animal"}, {"id": "blue-jay", "category": "پرندگان", "fa": "جیجاق آبی", "en": "Blue Jay", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Blue%20Jay%20animal"}, {"id": "roadrunner", "category": "پرندگان", "fa": "دونده جاده", "en": "Roadrunner", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Roadrunner%20animal"}, {"id": "albatross", "category": "پرندگان", "fa": "آلباتروس", "en": "Albatross", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Albatross%20animal"}, {"id": "puffin", "category": "پرندگان", "fa": "پافین", "en": "Puffin", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Puffin%20animal"}, {"id": "partridge", "category": "پرندگان", "fa": "کبک", "en": "Partridge", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Partridge%20animal"}, {"id": "turkey", "category": "پرندگان", "fa": "بوقلمون", "en": "Turkey", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Turkey%20animal"}, {"id": "swan", "category": "پرندگان", "fa": "قو", "en": "Swan", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Swan%20animal"}, {"id": "heron", "category": "پرندگان", "fa": "حواصیل", "en": "Heron", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Heron%20animal"}, {"id": "ibis", "category": "پرندگان", "fa": "اکراس", "en": "Ibis", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ibis%20animal"}, {"id": "hornbill", "category": "پرندگان", "fa": "نوک‌شاخ", "en": "Hornbill", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Hornbill%20animal"}, {"id": "bearded-vulture", "category": "پرندگان", "fa": "هما", "en": "Bearded Vulture", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Bearded%20Vulture%20animal"}, {"id": "red-tailed-hawk", "category": "پرندگان", "fa": "باز دم‌سرخ", "en": "Red-tailed Hawk", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Red-tailed%20Hawk%20animal"}, {"id": "green-peafowl", "category": "پرندگان", "fa": "طاووس سبز", "en": "Green Peafowl", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Green%20Peafowl%20animal"}, {"id": "leopard-gecko", "category": "خزندگان", "fa": "گکوی پلنگی", "en": "Leopard Gecko", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Leopard%20Gecko%20animal"}, {"id": "tokay-gecko", "category": "خزندگان", "fa": "گکوی توکی", "en": "Tokay Gecko", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Tokay%20Gecko%20animal"}, {"id": "komodo-dragon", "category": "خزندگان", "fa": "اژدهای کومودو", "en": "Komodo Dragon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Komodo%20Dragon%20animal"}, {"id": "green-iguana", "category": "خزندگان", "fa": "ایگوانای سبز", "en": "Green Iguana", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Green%20Iguana%20animal"}, {"id": "marine-iguana", "category": "خزندگان", "fa": "ایگوانای دریایی", "en": "Marine Iguana", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Marine%20Iguana%20animal"}, {"id": "chameleon", "category": "خزندگان", "fa": "آفتاب‌پرست", "en": "Chameleon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Chameleon%20animal"}, {"id": "veiled-chameleon", "category": "خزندگان", "fa": "آفتاب‌پرست یمنی", "en": "Veiled Chameleon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Veiled%20Chameleon%20animal"}, {"id": "frilled-lizard", "category": "خزندگان", "fa": "مارمولک یقه‌دار", "en": "Frilled Lizard", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Frilled%20Lizard%20animal"}, {"id": "thorny-devil", "category": "خزندگان", "fa": "شیطان خاردار", "en": "Thorny Devil", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Thorny%20Devil%20animal"}, {"id": "blue-tongued-skink", "category": "خزندگان", "fa": "اسکینک زبان‌آبی", "en": "Blue-tongued Skink", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Blue-tongued%20Skink%20animal"}, {"id": "tuatara", "category": "خزندگان", "fa": "توآتارا", "en": "Tuatara", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Tuatara%20animal"}, {"id": "green-sea-turtle", "category": "خزندگان", "fa": "لاک‌پشت سبز دریایی", "en": "Green Sea Turtle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Green%20Sea%20Turtle%20animal"}, {"id": "hawksbill-turtle", "category": "خزندگان", "fa": "لاک‌پشت منقار عقابی", "en": "Hawksbill Turtle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Hawksbill%20Turtle%20animal"}, {"id": "leatherback-turtle", "category": "خزندگان", "fa": "لاک‌پشت پشت‌چرمی", "en": "Leatherback Turtle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Leatherback%20Turtle%20animal"}, {"id": "alligator-snapping-turtle", "category": "خزندگان", "fa": "لاک‌پشت تمساحی", "en": "Alligator Snapping Turtle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Alligator%20Snapping%20Turtle%20animal"}, {"id": "galapagos-tortoise", "category": "خزندگان", "fa": "لاک‌پشت غول‌پیکر گالاپاگوس", "en": "Galápagos Tortoise", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Gal%C3%A1pagos%20Tortoise%20animal"}, {"id": "american-alligator", "category": "خزندگان", "fa": "تمساح آمریکایی", "en": "American Alligator", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=American%20Alligator%20animal"}, {"id": "saltwater-crocodile", "category": "خزندگان", "fa": "تمساح آب‌شور", "en": "Saltwater Crocodile", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Saltwater%20Crocodile%20animal"}, {"id": "gharial", "category": "خزندگان", "fa": "گاریال", "en": "Gharial", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Gharial%20animal"}, {"id": "king-cobra", "category": "خزندگان", "fa": "شاه‌کبرا", "en": "King Cobra", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=King%20Cobra%20animal"}, {"id": "green-anaconda", "category": "خزندگان", "fa": "آناکوندای سبز", "en": "Green Anaconda", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Green%20Anaconda%20animal"}, {"id": "reticulated-python", "category": "خزندگان", "fa": "پایتون مشبک", "en": "Reticulated Python", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Reticulated%20Python%20animal"}, {"id": "ball-python", "category": "خزندگان", "fa": "پایتون توپی", "en": "Ball Python", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ball%20Python%20animal"}, {"id": "gaboon-viper", "category": "خزندگان", "fa": "افعی گابون", "en": "Gaboon Viper", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Gaboon%20Viper%20animal"}, {"id": "horned-viper", "category": "خزندگان", "fa": "افعی شاخدار", "en": "Horned Viper", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Horned%20Viper%20animal"}, {"id": "coral-snake", "category": "خزندگان", "fa": "مار مرجانی", "en": "Coral Snake", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Coral%20Snake%20animal"}, {"id": "western-diamondback", "category": "خزندگان", "fa": "مار زنگی پشت‌لوزی", "en": "Western Diamondback", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Western%20Diamondback%20animal"}, {"id": "axolotl", "category": "دوزیستان", "fa": "آکسولوتل", "en": "Axolotl", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Axolotl%20animal"}, {"id": "fire-salamander", "category": "دوزیستان", "fa": "سمندر آتشین", "en": "Fire Salamander", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Fire%20Salamander%20animal"}, {"id": "tiger-salamander", "category": "دوزیستان", "fa": "سمندر ببری", "en": "Tiger Salamander", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Tiger%20Salamander%20animal"}, {"id": "olm", "category": "دوزیستان", "fa": "سمندر غار", "en": "Olm", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Olm%20animal"}, {"id": "red-eyed-tree-frog", "category": "دوزیستان", "fa": "قورباغه درختی چشم‌قرمز", "en": "Red-eyed Tree Frog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Red-eyed%20Tree%20Frog%20animal"}, {"id": "glass-frog", "category": "دوزیستان", "fa": "قورباغه شیشه‌ای", "en": "Glass Frog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Glass%20Frog%20animal"}, {"id": "poison-dart-frog", "category": "دوزیستان", "fa": "قورباغه زهرآگین", "en": "Poison Dart Frog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Poison%20Dart%20Frog%20animal"}, {"id": "tomato-frog", "category": "دوزیستان", "fa": "قورباغه گوجه‌ای", "en": "Tomato Frog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Tomato%20Frog%20animal"}, {"id": "surinam-toad", "category": "دوزیستان", "fa": "وزغ سورینام", "en": "Surinam Toad", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Surinam%20Toad%20animal"}, {"id": "bullfrog", "category": "دوزیستان", "fa": "قورباغه گاوی", "en": "Bullfrog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Bullfrog%20animal"}, {"id": "common-toad", "category": "دوزیستان", "fa": "وزغ معمولی", "en": "Common Toad", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Common%20Toad%20animal"}, {"id": "purple-frog", "category": "دوزیستان", "fa": "قورباغه بنفش", "en": "Purple Frog", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Purple%20Frog%20animal"}, {"id": "clownfish", "category": "ماهی‌ها", "fa": "دلقک‌ماهی", "en": "Clownfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Clownfish%20animal"}, {"id": "blue-tang", "category": "ماهی‌ها", "fa": "جراح‌ماهی آبی", "en": "Blue Tang", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Blue%20Tang%20animal"}, {"id": "lionfish", "category": "ماهی‌ها", "fa": "شیرماهی", "en": "Lionfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Lionfish%20animal"}, {"id": "mandarinfish", "category": "ماهی‌ها", "fa": "ماهی ماندارین", "en": "Mandarinfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Mandarinfish%20animal"}, {"id": "seahorse", "category": "ماهی‌ها", "fa": "اسب دریایی", "en": "Seahorse", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Seahorse%20animal"}, {"id": "ocean-sunfish", "category": "ماهی‌ها", "fa": "ماهی خورشیدی", "en": "Ocean Sunfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ocean%20Sunfish%20animal"}, {"id": "great-white-shark", "category": "ماهی‌ها", "fa": "کوسه سفید بزرگ", "en": "Great White Shark", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Great%20White%20Shark%20animal"}, {"id": "whale-shark", "category": "ماهی‌ها", "fa": "کوسه‌نهنگ", "en": "Whale Shark", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Whale%20Shark%20animal"}, {"id": "hammerhead-shark", "category": "ماهی‌ها", "fa": "کوسه سرچکشی", "en": "Hammerhead Shark", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Hammerhead%20Shark%20animal"}, {"id": "manta-ray", "category": "ماهی‌ها", "fa": "سفره‌ماهی مانتا", "en": "Manta Ray", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Manta%20Ray%20animal"}, {"id": "electric-eel", "category": "ماهی‌ها", "fa": "مارماهی الکتریکی", "en": "Electric Eel", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Electric%20Eel%20animal"}, {"id": "anglerfish", "category": "ماهی‌ها", "fa": "ماهی راهب", "en": "Anglerfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Anglerfish%20animal"}, {"id": "pufferfish", "category": "ماهی‌ها", "fa": "بادکنک‌ماهی", "en": "Pufferfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Pufferfish%20animal"}, {"id": "arapaima", "category": "ماهی‌ها", "fa": "آراپایما", "en": "Arapaima", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Arapaima%20animal"}, {"id": "coelacanth", "category": "ماهی‌ها", "fa": "سیلکانت", "en": "Coelacanth", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Coelacanth%20animal"}, {"id": "betta", "category": "ماهی‌ها", "fa": "ماهی فایتر", "en": "Betta Fish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Betta%20Fish%20animal"}, {"id": "koi", "category": "ماهی‌ها", "fa": "کوی", "en": "Koi", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Koi%20animal"}, {"id": "mudskipper", "category": "ماهی‌ها", "fa": "ماهی گل‌خورک", "en": "Mudskipper", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Mudskipper%20animal"}, {"id": "flying-fish", "category": "ماهی‌ها", "fa": "ماهی پرنده", "en": "Flying Fish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Flying%20Fish%20animal"}, {"id": "viperfish", "category": "ماهی‌ها", "fa": "افعی‌ماهی", "en": "Viperfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Viperfish%20animal"}, {"id": "blobfish", "category": "ماهی‌ها", "fa": "ماهی قطره‌ای", "en": "Blobfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Blobfish%20animal"}, {"id": "goblin-shark", "category": "ماهی‌ها", "fa": "کوسه گابلین", "en": "Goblin Shark", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Goblin%20Shark%20animal"}, {"id": "cuttlefish", "category": "بی‌مهرگان", "fa": "ماهی مرکب", "en": "Cuttlefish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Cuttlefish%20animal"}, {"id": "blue-ringed-octopus", "category": "بی‌مهرگان", "fa": "اختاپوس حلقه‌آبی", "en": "Blue-ringed Octopus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Blue-ringed%20Octopus%20animal"}, {"id": "giant-pacific-octopus", "category": "بی‌مهرگان", "fa": "اختاپوس غول‌پیکر آرام", "en": "Giant Pacific Octopus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Giant%20Pacific%20Octopus%20animal"}, {"id": "nautilus", "category": "بی‌مهرگان", "fa": "ناتیلوس", "en": "Nautilus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Nautilus%20animal"}, {"id": "jellyfish", "category": "بی‌مهرگان", "fa": "عروس دریایی", "en": "Jellyfish", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Jellyfish%20animal"}, {"id": "portuguese-man-o-war", "category": "بی‌مهرگان", "fa": "فیزالیا", "en": "Portuguese Man o' War", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Portuguese%20Man%20o%27%20War%20animal"}, {"id": "peacock-mantis-shrimp", "category": "بی‌مهرگان", "fa": "میگوی آخوندکی طاووسی", "en": "Peacock Mantis Shrimp", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Peacock%20Mantis%20Shrimp%20animal"}, {"id": "mantis-shrimp", "category": "بی‌مهرگان", "fa": "میگوی آخوندکی", "en": "Mantis Shrimp", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Mantis%20Shrimp%20animal"}, {"id": "horseshoe-crab", "category": "بی‌مهرگان", "fa": "خرچنگ نعل‌اسبی", "en": "Horseshoe Crab", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Horseshoe%20Crab%20animal"}, {"id": "coconut-crab", "category": "بی‌مهرگان", "fa": "خرچنگ نارگیلی", "en": "Coconut Crab", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Coconut%20Crab%20animal"}, {"id": "hermit-crab", "category": "بی‌مهرگان", "fa": "خرچنگ گوشه‌گیر", "en": "Hermit Crab", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Hermit%20Crab%20animal"}, {"id": "leaf-insect", "category": "بی‌مهرگان", "fa": "حشره برگ‌مانند", "en": "Leaf Insect", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Leaf%20Insect%20animal"}, {"id": "orchid-mantis", "category": "بی‌مهرگان", "fa": "آخوندک ارکیده‌ای", "en": "Orchid Mantis", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Orchid%20Mantis%20animal"}, {"id": "praying-mantis", "category": "بی‌مهرگان", "fa": "آخوندک", "en": "Praying Mantis", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Praying%20Mantis%20animal"}, {"id": "atlas-moth", "category": "بی‌مهرگان", "fa": "شب‌پره اطلس", "en": "Atlas Moth", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Atlas%20Moth%20animal"}, {"id": "luna-moth", "category": "بی‌مهرگان", "fa": "شب‌پره لونا", "en": "Luna Moth", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Luna%20Moth%20animal"}, {"id": "emperor-butterfly", "category": "بی‌مهرگان", "fa": "پروانه امپراتور", "en": "Emperor Butterfly", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Emperor%20Butterfly%20animal"}, {"id": "blue-morpho", "category": "بی‌مهرگان", "fa": "پروانه مورفو آبی", "en": "Blue Morpho", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Blue%20Morpho%20animal"}, {"id": "goliath-beetle", "category": "بی‌مهرگان", "fa": "سوسک جالوت", "en": "Goliath Beetle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Goliath%20Beetle%20animal"}, {"id": "rhinoceros-beetle", "category": "بی‌مهرگان", "fa": "سوسک کرگدنی", "en": "Rhinoceros Beetle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Rhinoceros%20Beetle%20animal"}, {"id": "stag-beetle", "category": "بی‌مهرگان", "fa": "سوسک گوزنی", "en": "Stag Beetle", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Stag%20Beetle%20animal"}, {"id": "firefly", "category": "بی‌مهرگان", "fa": "کرم شب‌تاب", "en": "Firefly", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Firefly%20animal"}, {"id": "dragonfly", "category": "بی‌مهرگان", "fa": "سنجاقک", "en": "Dragonfly", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Dragonfly%20animal"}, {"id": "tarantula", "category": "بی‌مهرگان", "fa": "رتیل", "en": "Tarantula", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Tarantula%20animal"}, {"id": "peacock-spider", "category": "بی‌مهرگان", "fa": "عنکبوت طاووسی", "en": "Peacock Spider", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Peacock%20Spider%20animal"}, {"id": "scorpion", "category": "بی‌مهرگان", "fa": "عقرب", "en": "Scorpion", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Scorpion%20animal"}, {"id": "giant-centipede", "category": "بی‌مهرگان", "fa": "صدپای غول‌پیکر", "en": "Giant Centipede", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Giant%20Centipede%20animal"}, {"id": "giant-isopod", "category": "بی‌مهرگان", "fa": "خرخاکی غول‌پیکر", "en": "Giant Isopod", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Giant%20Isopod%20animal"}, {"id": "trilobite", "category": "جانوران پیشاتاریخی", "fa": "تریلوبیت", "en": "Trilobite", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Trilobite%20animal"}, {"id": "ammonite", "category": "جانوران پیشاتاریخی", "fa": "آمونیت", "en": "Ammonite", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ammonite%20animal"}, {"id": "dunkleosteus", "category": "جانوران پیشاتاریخی", "fa": "دانکلئوستئوس", "en": "Dunkleosteus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Dunkleosteus%20animal"}, {"id": "megalodon", "category": "جانوران پیشاتاریخی", "fa": "مگالودون", "en": "Megalodon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Megalodon%20animal"}, {"id": "mosasaurus", "category": "جانوران پیشاتاریخی", "fa": "موساسور", "en": "Mosasaurus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Mosasaurus%20animal"}, {"id": "plesiosaurus", "category": "جانوران پیشاتاریخی", "fa": "پلیسیوسور", "en": "Plesiosaurus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Plesiosaurus%20animal"}, {"id": "ichthyosaur", "category": "جانوران پیشاتاریخی", "fa": "ایکتیوسور", "en": "Ichthyosaur", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ichthyosaur%20animal"}, {"id": "spinosaurus", "category": "جانوران پیشاتاریخی", "fa": "اسپینوسور", "en": "Spinosaurus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Spinosaurus%20animal"}, {"id": "tyrannosaurus-rex", "category": "جانوران پیشاتاریخی", "fa": "تیرانوسوروس رکس", "en": "Tyrannosaurus Rex", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Tyrannosaurus%20Rex%20animal"}, {"id": "triceratops", "category": "جانوران پیشاتاریخی", "fa": "تریسراتوپس", "en": "Triceratops", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Triceratops%20animal"}, {"id": "stegosaurus", "category": "جانوران پیشاتاریخی", "fa": "استگوسور", "en": "Stegosaurus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Stegosaurus%20animal"}, {"id": "ankylosaurus", "category": "جانوران پیشاتاریخی", "fa": "آنکیلوسور", "en": "Ankylosaurus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ankylosaurus%20animal"}, {"id": "parasaurolophus", "category": "جانوران پیشاتاریخی", "fa": "پاراسورولوفوس", "en": "Parasaurolophus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Parasaurolophus%20animal"}, {"id": "pachycephalosaurus", "category": "جانوران پیشاتاریخی", "fa": "پاچیسفالوسور", "en": "Pachycephalosaurus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Pachycephalosaurus%20animal"}, {"id": "therizinosaurus", "category": "جانوران پیشاتاریخی", "fa": "تریزینوسور", "en": "Therizinosaurus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Therizinosaurus%20animal"}, {"id": "quetzalcoatlus", "category": "جانوران پیشاتاریخی", "fa": "کتزالکواتلوس", "en": "Quetzalcoatlus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Quetzalcoatlus%20animal"}, {"id": "pteranodon", "category": "جانوران پیشاتاریخی", "fa": "پترانودون", "en": "Pteranodon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Pteranodon%20animal"}, {"id": "smilodon", "category": "جانوران پیشاتاریخی", "fa": "اسمایلودون", "en": "Smilodon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Smilodon%20animal"}, {"id": "woolly-mammoth", "category": "جانوران پیشاتاریخی", "fa": "ماموت پشمالو", "en": "Woolly Mammoth", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Woolly%20Mammoth%20animal"}, {"id": "dire-wolf", "category": "جانوران پیشاتاریخی", "fa": "گرگ وحشت", "en": "Dire Wolf", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Dire%20Wolf%20animal"}, {"id": "giant-ground-sloth", "category": "جانوران پیشاتاریخی", "fa": "تنبل زمینی غول‌پیکر", "en": "Giant Ground Sloth", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Giant%20Ground%20Sloth%20animal"}, {"id": "glyptodon", "category": "جانوران پیشاتاریخی", "fa": "گلیپتودون", "en": "Glyptodon", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Glyptodon%20animal"}, {"id": "deinonychus", "category": "جانوران پیشاتاریخی", "fa": "دینونیکوس", "en": "Deinonychus", "commons": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Deinonychus%20animal"}]</script>
+<script>
+(()=>{
+const slots=JSON.parse(document.getElementById('slot-data').textContent);
+const animals=JSON.parse(document.getElementById('animal-data').textContent);
+const referenceData=JSON.parse(document.getElementById('animal-reference-data').textContent);
+const categoryNames={mammals:['پستانداران','Mammals'],birds:['پرندگان','Birds'],reptiles:['خزندگان','Reptiles'],amphibians:['دوزیستان','Amphibians'],fish:['ماهی‌ها','Fish'],invertebrates:['بی‌مهرگان','Invertebrates'],prehistoric:['جانوران پیشاتاریخی','Prehistoric Animals']};
+function getReference(value){
+ if(!value)return null;
+ return animals.find(a=>a.name.fa===value.fa&&a.name.en===value.en)||null;
+}
+let lastReferenceIndices=null;
+function showReferences(indices,scroll=true){
+ lastReferenceIndices=[...indices];
+ const chosen=indices.map(i=>({slot:i,animal:getReference(state[i].value)})).filter(x=>x.animal);
+ const board=$('animalReferenceBoard'),grid=$('animalReferenceGrid');
+ board.hidden=false;grid.innerHTML='';
+ chosen.forEach(({slot,animal})=>{
+  const ref=referenceData.find(r=>r.id===animal.id);if(!ref)return;
+  const card=document.createElement('article');card.className='animal-reference-card';
+  const imageWrap=document.createElement('div');imageWrap.className='animal-reference-image-wrap';
+  const img=document.createElement('img');img.loading='lazy';img.alt=animal.name[lang];img.src='images/'+animal.category+'/'+animal.id+'.webp';
+  const enlarge=document.createElement('button');enlarge.className='animal-reference-enlarge';enlarge.type='button';enlarge.title=t('نمایش تصویر در اندازه بزرگ‌تر','View image larger');enlarge.setAttribute('aria-label',enlarge.title);enlarge.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg><span>'+t('بزرگ‌نمایی','Enlarge')+'</span>';
+  enlarge.addEventListener('click',()=>openAnimalImage(img.currentSrc||img.src,img.alt));
+  img.onerror=()=>{img.alt=t('تصویر این حیوان در مسیر محلی پیدا نشد','Local image not found');img.style.opacity='.35';enlarge.disabled=true};
+  imageWrap.append(img,enlarge);
+  const info=document.createElement('div');info.className='animal-reference-info';
+  const meta=document.createElement('div');meta.className='animal-reference-meta';
+  const tag=document.createElement('span');tag.className='animal-reference-tag';tag.textContent=lang==='fa'?slots[slot][1]:slots[slot][2];
+  const cat=document.createElement('span');cat.textContent=categoryNames[animal.category]?.[lang==='fa'?0:1]||animal.category;meta.append(tag,cat);
+  const name=document.createElement('div');name.className='animal-reference-name';name.textContent=animal.name[lang];
+  const credit=document.createElement('div');credit.className='animal-reference-credit';
+  const link=document.createElement('a');link.href=ref.commons;link.target='_blank';link.rel='noopener';link.textContent=t('رفرنس / جست‌وجوی تصویر در ویکی‌مدیا','Image reference on Wikimedia Commons');
+  credit.append(link);info.append(meta,name,credit);card.append(imageWrap,info);grid.append(card);
+ });
+ $('referenceCount').textContent=t(chosen.length+' رفرنس از بخش‌های جانوری انتخاب‌شده',''+chosen.length+' references from selected animal parts');
+ if(!chosen.length){grid.innerHTML='<p class="animal-empty">'+t('هنوز بخش جانوری انتخاب نشده است.','No animal parts selected yet.')+'</p>'}
+ if(scroll)board.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function hideReferences(){$('animalReferenceBoard').hidden=true;lastReferenceIndices=null}
+window.renderAnimalReferences=()=>{if(lastReferenceIndices&&!$('animalReferenceBoard').hidden)showReferences(lastReferenceIndices,false)};
+
+let animalImagePreviousFocus=null;
+let animalImagePreviousOverflow='';
+function openAnimalImage(src,alt=''){
+ const modal=$('animalImageModal'),image=$('animalImageModalImg');
+ if(!src)return;
+ animalImagePreviousFocus=document.activeElement;
+ animalImagePreviousOverflow=document.body.style.overflow;
+ image.src=src;image.alt=alt;
+ modal.hidden=false;
+ document.body.style.overflow='hidden';
+ $('animalImageModalClose').focus();
+}
+function closeAnimalImage(){
+ const modal=$('animalImageModal');
+ if(modal.hidden)return;
+ modal.hidden=true;
+ $('animalImageModalImg').removeAttribute('src');
+ document.body.style.overflow=animalImagePreviousOverflow;
+ if(animalImagePreviousFocus&&animalImagePreviousFocus.isConnected)animalImagePreviousFocus.focus();
+}
+
+const extras=[
+{fa:'شاخ‌های مارپیچ',en:'Spiral horns'},{fa:'تیغه‌های استخوانی',en:'Bony plates'},{fa:'یال بلند',en:'Long mane'},
+{fa:'کیسه زیر گلو',en:'Throat pouch'},{fa:'پرهای تاج‌مانند',en:'Crest feathers'},{fa:'خارهای پشت',en:'Back spines'},
+{fa:'سبیل‌های بلند',en:'Long whiskers'},{fa:'باله‌های کناری',en:'Side fins'},{fa:'بال‌های کوچک',en:'Small wings'},
+{fa:'پوست نیمه‌شفاف',en:'Translucent skin'},{fa:'دم دوشاخه',en:'Forked tail'},{fa:'پوزه زره‌پوش',en:'Armoured muzzle'},
+{fa:'گوش‌های بادبزنی',en:'Fan-shaped ears'},{fa:'چنگال‌های خمیده',en:'Curved claws'},{fa:'کیسه حمل بچه',en:'A baby pouch'},
+{fa:'شاخک‌های حساس',en:'Sensitive antennae'},{fa:'خطوط درخشان',en:'Glowing stripes'},{fa:'یک چشم سوم',en:'A third eye'}
+];
+const categories=[
+['mammals','پستانداران','Mammals'],['birds','پرندگان','Birds'],['reptiles','خزندگان','Reptiles'],
+['amphibians','دوزیستان','Amphibians'],['fish','ماهی‌ها','Fish'],['invertebrates','بی‌مهرگان','Invertebrates'],
+['prehistoric','جانوران پیشاتاریخی','Prehistoric Animals']
+];
+const state=slots.map(()=>({value:null,locked:false}));
+let activeCategories=new Set(categories.map(x=>x[0]));
+let lang=localStorage.getItem('animal-generator-lang')||'fa';
+const $=id=>document.getElementById(id);
+const t=(fa,en)=>lang==='fa'?fa:en;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function animalPool(){return animals.filter(a=>activeCategories.has(a.category))}
+function choose(i){
+ if(i===9){const pool=animalPool();return pool.length?pick(pool).name:null;}
+ if(i===10)return pick(extras);
+ const pool=animalPool();return pool.length?pick(pool).name:null;
+}
+function generateOne(i){
+ const value=choose(i);
+ if(!value){notify(t('برای این فیلتر جانوری پیدا نشد.','No animals found for these filters.'));return}
+ state[i].value=value;renderSlots();
+}
+function generateAll(){
+ let count=0;
+ state.forEach((s,i)=>{if(!s.locked){const v=choose(i);if(v){s.value=v;count++}}});
+ renderSlots();notify(t('بخش‌های آزاد بازتولید شدند.','Unlocked parts regenerated.'));
+}
+function resetAll(){state.forEach(s=>{s.value=null;s.locked=false});renderSlots();notify(t('همه بخش‌ها پاک شدند.','All parts have been reset.'))}
+function toggleLock(i){state[i].locked=!state[i].locked;renderSlots()}
+function searchValue(i){
+ const v=state[i].value;if(!v)return;
+ const url='https://www.google.com/search?q='+encodeURIComponent(v[lang]);
+ window.open(url,'_blank','noopener,noreferrer');
+}
+function renderSlots(){
+ lang=localStorage.getItem('animal-generator-lang')||document.documentElement.lang||'fa';
+ const host=$('animalSlots');host.innerHTML='';
+ state.forEach((s,i)=>{
+  const row=document.createElement('div');row.className='animal-slot'+(s.value?' filled':'');
+  const label=document.createElement('div');label.className='animal-slot-label';label.textContent=lang==='fa'?slots[i][1]:slots[i][2];
+  const value=document.createElement('div');value.className='animal-slot-value'+(s.value?'':' empty');
+  value.textContent=s.value?s.value[lang]:t('هنوز انتخاب نشده','Not generated yet');
+  const actions=document.createElement('div');actions.className='animal-slot-actions';
+  if(i<10){
+   const reference=document.createElement('button');reference.className='animal-icon-btn animal-reference-btn';reference.type='button';reference.textContent=t('رفرنس','Ref');reference.title=t('نمایش رفرنس این انتخاب','Show reference for this result');reference.disabled=!s.value;reference.addEventListener('click',()=>showReferences([i]));actions.append(reference);
+  }
+  const regen=document.createElement('button');regen.className='animal-icon-btn';regen.type='button';regen.title=t('تولید دوباره این بخش','Regenerate this part');regen.setAttribute('aria-label',regen.title);regen.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4.8 9A7.5 7.5 0 0 1 18 6l2 1M4 17v-5h5"/><path d="M19.2 15A7.5 7.5 0 0 1 6 18l-2-1"/></svg>';regen.addEventListener('click',()=>generateOne(i));
+  const search=document.createElement('button');search.className='animal-icon-btn';search.type='button';search.title=t('جست‌وجو در گوگل','Search on Google');search.setAttribute('aria-label',search.title);search.disabled=!s.value;search.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>';search.addEventListener('click',()=>searchValue(i));
+  const lock=document.createElement('button');lock.className='animal-icon-btn'+(s.locked?' locked':'');lock.type='button';lock.title=s.locked?t('باز کردن قفل بخش','Unlock this part'):t('قفل کردن بخش','Lock this part');lock.setAttribute('aria-label',lock.title);lock.innerHTML=s.locked?'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>':'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>';lock.addEventListener('click',()=>toggleLock(i));
+  actions.append(regen,search,lock);row.append(label,value,actions);host.append(row);
+ });
+ const n=state.filter(s=>s.value).length;$('progressCount').textContent=n+' / 11';$('progressFill').style.width=(n/11*100)+'%';
+}
+function renderFilters(){
+ const host=$('animalFilters');host.innerHTML='';
+ categories.forEach(([id,fa,en])=>{
+  const b=document.createElement('button');b.type='button';b.className='animal-chip'+(activeCategories.has(id)?' active':'');b.setAttribute('aria-pressed',String(activeCategories.has(id)));b.textContent=lang==='fa'?fa:en;
+  b.addEventListener('click',()=>{if(activeCategories.has(id))activeCategories.delete(id);else activeCategories.add(id);renderFilters()});host.append(b);
+ });
+}
+let toastTimer;function notify(message){const el=$('animalToast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+$('generateAll').addEventListener('click',generateAll);$('resetAll').addEventListener('click',resetAll);
+$('showAllReferences').addEventListener('click',()=>showReferences(state.map((_,i)=>i)));
+$('hideReferences').addEventListener('click',hideReferences);
+$('animalImageModalClose').addEventListener('click',closeAnimalImage);
+$('animalImageModal').addEventListener('click',event=>{if(event.target===$('animalImageModal'))closeAnimalImage()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAnimalImage()});
+window.renderAnimalSlots=renderSlots;window.renderAnimalFilters=renderFilters;
+renderSlots();renderFilters();
+})();
+</script>
+</body>
+</html>
