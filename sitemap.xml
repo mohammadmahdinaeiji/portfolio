@@ -95,4 +95,20 @@
     <priority>0.60</priority>
   </url>
 
+
+  <url>
+    <loc>https://mohammadmahdinaeiji.ir/blog/khoone-space/</loc>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://mohammadmahdinaeiji.ir/tools/random-animal-generator/</loc>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://mohammadmahdinaeiji.ir/tools/</loc>
+    <priority>0.80</priority>
+  </url>
+
 </urlset>
