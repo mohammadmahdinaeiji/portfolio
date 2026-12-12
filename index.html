@@ -433,6 +433,45 @@
         .blog-card-link:hover img{transform:scale(1.045)}
         .blog-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
 
+        /* Creative Tools */
+        .tools-section{width:min(1180px,calc(100% - 40px));margin:0 auto 100px}
+        .tools-card{
+            display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+            min-height:300px;overflow:hidden;border:1px solid var(--line);
+            border-radius:24px;background:var(--surface);color:var(--text);
+            text-decoration:none;transition:transform .35s ease,border-color .3s ease,box-shadow .35s ease;
+        }
+        .tools-card:hover{transform:translateY(-6px);border-color:rgba(16,185,129,.5);box-shadow:var(--shadow)}
+        .tools-cover{
+            position:relative;min-height:300px;overflow:hidden;display:grid;place-items:center;
+            background:radial-gradient(circle at 50% 48%,rgba(16,185,129,.22),transparent 36%),
+                       linear-gradient(145deg,#17251f 0%,#101419 58%,#0b0d10 100%);
+            isolation:isolate;
+        }
+        .tools-cover::before,.tools-cover::after{
+            content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;
+            width:290px;height:290px;pointer-events:none;
+        }
+        .tools-cover::after{width:390px;height:390px;border-style:dashed;opacity:.55}
+        .tools-cover-art{position:relative;z-index:1;width:min(74%,310px);height:auto;filter:drop-shadow(0 18px 35px rgba(0,0,0,.35));transition:transform .6s ease}
+        .tools-card:hover .tools-cover-art{transform:rotate(-4deg) scale(1.045)}
+        .tools-cover-tag{
+            position:absolute;z-index:2;top:20px;left:20px;padding:8px 11px;border:1px solid rgba(255,255,255,.2);
+            border-radius:30px;background:rgba(0,0,0,.22);color:#fff;font:600 10px/1.2 system-ui,sans-serif;
+            letter-spacing:.12em;direction:ltr;
+        }
+        .tools-cover-index{position:absolute;z-index:2;right:22px;bottom:18px;color:rgba(255,255,255,.55);font:500 11px system-ui,sans-serif;letter-spacing:.16em;direction:ltr}
+        .tools-card-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,48px)}
+        .tools-card-meta{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--accent);font-size:11px;font-weight:700}
+        .tools-card-number{color:var(--muted);font:500 11px system-ui,sans-serif;direction:ltr}
+        .tools-card-copy h3{margin:0;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;line-height:1.35}
+        .tools-card-copy p{max-width:470px;margin:13px 0 25px;color:var(--muted);font-size:13px;line-height:2}
+        .tools-card-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 17px;border-radius:12px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;transition:background .2s,transform .2s}
+        .tools-card:hover .tools-card-cta{background:#0b6346;transform:translateY(-2px)}
+        html[dir="ltr"] .tools-card-copy{align-items:flex-start;text-align:left}
+        html[dir="ltr"] .tools-card-meta{direction:ltr}
+        html[dir="ltr"] .tools-card-cta{direction:ltr}
+
         /* Contact */
         .contact-section{width:min(1180px,calc(100% - 40px));margin:0 auto 70px}
         .contact-box{
@@ -657,6 +696,19 @@
             footer span{display:block;margin-top:8px}
             .contact-fab{right:14px;bottom:14px}
             .contact-menu{right:14px;bottom:80px}
+        }
+
+        @media(max-width:900px){
+            .tools-card{grid-template-columns:1fr 1fr;min-height:270px}
+            .tools-cover{min-height:270px}
+        }
+        @media(max-width:600px){
+            .tools-section{width:calc(100% - 28px);margin-bottom:70px}
+            .tools-card{grid-template-columns:1fr;min-height:0}
+            .tools-cover{min-height:230px}
+            .tools-card-copy{padding:22px}
+            .tools-card-copy p{font-size:12px;margin:10px 0 20px}
+            .tools-card-copy h3{font-size:21px}
         }
 
         @media(prefers-reduced-motion:reduce){
@@ -1029,6 +1081,60 @@
                     </div>
                 </a>
             </div>
+        </section>
+
+        <section class="tools-section" id="tools">
+            <div class="section-head">
+                <div>
+                    <div class="section-kicker" data-fa="ابزارهای خلاقانه" data-en="CREATIVE TOOLS">ابزارهای خلاقانه</div>
+                    <h2 class="section-title">
+    <a href="https://mohammadmahdinaeiji.ir/tools/"
+       data-fa="ابزارها"
+       data-en="Tools"
+       style="color: inherit; text-decoration: none;">
+        ابزارها
+    </a>
+</h2>
+                </div>
+                <p class="section-desc"
+                   data-fa="ابزارهایی برای ایده‌پردازی، تجربه‌کردن و باز کردن مسیرهای تازه در فرایند طراحی."
+                   data-en="A collection of tools for brainstorming, experimentation, and discovering new directions in the design process.">
+                    ابزارهایی برای ایده‌پردازی، تجربه‌کردن و باز کردن مسیرهای تازه در فرایند طراحی.
+                </p>
+            </div>
+
+            <a class="tools-card" href="https://mohammadmahdinaeiji.ir/tools/random-animal-generator/"
+               aria-label="مولد تصادفی حیوانات — شروع ایده‌پردازی">
+                <div class="tools-cover" aria-hidden="true">
+                    <span class="tools-cover-tag" data-fa="ابزار ایده‌پردازی" data-en="IDEATION TOOL">ابزار ایده‌پردازی</span>
+                    <svg class="tools-cover-art" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M210 42L247 76L295 67L307 115L351 139L330 183L347 229L299 246L274 286L229 266L184 286L159 246L111 229L128 183L107 139L151 115L163 67L210 76V42Z" fill="#10B981" fill-opacity=".13" stroke="#7DE4B9" stroke-opacity=".72" stroke-width="2"/>
+                        <path d="M210 78C185 78 166 97 166 121C166 140 177 153 190 163L174 197L204 188L221 211L239 188L269 197L252 163C265 153 276 140 276 121C276 97 255 78 230 78H210Z" fill="#D9FBEA" fill-opacity=".94"/>
+                        <path d="M177 113L151 89L155 137L177 145M259 113L285 89L281 137L259 145" fill="#A7F3D0" stroke="#D9FBEA" stroke-width="5" stroke-linejoin="round"/>
+                        <ellipse cx="194" cy="128" rx="5" ry="8" fill="#102019"/><ellipse cx="242" cy="128" rx="5" ry="8" fill="#102019"/>
+                        <path d="M211 145L224 145L217.5 153L211 145Z" fill="#102019"/><path d="M217 153C213 161 204 163 198 158M217 153C221 161 230 163 236 158" stroke="#102019" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="92" cy="80" r="8" fill="#FCD34D"/><circle cx="329" cy="91" r="5" fill="#FCD34D"/><circle cx="319" cy="225" r="9" fill="#34D399"/><circle cx="95" cy="220" r="5" fill="#34D399"/>
+                        <path d="M69 143L93 143M81 131V155M321 48L321 68M311 58H331" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M105 265L119 251L133 265M287 42L301 28L315 42" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="tools-cover-index">RANDOM CREATURE / 01</span>
+                </div>
+                <div class="tools-card-copy">
+                    <div class="tools-card-meta">
+                        <span data-fa="ایده‌پردازی و طراحی شخصیت" data-en="IDEATION & CHARACTER DESIGN">ایده‌پردازی و طراحی شخصیت</span>
+                        <span class="tools-card-number">01</span>
+                    </div>
+                    <h3 data-fa="مولد تصادفی حیوانات" data-en="Random Animal Generator">مولد تصادفی حیوانات</h3>
+                    <p data-fa="۱۱ ویژگی را تصادفی انتخاب کن و از ترکیب آن‌ها برای طراحی یک موجود تازه ایده بگیر. هر بخش را جداگانه تغییر بده، قفل کن یا برای شناخت بیشتر در گوگل جست‌وجو کن."
+                       data-en="Randomly generate 11 traits and combine them to imagine a new creature. Change or lock each trait independently, or search Google to explore it further.">
+                        ۱۱ ویژگی را تصادفی انتخاب کن و از ترکیب آن‌ها برای طراحی یک موجود تازه ایده بگیر. هر بخش را جداگانه تغییر بده، قفل کن یا برای شناخت بیشتر در گوگل جست‌وجو کن.
+                    </p>
+                    <span class="tools-card-cta">
+                        <span data-fa="شروع ایده‌پردازی" data-en="Start Exploring Ideas">شروع ایده‌پردازی</span>
+                        <span aria-hidden="true">↗</span>
+                    </span>
+                </div>
+            </a>
         </section>
 
         <section class="contact-section" id="contact">
@@ -1542,6 +1648,13 @@
                 loaderTitle.textContent = safeLang === "fa"
                     ? "محمد مهدی نائیجی پورتفولیو"
                     : "Mohammadmahdi Naeiji Portfolio";
+            }
+
+            const toolsCard = document.querySelector(".tools-card");
+            if (toolsCard) {
+                toolsCard.setAttribute("aria-label", safeLang === "fa"
+                    ? "مولد تصادفی حیوانات — شروع ایده‌پردازی"
+                    : "Random Animal Generator — Start Exploring Ideas");
             }
 
             document.documentElement.lang = safeLang;
