@@ -1953,8 +1953,13 @@
 
             suppressClick = true;
             window.setTimeout(() => { suppressClick = false; }, 500);
-            if (deltaX < 0) next();
-            else previous();
+            if (isRtl()) {
+                if (deltaX < 0) previous();
+                else next();
+            } else {
+                if (deltaX < 0) next();
+                else previous();
+            }
         });
 
         viewport.addEventListener("pointercancel", () => {
