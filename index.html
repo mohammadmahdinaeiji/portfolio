@@ -721,6 +721,38 @@
             width:100%;position:relative;overflow:hidden;
             border-radius:22px;touch-action:pan-y;
         }
+        .blog-carousel-control{
+            position:absolute;top:50%;z-index:5;
+            width:44px;height:44px;padding:0;
+            display:grid;place-items:center;
+            border:1px solid var(--line);border-radius:50%;
+            background:rgba(10,12,15,.72);color:#fff;
+            box-shadow:0 8px 24px rgba(0,0,0,.24);
+            backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+            font-size:28px;line-height:1;cursor:pointer;
+            transform:translateY(-50%);
+            transition:background .2s,border-color .2s,transform .2s,opacity .2s;
+        }
+        .blog-carousel-control-left{left:14px}
+        .blog-carousel-control-right{right:14px}
+        .blog-carousel-control:hover{
+            background:var(--accent);border-color:var(--accent);
+            transform:translateY(-50%) scale(1.06);
+        }
+        .blog-carousel-control:focus-visible{
+            outline:2px solid var(--accent);outline-offset:3px;
+        }
+        .blog-carousel-control > span[aria-hidden="true"]{
+            direction:ltr;unicode-bidi:isolate;
+        }
+        .blog-carousel-control-label{
+            position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+            overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+        }
+        body.light .blog-carousel-control{
+            background:rgba(255,255,255,.86);color:#101216;
+        }
+        body.light .blog-carousel-control:hover{color:#fff}
         .blog-card-grid{
             display:flex !important;flex-direction:row;flex-wrap:nowrap;
             align-items:stretch;gap:14px;width:100%;
@@ -1070,6 +1102,14 @@
 
             <div class="blog-carousel-viewport" id="blogCarouselViewport"
                  role="region" aria-label="چرخ‌وفلک مطالب وبلاگ" aria-roledescription="carousel">
+                <button class="blog-carousel-control blog-carousel-control-left" id="blogCarouselLeft" type="button" aria-controls="blogCardTrack">
+                    <span aria-hidden="true" dir="ltr">‹</span>
+                    <span class="blog-carousel-control-label" data-fa="حرکت به چپ" data-en="Move left">حرکت به چپ</span>
+                </button>
+                <button class="blog-carousel-control blog-carousel-control-right" id="blogCarouselRight" type="button" aria-controls="blogCardTrack">
+                    <span aria-hidden="true" dir="ltr">›</span>
+                    <span class="blog-carousel-control-label" data-fa="حرکت به راست" data-en="Move right">حرکت به راست</span>
+                </button>
                 <div class="blog-card-grid" id="blogCardTrack">
                 <a class="blog-card-template blog-card-link blog-card-khoone"
                    href="/blog/khoone-space/"
@@ -1764,6 +1804,8 @@
         const section = document.getElementById("blog");
         const viewport = document.getElementById("blogCarouselViewport");
         const track = document.getElementById("blogCardTrack");
+        const leftButton = document.getElementById("blogCarouselLeft");
+        const rightButton = document.getElementById("blogCarouselRight");
 
         if (!section || !viewport || !track) return;
 
@@ -1851,6 +1893,80 @@
             setPosition(true);
             if (reducedMotion.matches) finishTransition();
         }
+
+        function previous() {
+            if (isTransitioning || originalCount <= visibleCount) return;
+            isTransitioning = true;
+
+            if (currentIndex <= 0) {
+                // Reposition to the appended first-card clone, then animate to the last card.
+                currentIndex = originalCount;
+                setPosition(false);
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        currentIndex -= 1;
+                        setPosition(!reducedMotion.matches);
+                        if (reducedMotion.matches) isTransitioning = false;
+                    });
+                });
+                return;
+            }
+
+            currentIndex -= 1;
+            setPosition(true);
+            if (reducedMotion.matches) finishTransition();
+        }
+
+        // Keep the physical left/right controls intuitive in both reading directions.
+        leftButton?.addEventListener("click", () => {
+            if (isRtl()) next();
+            else previous();
+        });
+        rightButton?.addEventListener("click", () => {
+            if (isRtl()) previous();
+            else next();
+        });
+
+        // Touch swipe: swipe left to advance and swipe right to go back.
+        let touchStart = null;
+        let suppressClick = false;
+        const SWIPE_THRESHOLD = 45;
+
+        viewport.addEventListener("pointerdown", event => {
+            if (event.pointerType === "mouse" || event.target.closest("button")) return;
+            touchStart = {
+                pointerId: event.pointerId,
+                x: event.clientX,
+                y: event.clientY
+            };
+            try { viewport.setPointerCapture(event.pointerId); } catch (_) {}
+        }, { passive: true });
+
+        viewport.addEventListener("pointerup", event => {
+            if (!touchStart || touchStart.pointerId !== event.pointerId) return;
+
+            const deltaX = event.clientX - touchStart.x;
+            const deltaY = event.clientY - touchStart.y;
+            touchStart = null;
+
+            if (Math.abs(deltaX) < SWIPE_THRESHOLD || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+
+            suppressClick = true;
+            window.setTimeout(() => { suppressClick = false; }, 500);
+            if (deltaX < 0) next();
+            else previous();
+        });
+
+        viewport.addEventListener("pointercancel", () => {
+            touchStart = null;
+        });
+
+        viewport.addEventListener("click", event => {
+            if (!suppressClick) return;
+            suppressClick = false;
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
 
         function stopAutoplay() {
             if (autoplayTimer) window.clearInterval(autoplayTimer);
