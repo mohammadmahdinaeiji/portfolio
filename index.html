@@ -714,6 +714,42 @@
         @media(prefers-reduced-motion:reduce){
             *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
         }
+
+
+        /* Blog carousel: isolated from the rest of the portfolio */
+        .blog-carousel-viewport{
+            width:100%;position:relative;overflow:hidden;
+            border-radius:22px;touch-action:pan-y;
+        }
+        .blog-card-grid{
+            display:flex !important;flex-direction:row;flex-wrap:nowrap;
+            align-items:stretch;gap:14px;width:100%;
+            direction:inherit;will-change:transform;
+            transition:transform .72s cubic-bezier(.22,.75,.25,1);
+        }
+        .blog-card-grid > .blog-card-template{
+            flex:0 0 calc((100% - 28px)/3);min-width:0;height:auto;
+        }
+        .blog-section.blog-is-revealing .blog-card-grid > .blog-card-template:not(.blog-carousel-clone){
+            animation:blogCardReveal .62s cubic-bezier(.2,.75,.25,1) both;
+        }
+        @keyframes blogCardReveal{
+            from{opacity:0;transform:translateY(22px) scale(.985)}
+            to{opacity:1;transform:translateY(0) scale(1)}
+        }
+        @media(max-width:900px){
+            .blog-card-grid > .blog-card-template{flex-basis:calc((100% - 14px)/2)}
+        }
+        @media(max-width:600px){
+            .blog-card-grid > .blog-card-template{flex-basis:100%}
+        }
+        @media(prefers-reduced-motion:reduce){
+            .blog-card-grid{transition:none!important}
+            .blog-section.blog-is-revealing .blog-card-grid > .blog-card-template:not(.blog-carousel-clone){
+                animation:none!important;opacity:1!important;transform:none!important;
+            }
+        }
+
     </style>
 >
 
@@ -1032,7 +1068,23 @@
                 </p>
             </div>
 
-            <div class="blog-card-grid">
+            <div class="blog-carousel-viewport" id="blogCarouselViewport"
+                 role="region" aria-label="چرخ‌وفلک مطالب وبلاگ" aria-roledescription="carousel">
+                <div class="blog-card-grid" id="blogCardTrack">
+                <a class="blog-card-template blog-card-link blog-card-khoone"
+                   href="/blog/خونه/"
+                   aria-label="خونه؛ جایی برای دیده‌شدن هنر مستقل ایرانی">
+                    <img src="/blog/خونه/khoone.webp"
+                         alt="خونه؛ جایی برای دیده‌شدن هنر مستقل ایرانی"
+                         loading="lazy"
+                         decoding="async">
+                    <div class="blog-card-copy">
+                        <h3 data-fa="خونه؛ جایی برای دیده‌شدن هنر مستقل ایرانی"
+                            data-en="Khoone: A Space for Independent Iranian Art">خونه؛ جایی برای دیده‌شدن هنر مستقل ایرانی</h3>
+                        <p data-fa="با خونه آشنا شو؛ پلتفرمی برای هنرمندان و طراحان مستقل ایرانی تا آثارشون رو به مخاطبان داخل و خارج از ایران معرفی کنن."
+                           data-en="Meet Khoone, a platform where independent Iranian artists and designers can share their work with audiences in Iran and around the world.">با خونه آشنا شو؛ پلتفرمی برای هنرمندان و طراحان مستقل ایرانی تا آثارشون رو به مخاطبان داخل و خارج از ایران معرفی کنن.</p>
+                    </div>
+                </a>
                 <a class="blog-card-template blog-card-link"
                    href="https://mohammadmahdinaeiji.ir/blog/اینکتوبر"
                    aria-label="اینکتوبر">
@@ -1080,6 +1132,7 @@
                         </p>
                     </div>
                 </a>
+                </div>
             </div>
         </section>
 
@@ -1701,6 +1754,185 @@
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
         };
+    })();
+    </script>
+
+    <script>
+    (() => {
+        "use strict";
+
+        const section = document.getElementById("blog");
+        const viewport = document.getElementById("blogCarouselViewport");
+        const track = document.getElementById("blogCardTrack");
+
+        if (!section || !viewport || !track) return;
+
+        const originalCards = Array.from(track.children);
+        const originalCount = originalCards.length;
+        if (originalCount < 2) return;
+
+        const cloneCount = Math.min(3, originalCount);
+        for (let i = 0; i < cloneCount; i++) {
+            const clone = originalCards[i].cloneNode(true);
+            clone.classList.add("blog-carousel-clone");
+            clone.setAttribute("aria-hidden", "true");
+            clone.tabIndex = -1;
+            clone.querySelectorAll("img").forEach(img => {
+                img.addEventListener("error", () => img.classList.add("image-error"), { once: true });
+            });
+            track.appendChild(clone);
+        }
+
+        const allCards = Array.from(track.children);
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const AUTOPLAY_INTERVAL = 5000; // Move forward every 5 seconds.
+        let currentIndex = 0;
+        let visibleCount = 3;
+        let step = 0;
+        let isInView = false;
+        let isFocused = false;
+        let isTransitioning = false;
+        let autoplayTimer = null;
+
+        function isRtl() {
+            return getComputedStyle(track).direction === "rtl";
+        }
+
+        function getVisibleCount() {
+            if (window.matchMedia("(max-width: 600px)").matches) return 1;
+            if (window.matchMedia("(max-width: 900px)").matches) return 2;
+            return 3;
+        }
+
+        function measure() {
+            visibleCount = getVisibleCount();
+            const firstCard = originalCards[0];
+            if (!firstCard) return;
+            const cardWidth = firstCard.getBoundingClientRect().width;
+            const styles = getComputedStyle(track);
+            const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+            step = cardWidth + gap;
+        }
+
+        function updateAccessibility() {
+            allCards.forEach((card, physicalIndex) => {
+                const visible = physicalIndex >= currentIndex && physicalIndex < currentIndex + visibleCount;
+                card.setAttribute("aria-hidden", visible ? "false" : "true");
+                card.tabIndex = visible ? 0 : -1;
+            });
+        }
+
+        function setPosition(animate = true) {
+            const canAnimate = animate && !reducedMotion.matches;
+            track.style.transition = canAnimate ? "" : "none";
+            const offset = currentIndex * step * (isRtl() ? 1 : -1);
+            track.style.transform = `translate3d(${offset}px, 0, 0)`;
+            updateAccessibility();
+            if (!canAnimate) {
+                void track.offsetHeight;
+                requestAnimationFrame(() => {
+                    track.style.transition = "";
+                });
+            }
+        }
+
+        function finishTransition() {
+            if (currentIndex >= originalCount) {
+                currentIndex = 0;
+                setPosition(false);
+            }
+            isTransitioning = false;
+        }
+
+        function next() {
+            if (isTransitioning || originalCount <= visibleCount) return;
+            isTransitioning = true;
+            currentIndex += 1;
+            setPosition(true);
+            if (reducedMotion.matches) finishTransition();
+        }
+
+        function stopAutoplay() {
+            if (autoplayTimer) window.clearInterval(autoplayTimer);
+            autoplayTimer = null;
+        }
+
+        function updateAutoplay() {
+            stopAutoplay();
+            if (!isInView || isFocused || document.hidden || reducedMotion.matches || originalCount <= visibleCount) return;
+            autoplayTimer = window.setInterval(next, AUTOPLAY_INTERVAL);
+        }
+
+        function revealCards() {
+            if (section.classList.contains("blog-has-revealed")) return;
+            section.classList.add("blog-is-revealing");
+            originalCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 90}ms`;
+                card.addEventListener("animationend", () => {
+                    if (card === originalCards[originalCards.length - 1]) {
+                        section.classList.remove("blog-is-revealing");
+                        section.classList.add("blog-has-revealed");
+                    }
+                }, { once: true });
+            });
+            if (reducedMotion.matches) {
+                section.classList.remove("blog-is-revealing");
+                section.classList.add("blog-has-revealed");
+            }
+        }
+
+        track.addEventListener("transitionend", event => {
+            if (event.target === track && event.propertyName === "transform") finishTransition();
+        });
+
+        section.addEventListener("focusin", () => {
+            isFocused = true;
+            updateAutoplay();
+        });
+        section.addEventListener("focusout", event => {
+            if (!section.contains(event.relatedTarget)) {
+                isFocused = false;
+                updateAutoplay();
+            }
+        });
+
+        let resizeFrame = null;
+        window.addEventListener("resize", () => {
+            if (resizeFrame) cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(() => {
+                measure();
+                if (currentIndex >= originalCount) currentIndex = 0;
+                currentIndex = Math.min(currentIndex, originalCount - 1);
+                setPosition(false);
+                updateAutoplay();
+            });
+        }, { passive: true });
+
+        document.addEventListener("visibilitychange", updateAutoplay);
+        reducedMotion.addEventListener?.("change", () => {
+            if (reducedMotion.matches && isTransitioning) finishTransition();
+            updateAutoplay();
+        });
+
+        const directionObserver = new MutationObserver(() => setPosition(false));
+        directionObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+
+        measure();
+        setPosition(false);
+
+        if ("IntersectionObserver" in window) {
+            const visibilityObserver = new IntersectionObserver(entries => {
+                const entry = entries[0];
+                isInView = !!entry?.isIntersecting;
+                if (isInView) revealCards();
+                updateAutoplay();
+            }, { threshold: 0.18 });
+            visibilityObserver.observe(section);
+        } else {
+            isInView = true;
+            revealCards();
+            updateAutoplay();
+        }
     })();
     </script>
 
