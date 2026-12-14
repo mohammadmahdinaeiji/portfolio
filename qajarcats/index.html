@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>گربه‌های قجری | بازی کارتی و طراحی دیجیتال — محمدمهدی نائیجی</title>
-<meta name="description" content="گربه‌های قجری؛ پروژه شخصی در قالب یک بازی کارتی طنزآمیز با الهام از فضای دربار قاجار.">
+<title data-fa="گربه‌های قجری | بازی کارتی و طراحی دیجیتال — محمدمهدی نائیجی" data-en="Qajar Cats | Card Game and Digital Design — Mohammadmahdi Naeiji">گربه‌های قجری | بازی کارتی و طراحی دیجیتال — محمدمهدی نائیجی</title>
+<meta name="description" content="گربه‌های قجری؛ طراحی یک بازی کارتی با تصویرسازی و گرافیک الهام‌گرفته از دوره قاجار." data-fa="گربه‌های قجری؛ طراحی یک بازی کارتی با تصویرسازی و گرافیک الهام‌گرفته از دوره قاجار." data-en="Qajar Cats is a card game combining character illustration with graphics inspired by the Qajar era.">
 <meta name="author" content="محمدمهدی نائیجی">
 <meta name="theme-color" content="#0b0d10">
 
@@ -62,69 +62,9 @@
 
 
 <style>
-        @font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-Thin.woff2") format("woff2");
-    font-weight:100;
-    font-style:normal;
-    font-display:swap;
-}
-
-@font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-Light.woff2") format("woff2");
-    font-weight:300;
-    font-style:normal;
-    font-display:swap;
-}
-
-@font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-Regular.woff2") format("woff2");
-    font-weight:400;
-    font-style:normal;
-    font-display:swap;
-}
-
-@font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-Medium.woff2") format("woff2");
-    font-weight:500;
-    font-style:normal;
-    font-display:swap;
-}
-
-@font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-SemiBold.woff2") format("woff2");
-    font-weight:600;
-    font-style:normal;
-    font-display:swap;
-}
-
-@font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-Bold.woff2") format("woff2");
-    font-weight:700;
-    font-style:normal;
-    font-display:swap;
-}
-
-@font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-ExtraBold.woff2") format("woff2");
-    font-weight:800;
-    font-style:normal;
-    font-display:swap;
-}
-
-@font-face{
-    font-family:"Peyda";
-    src:url("../fonts/PeydaWebFaNum-Black.woff2") format("woff2");
-    font-weight:900;
-    font-style:normal;
-    font-display:swap;
-}
+        @font-face{font-family:"Peyda";src:url("../fonts/PeydaWebFaNum-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("../fonts/PeydaWebFaNum-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("../fonts/PeydaWebFaNum-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 
         :root{
             --bg:#0a0c0f;
@@ -189,7 +129,7 @@
         .brand-mark{
             width:45px;height:45px;border-radius:14px;display:grid;place-items:center;
             background:linear-gradient(145deg,var(--accent),#0b6346);
-            color:#fff;font-weight:900;font-size:17px;box-shadow:0 10px 25px rgba(16,185,129,.2)
+            color:#fff;font-weight:800;font-size:17px;box-shadow:0 10px 25px rgba(16,185,129,.2)
         }
         .favicon-mark{padding:0;overflow:hidden;background:transparent;border:0}
          .favicon-mark img{width:100%;height:100%;display:block;object-fit:contain}
@@ -209,7 +149,7 @@
         .lang-toggle button{
             appearance:none;border:0;background:transparent;color:var(--muted);
             padding:7px 5px;cursor:pointer;display:flex;align-items:center;gap:4px;
-            font-size:11px;font-weight:500;opacity:.72;transition:.2s;
+            font-size:11px;font-weight:400;opacity:.72;transition:.2s;
         }
         .lang-toggle button.active{color:var(--text);font-weight:700;opacity:1}
         .lang-toggle button:hover{color:var(--text);transform:translateY(-1px)}
@@ -240,20 +180,20 @@
             content:"";position:absolute;width:280px;height:280px;border-radius:50%;
             border:1px solid var(--line);right:22%;top:18%;pointer-events:none
         }
-        .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent-2);font-size:13px;font-weight:600}
+        .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent-2);font-size:13px;font-weight:700}
         .eyebrow i{width:35px;height:1px;background:var(--accent);display:block}
         .hero h1{
             font-size:clamp(3rem,7vw,6.8rem);line-height:.94;letter-spacing:-.055em;
-            margin:22px 0 18px;font-weight:900;max-width:850px
+            margin:22px 0 18px;font-weight:800;max-width:850px
         }
         .hero h1 span{color:var(--text);-webkit-text-stroke:0;opacity:1}
-        .hero-role{font-size:clamp(1.1rem,2vw,1.55rem);color:var(--muted);margin:0 0 24px;font-weight:300}
+        .hero-role{font-size:clamp(1.1rem,2vw,1.55rem);color:var(--muted);margin:0 0 24px;font-weight:400}
         .hero-bio{max-width:680px;color:var(--muted);font-size:16px;line-height:2;text-align:justify}
         .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
         .btn{
             min-height:48px;padding:0 21px;border-radius:14px;text-decoration:none;
             display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);
-            transition:.25s;font-weight:600;font-size:14px
+            transition:.25s;font-weight:700;font-size:14px
         }
         .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 12px 30px rgba(16,185,129,.2)}
         .btn.primary:hover{transform:translateY(-3px);background:#0b6346;border-color:#0b6346;filter:none}
@@ -289,7 +229,7 @@
         .work{width:min(1180px,calc(100% - 40px));margin:auto;padding-bottom:100px}
         .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
         .section-kicker{color:var(--accent-2);font-size:12px;font-weight:700}
-        .section-title{font-size:clamp(2rem,4vw,3.3rem);margin:5px 0 0;font-weight:900;letter-spacing:-.04em}
+        .section-title{font-size:clamp(2rem,4vw,3.3rem);margin:5px 0 0;font-weight:800;letter-spacing:-.04em}
         .section-desc{color:var(--muted);font-size:13px;max-width:430px;line-height:1.9}
         .toolbar{
             display:flex;align-items:center;justify-content:space-between;gap:15px;
@@ -365,7 +305,7 @@
 .contact-box h2{
     font-size:clamp(1.8rem,4vw,3.4rem);
     margin:0 0 10px;
-    font-weight:900
+    font-weight:800
 }
 
 .contact-box p{
@@ -579,7 +519,7 @@ body.light .contact-menu a:hover{
 .about-page{padding-top:calc(var(--nav-h) + 40px)}
 .about-header{width:min(1180px,calc(100% - 40px));margin:0 auto 55px;padding:55px 0 10px}
 .about-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
-.about-title{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.95;margin:10px 0 12px;font-weight:900;letter-spacing:-.055em}
+.about-title{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.95;margin:10px 0 12px;font-weight:800;letter-spacing:-.055em}
 .about-subtitle{margin:0;color:var(--muted);font-size:16px}
 .about-gallery{width:min(1000px,calc(100% - 40px));margin:0 auto 80px;display:flex;flex-direction:column;gap:18px}
 .about-frame{width:100%;aspect-ratio:297/210;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
@@ -627,7 +567,7 @@ body.light .contact-menu a:hover{
     font-size:clamp(3.2rem,8vw,7rem);
     line-height:.92;
     margin:12px 0 18px;
-    font-weight:900;
+    font-weight:800;
     letter-spacing:-.06em;
 }
 .project-subtitle{
@@ -662,7 +602,7 @@ body.light .contact-menu a:hover{
 .project-description h2{
     font-size:clamp(1.8rem,4vw,2.8rem);
     margin:0 0 35px;
-    font-weight:900;
+    font-weight:800;
     letter-spacing:-.04em;
 }
 .process-item{
@@ -730,11 +670,13 @@ body.light .contact-menu a:hover{
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-            <a href="https://mohammadmahdinaeiji.github.io/portfolio/">خانه</a>
-            <a href="https://mohammadmahdinaeiji.github.io/portfolio/#work">پروژه‌ها</a>
-            <a href="https://mohammadmahdinaeiji.github.io/portfolio/aboutme">درباره من</a>
-            <a href="#project">پروژه</a>
-        </nav>
+<a href="https://mohammadmahdinaeiji.ir/" data-nav-key="home">خانه</a>
+<a href="https://mohammadmahdinaeiji.ir/#work" data-nav-key="projects">پروژه‌ها</a>
+<a href="https://mohammadmahdinaeiji.ir/aboutme" data-nav-key="about">درباره من</a>
+<a href="https://mohammadmahdinaeiji.ir/tools/" data-nav-key="tools">ابزارها</a>
+<a href="https://mohammadmahdinaeiji.ir/#store" data-nav-key="store">فروشگاه</a>
+<a href="#project">پروژه</a>
+</nav>
 
         <div class="lang-toggle" id="langToggle" aria-label="Language">
             <button type="button" data-lang="en" class="active"><img src="../images/gb.png" alt="English Flag"> EN</button>
@@ -743,10 +685,10 @@ body.light .contact-menu a:hover{
         </div>
 
         <div class="nav-actions">
-            <button class="icon-btn" id="themeToggle" aria-label="تغییر تم">
+            <button class="icon-btn" id="themeToggle" aria-label="تغییر تم" data-fa-aria-label="تغییر تم" data-en-aria-label="Toggle theme">
                 <img src="../images/sun.svg" alt="">
             </button>
-            <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+            <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" data-fa-aria-label="باز کردن منو" data-en-aria-label="Open menu" aria-expanded="false">☰</button>
         </div>
     </div>
 </header>
@@ -775,43 +717,43 @@ body.light .contact-menu a:hover{
     <section class="project-content">
         <div class="project-media">
             <img src="images/qajarcats%20(1).webp"
-                 alt="گربه‌های قجری — تصویر 1"
+                 alt="گربه‌های قجری — تصویر 1" data-fa-alt="گربه‌های قجری — تصویر 1" data-en-alt="Qajar Cats — Image 1"
                  loading="eager"
                  decoding="async">
         </div>
         <div class="project-media">
             <img src="images/qajarcats%20(2).webp"
-                 alt="گربه‌های قجری — تصویر 2"
+                 alt="گربه‌های قجری — تصویر 2" data-fa-alt="گربه‌های قجری — تصویر 2" data-en-alt="Qajar Cats — Image 2"
                  loading="lazy"
                  decoding="async">
         </div>
         <div class="project-media">
             <img src="images/qajarcats%20(3).webp"
-                 alt="گربه‌های قجری — تصویر 3"
+                 alt="گربه‌های قجری — تصویر 3" data-fa-alt="گربه‌های قجری — تصویر 3" data-en-alt="Qajar Cats — Image 3"
                  loading="lazy"
                  decoding="async">
         </div>
         <div class="project-media">
             <img src="images/qajarcats%20(4).webp"
-                 alt="گربه‌های قجری — تصویر 4"
+                 alt="گربه‌های قجری — تصویر 4" data-fa-alt="گربه‌های قجری — تصویر 4" data-en-alt="Qajar Cats — Image 4"
                  loading="lazy"
                  decoding="async">
         </div>
         <div class="project-media">
             <img src="images/qajarcats%20(5).webp"
-                 alt="گربه‌های قجری — تصویر 5"
+                 alt="گربه‌های قجری — تصویر 5" data-fa-alt="گربه‌های قجری — تصویر 5" data-en-alt="Qajar Cats — Image 5"
                  loading="lazy"
                  decoding="async">
         </div>
         <div class="project-media">
             <img src="images/qajarcats%20(6).webp"
-                 alt="گربه‌های قجری — تصویر 6"
+                 alt="گربه‌های قجری — تصویر 6" data-fa-alt="گربه‌های قجری — تصویر 6" data-en-alt="Qajar Cats — Image 6"
                  loading="lazy"
                  decoding="async">
         </div>
         <div class="project-media">
             <img src="images/qajarcats%20(7).webp"
-                 alt="گربه‌های قجری — تصویر 7"
+                 alt="گربه‌های قجری — تصویر 7" data-fa-alt="گربه‌های قجری — تصویر 7" data-en-alt="Qajar Cats — Image 7"
                  loading="lazy"
                  decoding="async">
         </div>
@@ -843,18 +785,7 @@ body.light .contact-menu a:hover{
         </article>
     </section>
 
-    <div class="next-page">
-        <a href="https://mohammadmahdinaeiji.ir/duckland/">
-            <span data-fa="پروژه قبلی" data-en="Previous project">پروژه قبلی</span>
-            <small>داکلند / Duckland</small>
-            <span>↙</span>
-        </a>
-        <a href="https://mohammadmahdinaeiji.ir/yozi/">
-            <span data-fa="پروژه بعدی" data-en="Next project">پروژه بعدی</span>
-            <small>یوزی / Yozi</small>
-            <span>↗</span>
-        </a>
-    </div>
+    <div class="next-page" style="justify-content:center"><a class="btn primary" href="https://mohammadmahdinaeiji.ir/"><span data-fa="بازگشت به صفحه اصلی" data-en="Back to Home">بازگشت به صفحه اصلی</span></a></div>
 </main>
 
 
@@ -888,7 +819,7 @@ body.light .contact-menu a:hover{
     <a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../images/instagram.svg" alt=""></a>
 </div>
 
-<button class="contact-fab" id="contactFab" aria-label="باز کردن راه‌های ارتباطی">
+<button class="contact-fab" id="contactFab" aria-label="باز کردن راه‌های ارتباطی" data-fa-aria-label="باز کردن راه‌های ارتباطی" data-en-aria-label="Open contact links">
     <img src="../images/contact.svg" alt="">
 </button>
 
@@ -1008,8 +939,8 @@ body.light .contact-menu a:hover{
             }
         });
 
-        const navItemsFa = ["خانه", "پروژه‌ها", "درباره من", "پروژه"];
-        const navItemsEn = ["Home", "Projects", "About me", "Project"];
+        const navItemsFa = ["خانه", "پروژه‌ها", "درباره من", "ابزارها", "فروشگاه", "پروژه"];
+        const navItemsEn = ["Home", "Projects", "About me", "Tools", "Store", "Project"];
         const navItems = safeLang === "fa" ? navItemsFa : navItemsEn;
 
         navLinks?.querySelectorAll("a").forEach((a, i) => {
@@ -1028,6 +959,9 @@ body.light .contact-menu a:hover{
     applyLanguage(getLanguageCookie() || "fa");
 
     /* No video for Qajar Cats. */
+
+// Keep the page description synchronized with the selected language.
+(()=>{const m=document.querySelector('meta[name="description"][data-fa][data-en]');const t=document.querySelector('title[data-fa][data-en]');const sync=()=>{const en=document.documentElement.lang==='en';if(m)m.content=en?m.dataset.en:m.dataset.fa;if(t)document.title=en?t.dataset.en:t.dataset.fa};sync();const syncAttrs=()=>{const en=document.documentElement.lang==='en';document.querySelectorAll('[data-en-alt],[data-en-aria-label],[data-en-placeholder],[data-en-title]').forEach(el=>{['alt','aria-label','placeholder','title'].forEach(a=>{const v=el.getAttribute('data-'+(en?'en-':'fa-')+a);if(v!==null)el.setAttribute(a,v)})})};syncAttrs();new MutationObserver(()=>{sync();syncAttrs()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
 })();
 </script>
 </body>
