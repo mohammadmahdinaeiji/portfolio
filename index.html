@@ -59,14 +59,9 @@
 }
 </script>
     <style>
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Thin.woff2") format("woff2");font-weight:100;font-display:swap}
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Light.woff2") format("woff2");font-weight:300;font-display:swap}
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
-        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Regular.woff2") format("woff2");font-weight:100 500;font-display:swap}
+        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+        @font-face{font-family:Peyda;src:url("fonts/PeydaWebFaNum-ExtraBold.woff2") format("woff2");font-weight:800 900;font-display:swap}
 
         :root{
             --bg:#0a0c0f;
@@ -524,38 +519,7 @@
         .toast.persistent{pointer-events:auto;opacity:1;transform:translate(-50%,0);bottom:25px;max-width:min(680px,calc(100vw - 32px));text-align:center;line-height:1.8}
 
 
-        /* Portfolio PDF download + initial loading screen */
-        .portfolio-loader{
-            position:fixed;inset:0;z-index:10000;
-            display:flex;align-items:center;justify-content:center;
-            background:var(--bg);
-            opacity:1;visibility:visible;
-            transition:opacity .7s ease,visibility .7s ease,backdrop-filter .7s ease;
-        }
-        .portfolio-loader.is-done{
-            opacity:0;visibility:hidden;pointer-events:none;
-            backdrop-filter:blur(0);
-            -webkit-backdrop-filter:blur(0);
-        }
-        .portfolio-loader-inner{
-            display:flex;flex-direction:column;align-items:center;justify-content:center;
-            gap:16px;text-align:center;
-        }
-        .portfolio-loader-gif{
-            width:96px;height:96px;object-fit:contain;display:block;border-radius:12px;
-        }
-        .portfolio-loader-title{
-            margin:0;
-            color:var(--text);
-            font-size:14px;font-weight:600;
-            letter-spacing:.01em;
-        }
-        .portfolio-loader-title-en{
-            direction:ltr;
-            font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-            font-size:13px;font-weight:500;color:var(--muted);
-        }
-
+        /* Portfolio PDF download */
         .portfolio-download-wrap{
             display:flex;justify-content:center;
             margin:32px 0 0;
@@ -646,7 +610,6 @@
         body.light .pdf-update-notice{background:rgba(255,196,0,.1);border-color:rgba(180,130,0,.28)}
 
         body.light .pdf-options-overlay{background:rgba(10,12,15,.38)}
-        body.loader-active{overflow:hidden}
 
         @media(max-width:900px){
             .nav-links{display:none}
@@ -886,15 +849,7 @@
 
 </head>
 
-<body class="loader-active">
-
-    <div class="portfolio-loader" id="portfolioLoader" aria-hidden="true">
-        <div class="portfolio-loader-inner">
-            <img class="portfolio-loader-gif" id="portfolioLoaderGif" src="images/loading.gif" alt="">
-            <p class="portfolio-loader-title" id="portfolioLoaderTitle">محمدمهدی نائیجی</p>
-            <p class="portfolio-loader-title portfolio-loader-title-en">Mohammadmahdi Naeiji</p>
-        </div>
-    </div>
+<body>
 
     <div class="progress" id="progress"></div>
 
@@ -912,7 +867,8 @@
                 <a href="https://mohammadmahdinaeiji.ir/" data-section="top" data-fa="خانه" data-en="Home">خانه</a>
                 <a href="https://mohammadmahdinaeiji.ir/#work" data-section="work" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a>
                 <a href="https://mohammadmahdinaeiji.ir/aboutme" data-section="about" data-fa="درباره من" data-en="About me">درباره من</a>
-                <a href="#store" data-section="store" data-fa="فروشگاه" data-en="Store">فروشگاه</a>
+                <a href="https://mohammadmahdinaeiji.ir/tools/" data-section="tools" data-fa="ابزارها" data-en="Tools">ابزارها</a>
+                <a href="https://mohammadmahdinaeiji.ir/#store" data-section="store" data-fa="فروشگاه" data-en="Store">فروشگاه</a>
                 <a href="https://mohammadmahdinaeiji.ir/blog/" data-section="blog" data-fa="وبلاگ" data-en="Blog">وبلاگ</a>
                 <a href="https://mohammadmahdinaeiji.ir/#contact" data-section="contact" data-fa="تماس" data-en="Contact">تماس</a>
             </nav>
@@ -1520,7 +1476,6 @@
             if (!pdfOptionsOverlay) return;
             pdfOptionsOverlay.classList.remove("open");
             pdfOptionsOverlay.setAttribute("aria-hidden","true");
-            body.classList.remove("loader-active");
             setPdfVersionNotice(false);
         }
 
@@ -1539,145 +1494,6 @@
             if (e.target === pdfOptionsOverlay) closePdfOptions();
         });
 
-
-        /* Initial maintenance GIF loader */
-        const portfolioLoader = document.getElementById("portfolioLoader");
-        const portfolioLoaderGif = document.getElementById("portfolioLoaderGif");
-
-        function finishPortfolioLoader(){
-            if (!portfolioLoader || portfolioLoader.classList.contains("is-done")) return;
-            portfolioLoader.classList.add("is-done");
-            body.classList.remove("loader-active");
-            setTimeout(() => portfolioLoader.remove(), 800);
-        }
-
-        /*
-         * GIFs do not expose their animation duration through <img>.
-         * Instead of watching the rendered frames (which is unreliable on
-         * mobile Safari/Chrome and especially with looping GIFs), read the
-         * GIF's frame delays directly from its binary data. This gives us the
-         * exact duration of one complete GIF cycle, then we wait 2 seconds.
-         */
-        async function getGifDuration(src){
-            const response = await fetch(src, {cache:"force-cache"});
-            if (!response.ok) throw new Error("GIF could not be loaded");
-
-            const buffer = await response.arrayBuffer();
-            const bytes = new Uint8Array(buffer);
-
-            if (bytes.length < 13 ||
-                String.fromCharCode(...bytes.slice(0,6)) !== "GIF89a" &&
-                String.fromCharCode(...bytes.slice(0,6)) !== "GIF87a") {
-                throw new Error("Invalid GIF");
-            }
-
-            const view = new DataView(buffer);
-            let pos = 13;
-            let packed = bytes[10];
-
-            // Global Color Table
-            if (packed & 0x80) {
-                pos += 3 * (1 << ((packed & 0x07) + 1));
-            }
-
-            let duration = 0;
-            let pendingDelay = 0;
-
-            while (pos < bytes.length) {
-                const block = bytes[pos++];
-
-                // Trailer = end of GIF data.
-                if (block === 0x3B) break;
-
-                // Extension block.
-                if (block === 0x21) {
-                    if (pos >= bytes.length) break;
-                    const label = bytes[pos++];
-
-                    // Graphic Control Extension: its delay applies to the next frame.
-                    if (label === 0xF9) {
-                        if (pos + 5 > bytes.length) break;
-                        const size = bytes[pos++];
-                        if (size !== 4) break;
-                        pos++; // packed fields
-                        pendingDelay = view.getUint16(pos, true) * 10;
-                        pos += 2;
-                        pos++; // transparent color index
-                        pos++; // block terminator
-                    } else {
-                        // Skip extension sub-blocks.
-                        while (pos < bytes.length) {
-                            const size = bytes[pos++];
-                            if (size === 0) break;
-                            pos += size;
-                        }
-                    }
-                    continue;
-                }
-
-                // Image Descriptor = one animation frame.
-                if (block === 0x2C) {
-                    if (pos + 9 > bytes.length) break;
-                    pos += 8;
-                    packed = bytes[pos++];
-
-                    // Local Color Table.
-                    if (packed & 0x80) {
-                        pos += 3 * (1 << ((packed & 0x07) + 1));
-                    }
-
-                    // LZW minimum code size.
-                    if (pos >= bytes.length) break;
-                    pos++;
-
-                    // Image data sub-blocks.
-                    while (pos < bytes.length) {
-                        const size = bytes[pos++];
-                        if (size === 0) break;
-                        pos += size;
-                    }
-
-                    duration += pendingDelay || 100;
-                    pendingDelay = 0;
-                    continue;
-                }
-
-                // Unknown block: stop safely.
-                break;
-            }
-
-            if (!duration) throw new Error("GIF duration could not be detected");
-            return duration;
-        }
-
-        if (portfolioLoaderGif) {
-            const startLoader = async () => {
-                try {
-                    const gifDuration = await getGifDuration(portfolioLoaderGif.currentSrc || portfolioLoaderGif.src);
-                    window.__portfolioLoaderFinishTimer = setTimeout(
-                        finishPortfolioLoader,
-                        Math.max(500, gifDuration / 2)
-                    );
-                } catch (_) {
-                    // If binary duration detection fails, use the browser's
-                    // image load as a safe fallback rather than leaving the page stuck.
-                    window.__portfolioLoaderFinishTimer = setTimeout(
-                        finishPortfolioLoader,
-                        2000
-                    );
-                }
-            };
-
-            if (portfolioLoaderGif.complete && portfolioLoaderGif.naturalWidth) {
-                startLoader();
-            } else {
-                portfolioLoaderGif.addEventListener("load", startLoader, {once:true});
-            }
-
-            portfolioLoaderGif.addEventListener("error", finishPortfolioLoader, {once:true});
-        } else {
-            finishPortfolioLoader();
-        }
 
         /* Theme — persisted locally */
         const savedTheme = localStorage.getItem("portfolio-theme");
@@ -1840,14 +1656,15 @@
 
             // Header labels + exact URLs must stay correct in both languages.
             const navItems = safeLang === "fa"
-                ? ["خانه", "پروژه‌ها", "درباره من", "فروشگاه", "وبلاگ", "تماس"]
-                : ["Home", "Projects", "About me", "Store", "Blog", "Contact"];
+                ? ["خانه", "پروژه‌ها", "درباره من", "ابزارها", "فروشگاه", "وبلاگ", "تماس"]
+                : ["Home", "Projects", "About me", "Tools", "Store", "Blog", "Contact"];
 
             const navUrls = [
                 "https://mohammadmahdinaeiji.ir/",
                 "https://mohammadmahdinaeiji.ir/#work",
                 "https://mohammadmahdinaeiji.ir/aboutme",
-                "#store",
+                "https://mohammadmahdinaeiji.ir/tools/",
+                "https://mohammadmahdinaeiji.ir/#store",
                 "https://mohammadmahdinaeiji.ir/blog/",
                 "https://mohammadmahdinaeiji.ir/#contact"
             ];
@@ -1906,13 +1723,6 @@
             pdfOptionSizes.forEach((el,i) => {
                 el.textContent = (safeLang === "fa" ? optionSizesFa : optionSizesEn)[i];
             });
-
-            const loaderTitle = document.getElementById("portfolioLoaderTitle");
-            if (loaderTitle) {
-                loaderTitle.textContent = safeLang === "fa"
-                    ? "محمد مهدی نائیجی پورتفولیو"
-                    : "Mohammadmahdi Naeiji Portfolio";
-            }
 
             const toolsCard = document.querySelector(".tools-card");
             if (toolsCard) {
