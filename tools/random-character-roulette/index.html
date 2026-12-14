@@ -923,10 +923,6 @@ body.light .animal-colour-swatch{border-color:rgba(10,15,25,.24)}
      <svg id="toggleAllLocksIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
      <span id="toggleAllLocksLabel">قفل‌کردن همه</span>
     </button>
-    <button class="animal-btn roulette-toggle-btn" id="toggleSound" type="button" aria-pressed="false">
-     <svg id="toggleSoundIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>
-     <span id="toggleSoundLabel">افکت صوتی: خاموش</span>
-    </button>
     <button class="animal-btn" id="resetAll" type="button" data-fa="بازنشانی" data-en="Reset">بازنشانی</button>
     <button class="animal-btn" id="shareChallengeBtn" type="button" data-fa="اشتراک‌گذاری ترکیب" data-en="Share Combination">اشتراک‌گذاری ترکیب</button>
    </div>
@@ -1015,9 +1011,7 @@ const enabled=new Set(); // Optional layers start disabled; users opt in as need
 const $=id=>document.getElementById(id);
 let lang=localStorage.getItem('animal-generator-lang')||document.documentElement.lang||'fa';
 const t=(fa,en)=>lang==='fa'?fa:en;
-const SOUND_STORAGE_KEY='character-roulette-sound-effects';
-let soundEnabled=false;
-try{soundEnabled=localStorage.getItem(SOUND_STORAGE_KEY)==='on';}catch(error){soundEnabled=false;}
+const soundEnabled=true; // Sound effects are always enabled.
 let rouletteAudioContext=null;
 let rouletteSpinning=false;
 let rouletteSpinToken=0;
@@ -1079,12 +1073,6 @@ function syncRouletteControls(){
   lockButton.setAttribute('aria-label',text);lockButton.classList.toggle('is-active',hasLocked);
   lockIcon.innerHTML=hasLocked?'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>':'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/>';
  }
- const soundButton=$('toggleSound'),soundLabel=$('toggleSoundLabel'),soundIcon=$('toggleSoundIcon');
- if(soundButton){
-  const text=soundEnabled?t('افکت صوتی: روشن','Sound Effects: On'):t('افکت صوتی: خاموش','Sound Effects: Off');
-  soundLabel.textContent=text;soundButton.setAttribute('aria-pressed',String(soundEnabled));soundButton.setAttribute('aria-label',text);soundButton.title=text;soundButton.classList.toggle('is-active',soundEnabled);
-  soundIcon.innerHTML=soundEnabled?'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/>':'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>';
- }
 }
 function toggleAllLocks(){
  if(rouletteSpinning)return;
@@ -1094,13 +1082,6 @@ function toggleAllLocks(){
  generated.forEach(index=>{state[index].locked=!unlock;});
  playLockSound(unlock);renderSlots();
  notify(unlock?t('قفل همه نتایج باز شد.','All generated results were unlocked.'):t('همه نتایج تولیدشده قفل شدند.','All generated results were locked.'));
-}
-function toggleSoundEffects(){
- soundEnabled=!soundEnabled;
- try{localStorage.setItem(SOUND_STORAGE_KEY,soundEnabled?'on':'off');}catch(error){/* Storage may be unavailable in private browsing. */}
- syncRouletteControls();
- if(soundEnabled){const context=getAudioContext();if(context){const start=context.currentTime+.015;playTone(context,660,start,.09,.02,'sine');playTone(context,880,start+.08,.12,.018,'sine');}}
- notify(soundEnabled?t('افکت‌های صوتی روشن شدند.','Sound effects enabled.'):t('افکت‌های صوتی خاموش شدند.','Sound effects disabled.'));
 }
 const pickDifferent=(items,current)=>{
  if(!items.length)return -1;
@@ -1295,6 +1276,21 @@ function challengeRows(){
 function renderChallengeShare(){
  const body=$('challengeShareTableBody');if(!body)return;
  const rows=challengeRows(),isFa=lang==='fa',hasRows=rows.length>0;
+ // The language preference is applied before this modal's markup is parsed.
+ // Localize every visible string here as well, so the first opening is correct.
+ const modal=$('challengeShareModal');
+ if(modal){
+  modal.querySelectorAll('[data-fa][data-en]').forEach(el=>{
+   if(el.id==='challengeShareClose'){
+    el.setAttribute('aria-label',isFa?'بستن پنجره':'Close window');
+    return;
+   }
+   const translated=el.dataset[lang];
+   if(translated!==undefined)el.textContent=translated;
+  });
+ }
+ const title=$('challengeShareTitle');
+ if(title)title.textContent=isFa?title.dataset.fa:title.dataset.en;
  body.innerHTML='';
  if(hasRows){
   rows.forEach(row=>{const tr=document.createElement('tr');const label=document.createElement('td');const value=document.createElement('td');label.textContent=row.label;value.textContent=row.value;tr.append(label,value);body.append(tr);});
@@ -1372,7 +1368,6 @@ async function downloadChallengePng(){
 }
 $('generateAll').addEventListener('click',generateAll);
 $('toggleAllLocks').addEventListener('click',toggleAllLocks);
-$('toggleSound').addEventListener('click',toggleSoundEffects);
 $('resetAll').addEventListener('click',resetAll);
 $('shareChallengeBtn').addEventListener('click',openChallengeShare);
 $('challengeShareClose').addEventListener('click',closeChallengeShare);
