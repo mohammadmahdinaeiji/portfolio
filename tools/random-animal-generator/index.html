@@ -791,12 +791,34 @@ body.light .animal-colour-swatch{border-color:rgba(10,15,25,.24)}
 @media(max-width:900px){.animal-reference-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.animal-reference-board{padding:12px}.animal-reference-head{align-items:flex-start;flex-direction:column}.animal-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.animal-credit{width:calc(100% - 28px)}}
 
+/* Vertical slot-machine reel */
+.animal-slot.is-landed{border-color:rgba(16,185,129,.62);box-shadow:0 0 0 1px rgba(16,185,129,.14),0 0 22px rgba(16,185,129,.10)}
+.animal-slot-value.animal-reel-window{height:48px;min-height:48px;overflow:hidden;position:relative;align-self:center;display:block;line-height:normal;contain:layout paint}
+.animal-reel-track{display:block;width:100%;will-change:transform,filter,opacity}
+.animal-reel-item{height:48px;min-height:48px;display:flex;align-items:center;justify-content:flex-start;line-height:1.25;overflow-wrap:anywhere;word-break:normal;text-align:start}
+@media(max-width:600px){.animal-slot-value.animal-reel-window{height:44px;min-height:44px}.animal-reel-item{height:44px;min-height:44px}}
+
 /* Share challenge modal */
 .challenge-share-modal[hidden],.challenge-link-result[hidden]{display:none!important}
 .challenge-share-modal{position:fixed;inset:0;z-index:7600;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,7,10,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .challenge-share-card{position:relative;width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
-.challenge-share-close{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--text);font-size:24px;line-height:1;cursor:pointer}
-.challenge-share-close:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.challenge-share-close{
+ position:absolute;top:16px;inset-inline-end:16px;width:40px;height:40px;
+ display:grid;place-items:center;padding:0;appearance:none;-webkit-appearance:none;
+ border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+ color:var(--text);cursor:pointer;transition:background .22s,border-color .22s,transform .25s,box-shadow .22s;
+}
+.challenge-share-close::before,.challenge-share-close::after{
+ content:"";position:absolute;width:17px;height:2px;border-radius:2px;
+ background:currentColor;transition:transform .22s ease;
+}
+.challenge-share-close::before{transform:rotate(45deg)}
+.challenge-share-close::after{transform:rotate(-45deg)}
+.challenge-share-close:hover{
+ background:var(--accent);color:#fff;border-color:var(--accent);
+ transform:rotate(90deg);box-shadow:0 7px 18px rgba(16,185,129,.22)
+}
+.challenge-share-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .challenge-share-card h2{margin:8px 48px 6px 0;font-size:clamp(1.6rem,4vw,2.25rem);font-weight:850}
 [dir="rtl"] .challenge-share-card h2{margin:8px 0 6px 48px}
 .challenge-share-intro{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.9}
@@ -883,7 +905,7 @@ body.light .animal-colour-swatch{border-color:rgba(10,15,25,.24)}
 </div>
 <div class="challenge-share-modal" id="challengeShareModal" hidden role="dialog" aria-modal="true" aria-labelledby="challengeShareTitle">
  <div class="challenge-share-card">
-  <button class="challenge-share-close" id="challengeShareClose" type="button" data-fa="بستن پنجره" data-en="Close window" aria-label="Close window">×</button>
+  <button class="challenge-share-close" id="challengeShareClose" type="button" aria-label="بستن پنجره" title="بستن پنجره"></button>
   <div class="animal-kicker" data-fa="CHALLENGE SUMMARY" data-en="CHALLENGE SUMMARY">CHALLENGE SUMMARY</div>
   <h2 id="challengeShareTitle" data-fa="چالش من" data-en="My challenge">چالش من</h2>
   <p class="challenge-share-intro" data-fa="ترکیب انتخاب‌شده برای این چالش را می‌توانی ذخیره یا با دیگران به اشتراک بگذاری." data-en="Here is the current combination. Save it or share it with others.">ترکیب انتخاب‌شده برای این چالش را می‌توانی ذخیره یا با دیگران به اشتراک بگذاری.</p>
@@ -1115,31 +1137,127 @@ function choose(i){
  if(i===10)return pick(extras);
  const pool=animalPool();return pool.length?pick(pool).name:null;
 }
+
+/* Always-on roulette audio: Web Audio tones, no external sound files or mute control. */
+let rouletteAudioContext=null;
+function getRouletteAudioContext(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return null;
+  if(!rouletteAudioContext)rouletteAudioContext=new AudioContextClass();
+  if(rouletteAudioContext.state==='suspended')rouletteAudioContext.resume().catch(()=>{});
+  return rouletteAudioContext;
+ }catch(error){return null;}
+}
+function scheduleRouletteTone(ctx,{wave='sine',frequency,start,duration,volume,endFrequency=null}){
+ try{
+  const oscillator=ctx.createOscillator(),gain=ctx.createGain();
+  oscillator.type=wave;
+  oscillator.frequency.setValueAtTime(frequency,start);
+  if(endFrequency!==null)oscillator.frequency.exponentialRampToValueAtTime(endFrequency,start+duration);
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+Math.min(0.008,duration/3));
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  oscillator.connect(gain);gain.connect(ctx.destination);
+  oscillator.start(start);oscillator.stop(start+duration+0.015);
+ }catch(error){/* Audio must never interrupt the generator. */}
+}
+function playRouletteSound(){
+ const ctx=getRouletteAudioContext();if(!ctx)return;
+ const start=ctx.currentTime;
+ [0,.055,.11,.165,.22].forEach((offset,index)=>scheduleRouletteTone(ctx,{wave:'triangle',frequency:430+62*index,start:start+offset,duration:.038,volume:.012}));
+ scheduleRouletteTone(ctx,{wave:'sine',frequency:740,start:start+.31,duration:.105,volume:.025});
+ scheduleRouletteTone(ctx,{wave:'sine',frequency:990,start:start+.39,duration:.15,volume:.022});
+}
+function playRouletteLandSound(){
+ const ctx=getRouletteAudioContext();if(!ctx)return;
+ const start=ctx.currentTime;
+ [[587,0,.11,.018],[784,.075,.13,.02],[988,.15,.2,.022]].forEach(([frequency,offset,duration,volume])=>scheduleRouletteTone(ctx,{wave:'sine',frequency,start:start+offset,duration,volume}));
+}
+function playRouletteLockSound(locked){
+ const ctx=getRouletteAudioContext();if(!ctx)return;
+ const start=ctx.currentTime;
+ scheduleRouletteTone(ctx,{wave:'triangle',frequency:locked?430:620,endFrequency:locked?300:820,start,duration:.075,volume:.018});
+}
+
+let rouletteRunToken=0,rouletteAnimations=[],rouletteLandTimers=[];
+function stopRouletteAnimations(){
+ rouletteRunToken++;
+ rouletteAnimations.forEach(animation=>{try{animation.cancel()}catch(error){}});
+ rouletteAnimations=[];
+ rouletteLandTimers.forEach(timer=>clearTimeout(timer));rouletteLandTimers=[];
+ return rouletteRunToken;
+}
+function buildRouletteSteps(index,previousValue,finalValue){
+ const steps=[];
+ if(previousValue)steps.push(previousValue);
+ for(let step=0;step<30;step++){const value=choose(index);if(value)steps.push(value)}
+ steps.push(finalValue);
+ return steps;
+}
+function animateRouletteTrack(row,track,index,token){
+ const item=track.firstElementChild;
+ const itemHeight=item?.getBoundingClientRect().height|| (window.matchMedia('(max-width: 600px)').matches?44:48);
+ const travel=(track.children.length-1)*itemHeight;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const duration=reducedMotion?50:560+((index*37)%171);
+ const animation=track.animate([
+  {transform:'translate3d(0,0,0)',filter:'blur(1.35px)',opacity:.76,offset:0},
+  {transform:`translate3d(0,${-travel*.48}px,0)`,filter:'blur(1.05px)',opacity:.84,offset:.48},
+  {transform:`translate3d(0,${-travel*.88}px,0)`,filter:'blur(.25px)',opacity:1,offset:.88},
+  {transform:`translate3d(0,${-travel}px,0)`,filter:'blur(0px)',opacity:1,offset:1}
+ ],{duration,easing:'cubic-bezier(.2,.05,.7,1)',fill:'forwards'});
+ rouletteAnimations.push(animation);
+ animation.finished.then(()=>{
+  if(token!==rouletteRunToken||!row.isConnected)return;
+  row.classList.add('is-landed');
+  playRouletteLandSound();
+  const timer=setTimeout(()=>{if(row.isConnected)row.classList.remove('is-landed')},720);
+  rouletteLandTimers.push(timer);
+ }).catch(()=>{});
+}
+function startRoulette(indices,previousValues){
+ const token=stopRouletteAnimations();
+ playRouletteSound();
+ renderSlots(indices,token,previousValues);
+}
 function generateOne(i){
  const value=choose(i);
  if(!value){notify(t('برای این فیلتر جانوری پیدا نشد.','No animals found for these filters.'));return}
- state[i].value=value;renderSlots();
+ const previousValues=[];previousValues[i]=state[i].value;
+ state[i].value=value;startRoulette([i],previousValues);
 }
 function generateAll(){
- let count=0;
- state.forEach((s,i)=>{if(!s.locked){const v=choose(i);if(v){s.value=v;count++}}});
- renderSlots();notify(t('بخش‌های آزاد بازتولید شدند.','Unlocked parts regenerated.'));
+ const previousValues=[],rollingIndices=[];
+ state.forEach((s,i)=>{if(!s.locked){const value=choose(i);if(value){previousValues[i]=s.value;s.value=value;rollingIndices.push(i)}}});
+ if(rollingIndices.length)startRoulette(rollingIndices,previousValues);
+ else renderSlots();
+ notify(t('بخش‌های آزاد بازتولید شدند.','Unlocked parts regenerated.'));
 }
 function resetAll(){state.forEach(s=>{s.value=null;s.locked=false});renderSlots();notify(t('همه بخش‌ها پاک شدند.','All parts have been reset.'))}
-function toggleLock(i){state[i].locked=!state[i].locked;renderSlots()}
+function toggleLock(i){state[i].locked=!state[i].locked;playRouletteLockSound(state[i].locked);renderSlots()}
 function searchValue(i){
  const v=state[i].value;if(!v)return;
  const url='https://www.google.com/search?q='+encodeURIComponent(v[lang]);
  window.open(url,'_blank','noopener,noreferrer');
 }
-function renderSlots(){
+function renderSlots(rollingIndices=[],rollToken=null,previousValues=[]){
+ if(rollToken===null)stopRouletteAnimations();
  lang=localStorage.getItem('animal-generator-lang')||document.documentElement.lang||'fa';
+ const rollingSet=new Set(rollingIndices);
  const host=$('animalSlots');host.innerHTML='';
  state.forEach((s,i)=>{
   const row=document.createElement('div');row.className='animal-slot'+(s.value?' filled':'');
   const label=document.createElement('div');label.className='animal-slot-label';label.textContent=lang==='fa'?slots[i][1]:slots[i][2];
   const value=document.createElement('div');value.className='animal-slot-value'+(s.value?'':' empty');
-  value.textContent=s.value?s.value[lang]:t('هنوز انتخاب نشده','Not generated yet');
+  if(s.value&&rollingSet.has(i)&&rollToken!==null){
+   value.classList.add('animal-reel-window');
+   const track=document.createElement('div');track.className='animal-reel-track';
+   buildRouletteSteps(i,previousValues[i],s.value).forEach(item=>{
+    const reelItem=document.createElement('div');reelItem.className='animal-reel-item';reelItem.textContent=item[lang];track.append(reelItem);
+   });
+   value.append(track);
+  }else value.textContent=s.value?s.value[lang]:t('هنوز انتخاب نشده','Not generated yet');
   const actions=document.createElement('div');actions.className='animal-slot-actions';
   if(i<10){
    const reference=document.createElement('button');reference.className='animal-icon-btn animal-reference-btn';reference.type='button';reference.textContent=t('رفرنس','Ref');reference.title=t('نمایش رفرنس این انتخاب','Show reference for this result');reference.disabled=!s.value;reference.addEventListener('click',()=>showReferences([i]));actions.append(reference);
@@ -1148,6 +1266,7 @@ function renderSlots(){
   const search=document.createElement('button');search.className='animal-icon-btn';search.type='button';search.title=t('جست‌وجو در گوگل','Search on Google');search.setAttribute('aria-label',search.title);search.disabled=!s.value;search.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>';search.addEventListener('click',()=>searchValue(i));
   const lock=document.createElement('button');lock.className='animal-icon-btn'+(s.locked?' locked':'');lock.type='button';lock.title=s.locked?t('باز کردن قفل بخش','Unlock this part'):t('قفل کردن بخش','Lock this part');lock.setAttribute('aria-label',lock.title);lock.innerHTML=s.locked?'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>':'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>';lock.addEventListener('click',()=>toggleLock(i));
   actions.append(regen,search,lock);row.append(label,value,actions);host.append(row);
+  if(s.value&&rollingSet.has(i)&&rollToken!==null)animateRouletteTrack(row,value.firstElementChild,i,rollToken);
  });
  const n=state.filter(s=>s.value).length;$('progressCount').textContent=n+' / 11';$('progressFill').style.width=(n/11*100)+'%';
 }
