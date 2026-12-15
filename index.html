@@ -844,6 +844,209 @@
         }
 
 
+        /* Mobile project gallery: two balanced cards per row. Desktop remains unchanged. */
+        @media(max-width:600px){
+            .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+            .project-card{
+                grid-column:span 1!important;
+                aspect-ratio:4/5;
+                min-height:0;
+                border-radius:16px;
+            }
+            .project-card img{width:100%;height:100%;min-height:0;object-fit:cover}
+            .card-info{right:12px;left:12px;bottom:12px}
+            .card-meta{gap:5px;margin-bottom:5px;align-items:flex-start}
+            .card-category{font-size:7px;padding:3px 6px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+            .card-index{font-size:9px}
+            .card-title{font-size:15px;line-height:1.35}
+            .card-subtitle{font-size:9px;line-height:1.5}
+            .card-arrow{top:10px;left:10px;width:30px;height:30px;font-size:14px}
+        }
+
+
+    
+
+        /* Hero redesign: editorial hierarchy, restrained type, abstract visual. */
+        .hero{
+            width:min(1200px,calc(100% - 64px));
+            min-height:620px;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);
+            align-items:center;
+            gap:clamp(28px,6vw,88px);
+            padding:66px 0 92px;
+            position:relative;
+            isolation:isolate;
+            background:none;
+        }
+        .hero::before{
+            content:"";
+            display:block;
+            position:absolute;
+            z-index:-1;
+            width:540px;
+            height:540px;
+            left:-115px;
+            top:50%;
+            transform:translateY(-50%);
+            border-radius:50%;
+            background:radial-gradient(circle,rgba(16,185,129,.105),rgba(16,185,129,.025) 48%,transparent 72%);
+            pointer-events:none;
+        }
+        .hero-copy{
+            width:100%;
+            max-width:730px;
+            position:relative;
+            z-index:1;
+            display:flex;
+            flex-direction:column;
+            align-items:flex-start;
+            text-align:right;
+        }
+        .hero-role{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            margin:0 0 21px!important;
+            color:var(--muted)!important;
+            opacity:.8;
+            font-size:clamp(11px,.95vw,13px)!important;
+            line-height:1.7;
+            font-weight:300!important;
+            letter-spacing:.055em;
+        }
+        .hero-role::before{
+            content:"";
+            display:block;
+            width:34px;
+            height:1px;
+            border-radius:2px;
+            background:var(--accent);
+            opacity:.85;
+        }
+        .hero-role::after{display:none!important;content:none!important}
+        .hero h1{
+            max-width:100%;
+            margin:0;
+            color:var(--text);
+            font-size:clamp(4.2rem,7.4vw,7.1rem);
+            line-height:1.04;
+            letter-spacing:-.065em;
+            font-weight:900;
+            text-align:right;
+        }
+        .hero h1 span{
+            color:var(--accent)!important;
+            -webkit-text-stroke:0;
+            opacity:1;
+        }
+        .hero-profession{
+            margin:18px 0 21px;
+            padding-right:15px;
+            border-right:3px solid var(--accent);
+            color:var(--text);
+            font-size:clamp(1.2rem,2vw,1.55rem);
+            line-height:1.5;
+            font-weight:650;
+        }
+        .hero-bio{
+            width:100%;
+            max-width:610px;
+            margin:0;
+            color:var(--muted);
+            font-size:15px;
+            line-height:2.15;
+            text-align:right;
+            text-wrap:pretty;
+        }
+        html[dir="ltr"] .hero-copy{align-items:flex-start;text-align:left}
+        html[dir="ltr"] .hero h1,
+        html[dir="ltr"] .hero-bio{text-align:left}
+        html[dir="ltr"] .hero-profession{padding-right:0;padding-left:15px;border-right:0;border-left:3px solid var(--accent)}
+        html[dir="ltr"] .hero-role::before{order:2}
+        .hero-actions{
+            display:flex;
+            justify-content:flex-start;
+            align-items:center;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-top:29px;
+            width:auto;
+        }
+        .hero-actions .btn{
+            min-width:142px;
+            min-height:49px;
+            padding:0 20px;
+            border-radius:14px;
+            font-size:13px;
+        }
+        .hero-actions .btn.primary{box-shadow:0 12px 28px rgba(16,185,129,.16)}
+        .hero-actions .btn.ghost{background:var(--surface);color:var(--text)}
+        .hero-actions .btn.ghost:hover{border-color:var(--accent);color:var(--text)}
+        .hero-art{
+            width:min(100%,430px);
+            aspect-ratio:1;
+            justify-self:center;
+            position:relative;
+            display:grid;
+            place-items:center;
+            isolation:isolate;
+        }
+        .hero-art::before{
+            content:"";
+            position:absolute;
+            inset:9%;
+            z-index:-1;
+            border-radius:50%;
+            background:radial-gradient(circle,rgba(16,185,129,.09),transparent 68%);
+            filter:blur(4px);
+        }
+        .hero-art::after{
+            content:"";
+            position:absolute;
+            width:68%;
+            height:68%;
+            border:1px solid var(--line);
+            border-radius:50%;
+            opacity:.55;
+        }
+        .hero-art svg{display:block;width:100%;height:100%;overflow:visible}
+        .hero-art-orbit{transform-origin:220px 220px;animation:heroOrbit 32s linear infinite}
+        @keyframes heroOrbit{to{transform:rotate(360deg)}}
+        @media(max-width:900px){
+            .hero{
+                width:min(760px,calc(100% - 40px));
+                min-height:0;
+                grid-template-columns:minmax(0,1fr);
+                justify-items:center;
+                padding:82px 0 86px;
+                gap:0;
+            }
+            .hero-copy{align-items:center;text-align:center}
+            .hero-art{display:none}
+            .hero-role{justify-content:center;margin-bottom:19px!important}
+            .hero h1{text-align:center;font-size:clamp(4rem,11vw,6.4rem)}
+            .hero-profession{margin:17px 0 19px;padding:0 13px;border-right:0;border-bottom:2px solid var(--accent);padding-bottom:8px}
+            .hero-bio{text-align:center;max-width:650px}
+            .hero-actions{justify-content:center}
+            html[dir="ltr"] .hero-copy{align-items:center;text-align:center}
+            html[dir="ltr"] .hero h1,
+            html[dir="ltr"] .hero-bio{text-align:center}
+            html[dir="ltr"] .hero-profession{padding:0 13px 8px;border-left:0;border-bottom:2px solid var(--accent)}
+        }
+        @media(max-width:600px){
+            .hero{width:calc(100% - 30px);padding:62px 0 66px}
+            .hero-role{font-size:11px!important;margin-bottom:17px!important}
+            .hero h1{font-size:clamp(3.25rem,13.7vw,4.8rem);line-height:1.12;letter-spacing:-.06em}
+            .hero-profession{font-size:1.08rem;margin:15px 0 17px}
+            .hero-bio{font-size:13px;line-height:2.05}
+            .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:24px}
+            .hero-actions .btn{min-width:0;min-height:46px;padding:0 10px;font-size:12px;width:100%}
+            .hero-actions .btn.primary{grid-column:1/-1}
+        }
+        @media(prefers-reduced-motion:reduce){.hero-art-orbit{animation:none}.hero-actions .btn{transition:none}}
+
     </style>
 >
 
@@ -893,30 +1096,35 @@
     </header>
 
     <main id="top">
-        <section class="hero">
+        <section class="hero" aria-label="Graphic designer introduction">
             <div class="hero-copy">
-                <div class="eyebrow"><i></i><span data-fa="طراحی برای دیده‌شدن" data-en="DESIGN WITH INTENT">طراحی برای دیده‌شدن</span></div>
+                <p class="hero-role" data-fa="کاوشگر خلاقیت" data-en="CREATIVE EXPLORER">کاوشگر خلاقیت</p>
                 <h1 data-fa="محمدمهدی<br><span>نائیجی</span>" data-en="Mohammadmahdi<br><span>Naeiji</span>">محمدمهدی<br><span>نائیجی</span></h1>
-                <p class="hero-role" data-fa="طراح گرافیک · هویت بصری · تصویرسازی · AI" data-en="Graphic Designer · Branding · Illustration · AI">طراح گرافیک · هویت بصری · تصویرسازی · AI</p>
-                <p class="hero-bio"
-                   data-fa="من محمدمهدی نائیجی هستم؛ طراح گرافیک با تمرکز بر طراحی دیجیتال، تصویرسازی، هویت بصری و استفاده خلاقانه از هوش مصنوعی. اینجا مجموعه‌ای از پروژه‌ها و تجربه‌های بصری من را می‌بینید."
-                   data-en="I’m Mohammadmahdi Naeiji, a graphic designer focused on digital design, illustration, visual identity and creative use of AI. This is a selection of my visual projects and experiments.">
-                    من محمدمهدی نائیجی هستم؛ طراح گرافیک با تمرکز بر طراحی دیجیتال، تصویرسازی، هویت بصری و استفاده خلاقانه از هوش مصنوعی. اینجا مجموعه‌ای از پروژه‌ها و تجربه‌های بصری من را می‌بینید.
-                </p>
+                <p class="hero-profession" data-fa="گرافیک دیزاینر" data-en="Graphic Designer">گرافیک دیزاینر</p>
+                <p class="hero-bio" data-fa="من محمدمهدی نائیجی، گرافیک دیزاینر و دانشجوی طراحی گرافیک دانشگاه سوره هستم. در زمینه هویت بصری، طراحی لوگو، تصویرسازی و طراحی دیجیتال فعالیت می‌کنم و ایده‌ها را به ارتباطات بصری هدفمند و متمایز تبدیل می‌کنم." data-en="I’m Mohammadmahdi Naeiji, a graphic designer and graphic design student at Soore University. I work across visual identity, logo design, illustration, and digital design, turning ideas into distinctive and purposeful visual communication.">من محمدمهدی نائیجی، گرافیک دیزاینر و دانشجوی طراحی گرافیک دانشگاه سوره هستم. در زمینه هویت بصری، طراحی لوگو، تصویرسازی و طراحی دیجیتال فعالیت می‌کنم و ایده‌ها را به ارتباطات بصری هدفمند و متمایز تبدیل می‌کنم.</p>
                 <div class="hero-actions">
                     <a class="btn primary" href="#work" data-fa="مشاهده پروژه‌ها" data-en="View projects">مشاهده پروژه‌ها</a>
-                    <a class="btn ghost" href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener" data-fa="لینکدین" data-en="LinkedIn">لینکدین</a>
+                    <a class="btn ghost" href="https://mohammadmahdinaeiji.ir/aboutme" data-fa="درباره من" data-en="About me">درباره من</a>
+                    <a class="btn ghost" href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener" data-fa="ارتباط در لینکدین" data-en="Connect on LinkedIn">ارتباط در لینکدین</a>
                 </div>
             </div>
-
-            <div class="hero-visual">
-                <div class="portrait-wrap">
-                    <img class="portrait" src="images/mohammadmahdi_naeiji.webp" alt="محمدمهدی نائیجی" fetchpriority="high">
-                    <div class="floating-tag">MN / 2026</div>
-                </div>
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 440 440" role="presentation" focusable="false">
+                    <g class="hero-art-orbit">
+                        <circle cx="220" cy="220" r="166" fill="none" stroke="var(--line)" stroke-width="1.5" />
+                        <circle cx="220" cy="220" r="166" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="118 925" transform="rotate(-42 220 220)" />
+                        <circle cx="220" cy="54" r="7" fill="var(--accent)" />
+                    </g>
+                    <rect x="112" y="112" width="216" height="216" rx="48" transform="rotate(18 220 220)" fill="var(--accent)" opacity=".075" stroke="var(--accent)" stroke-width="1.5" />
+                    <circle cx="220" cy="220" r="112" fill="none" stroke="var(--line)" stroke-width="1.5" />
+                    <path d="M145 266 C174 155 253 135 295 187 C335 236 273 307 219 283 C182 267 191 218 225 207" fill="none" stroke="var(--accent)" stroke-width="24" stroke-linecap="round" />
+                    <circle cx="220" cy="220" r="31" fill="var(--text)" opacity=".94" />
+                    <circle cx="220" cy="220" r="12" fill="var(--accent)" />
+                    <circle cx="324" cy="302" r="9" fill="var(--accent)" opacity=".7" />
+                    <path d="M91 342h58M120 313v58" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
             </div>
         </section>
-
 
 
         <section class="work" id="work">
@@ -945,21 +1153,11 @@
             </div>
 
             <div class="gallery" id="gallery">
-                <a class="project-card" data-categories="profile" data-search="درباره من about me biography skills" href="https://mohammadmahdinaeiji.ir/aboutme">
-                    <img src="images/aboutme.webp" alt="About me / درباره من" loading="lazy" decoding="async">
-                    <span class="card-arrow">↗</span>
-                    <div class="card-info">
-                        <div class="card-meta"><span class="card-category">PROFILE</span><span class="card-index">01</span></div>
-                        <span class="card-title" data-fa="درباره من" data-en="About me">درباره من</span>
-                        <span class="card-subtitle" data-fa="رزومه، بیوگرافی و مهارت‌ها" data-en="Biography & Skills">رزومه، بیوگرافی و مهارت‌ها</span>
-                    </div>
-                </a>
-
-                <a class="project-card" data-categories="branding" data-search="کاروان caravan brand identity" href="https://mohammadmahdinaeiji.ir/caravan">
+<a class="project-card" data-categories="branding" data-search="کاروان caravan brand identity" href="https://mohammadmahdinaeiji.ir/caravan">
                     <img src="images/caravan.webp" alt="Caravan Brand / برند کاروان" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">BRANDING</span><span class="card-index">02</span></div>
+                        <div class="card-meta"><span class="card-category">BRANDING</span><span class="card-index">01</span></div>
                         <span class="card-title" data-fa="برند کاروان" data-en="Caravan Brand">برند کاروان</span>
                         <span class="card-subtitle" data-fa="هویت بصری برند" data-en="Brand Visual Identity">هویت بصری برند</span>
                     </div>
@@ -969,7 +1167,7 @@
                     <img src="images/hoveid.webp" alt="Hoveid Brand / برند هوید" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">BRANDING · MASCOT · CHARACTER</span><span class="card-index">03</span></div>
+                        <div class="card-meta"><span class="card-category">BRANDING · MASCOT · CHARACTER</span><span class="card-index">02</span></div>
                         <span class="card-title" data-fa="برند هوید" data-en="Hoveid Brand">برند هوید</span>
                         <span class="card-subtitle" data-fa="هویت بصری برند + طراحی مسکات" data-en="Brand Identity + Mascot">هویت بصری برند + طراحی مسکات</span>
                     </div>
@@ -979,7 +1177,7 @@
                     <img src="images/aftabe.webp" alt="Aftabe Boardgame / بازی آفتابه دزد" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">BOARD GAME · ILLUSTRATION</span><span class="card-index">04</span></div>
+                        <div class="card-meta"><span class="card-category">BOARD GAME · ILLUSTRATION</span><span class="card-index">03</span></div>
                         <span class="card-title" data-fa="بازی آفتابه دزد" data-en="Aftabe Dozd">بازی آفتابه دزد</span>
                         <span class="card-subtitle" data-fa="تصویرسازی · طراحی بردگیم و مدلسازی بازی رومیزی" data-en="Boardgame">تصویرسازی · طراحی بردگیم و مدلسازی بازی رومیزی</span>
                     </div>
@@ -989,7 +1187,7 @@
                     <img src="images/ai_i.webp" alt="AI & I / هوش مصنوعی و من" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">AI</span><span class="card-index">05</span></div>
+                        <div class="card-meta"><span class="card-category">AI</span><span class="card-index">04</span></div>
                         <span class="card-title" data-fa="هوش مصنوعی و من" data-en="AI & I">هوش مصنوعی و من</span>
                         <span class="card-subtitle" data-fa="پروژه‌های AI" data-en="AI Projects">پروژه‌های AI</span>
                     </div>
@@ -999,7 +1197,7 @@
                     <img src="images/book.webp" alt="Book Cover / جلد کتاب و لی‌اوت" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">EDITORIAL · TYPE</span><span class="card-index">06</span></div>
+                        <div class="card-meta"><span class="card-category">EDITORIAL · TYPE</span><span class="card-index">05</span></div>
                         <span class="card-title" data-fa="طراحی جلد کتاب و لی‌اوت" data-en="Book Cover">طراحی جلد کتاب و لی‌اوت</span>
                         <span class="card-subtitle" data-fa="طراحی جلد و صفحه‌آرایی کتاب" data-en="Cover & Layout">طراحی جلد و صفحه‌آرایی کتاب</span>
                     </div>
@@ -1009,7 +1207,7 @@
                     <img src="images/typography.webp" alt="Typography / تایپوگرافی" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">EDITORIAL</span><span class="card-index">07</span></div>
+                        <div class="card-meta"><span class="card-category">EDITORIAL</span><span class="card-index">06</span></div>
                         <span class="card-title" data-fa="تایپوگرافی" data-en="Typography">تایپوگرافی</span>
                         <span class="card-subtitle" data-fa="طراحی تایپوگرافی، پوستر و لوگوتایپ" data-en="Typography & Logotype">طراحی تایپوگرافی، پوستر و لوگوتایپ</span>
                     </div>
@@ -1019,7 +1217,7 @@
                     <img src="images/illustration.webp" alt="Illustration / تصویرسازی" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">ILLUSTRATION</span><span class="card-index">08</span></div>
+                        <div class="card-meta"><span class="card-category">ILLUSTRATION</span><span class="card-index">07</span></div>
                         <span class="card-title" data-fa="تصویرسازی" data-en="Illustration">تصویرسازی</span>
                         <span class="card-subtitle" data-fa="تصویرسازی کتاب و تصویرسازی شخصی" data-en="Book & Personal Illustration">تصویرسازی کتاب و تصویرسازی شخصی</span>
                     </div>
@@ -1030,7 +1228,7 @@
                     <img src="images/duckland.webp" alt="Duckland / داکلند" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">MASCOT · CHARACTER</span><span class="card-index">09</span></div>
+                        <div class="card-meta"><span class="card-category">MASCOT · CHARACTER</span><span class="card-index">08</span></div>
                         <span class="card-title" data-fa="داکلند" data-en="Duckland">داکلند</span>
                         <span class="card-subtitle" data-fa="طراحی شخصیت مسکات" data-en="Mascot Character Design">طراحی شخصیت مسکات</span>
                     </div>
@@ -1040,7 +1238,7 @@
                     <img src="images/qajarcats.webp" alt="Qajar Cats / گربه‌های قاجاری" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">BOARD GAME · ILLUSTRATION</span><span class="card-index">10</span></div>
+                        <div class="card-meta"><span class="card-category">BOARD GAME · ILLUSTRATION</span><span class="card-index">09</span></div>
                         <span class="card-title" data-fa="گربه‌های قاجاری" data-en="Qajar Cats">گربه‌های قاجاری</span>
                         <span class="card-subtitle" data-fa="تصویرسازی · بردگیم · طراحی دیجیتال" data-en="Board Game Illustration · Digital Design">تصویرسازی · بردگیم · طراحی دیجیتال</span>
                     </div>
@@ -1050,7 +1248,7 @@
                     <img src="images/yozi.webp" alt="Yozi / یوزی" loading="lazy" decoding="async">
                     <span class="card-arrow">↗</span>
                     <div class="card-info">
-                        <div class="card-meta"><span class="card-category">CHARACTER · MASCOT · MOTION</span><span class="card-index">11</span></div>
+                        <div class="card-meta"><span class="card-category">CHARACTER · MASCOT · MOTION</span><span class="card-index">10</span></div>
                         <span class="card-title" data-fa="یوزی" data-en="Yozi">یوزی</span>
                         <span class="card-subtitle" data-fa="موشن گرافیک · طراحی مسکات و شخصیت · پروژه‌های دانشگاهی" data-en="Logo Motion · University Projects · Character Design">موشن گرافیک · طراحی مسکات و شخصیت · پروژه‌های دانشگاهی</span>
                     </div>
