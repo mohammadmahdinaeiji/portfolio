@@ -129,15 +129,17 @@
     .pill-link.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
     .pill-link:hover{transform:translateY(-3px);border-color:var(--accent)}
     .pill-link .arrow{font:16px Arial,sans-serif;line-height:1}
-    .hero-art{position:relative;justify-self:center;width:min(100%,390px);padding:16px 16px 40px}
-    .hero-art:before{content:"";position:absolute;inset:2% -10% 14% 12%;border:1px solid rgba(16,185,129,.55);border-radius:48% 48% 7px 7px;transform:rotate(7deg)}
-    .hero-art:after{content:"";position:absolute;width:120px;height:120px;inset-inline-end:-48px;top:-28px;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 14px rgba(16,185,129,.035),0 0 0 28px rgba(16,185,129,.025)}
-    .portrait-frame{position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden;border-radius:46% 46% 8px 8px;border:1px solid rgba(255,255,255,.18);background:var(--forest);box-shadow:var(--shadow)}
-    .portrait-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;filter:saturate(.78) contrast(1.04)}
-    .portrait-caption{position:absolute;z-index:2;bottom:0;inset-inline-start:0;display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(8,17,14,.82);backdrop-filter:blur(12px);font-size:11px;color:#eff8f1}
-    .caption-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(16,185,129,.13)}
-    .floating-year{position:absolute;z-index:2;top:18%;inset-inline-start:-45px;writing-mode:vertical-rl;font:700 10px Arial,sans-serif;letter-spacing:.2em;color:var(--muted)}
-    .hero-side-note{position:absolute;bottom:12px;inset-inline-end:-4px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.14em;writing-mode:vertical-rl}
+    /* Hero portrait — square editorial card */
+    .hero-art{position:relative;isolation:isolate;justify-self:center;width:min(100%,390px);padding:0;margin:0 8px 18px}
+    .hero-art:before{content:"";position:absolute;z-index:-1;inset:17px -17px -17px 17px;border-radius:34px;background:linear-gradient(145deg,rgba(16,185,129,.26),rgba(16,185,129,.035));border:1px solid rgba(16,185,129,.28);transform:rotate(-3deg);transition:transform .45s ease}
+    .hero-art:after{content:"";position:absolute;z-index:-1;width:72px;height:72px;top:-22px;inset-inline-end:-22px;border:1px solid rgba(16,185,129,.42);border-radius:22px;transform:rotate(12deg);background:radial-gradient(circle,rgba(16,185,129,.16) 1.5px,transparent 2px);background-size:10px 10px}
+    .hero-art:hover:before{transform:rotate(-1deg) translateY(-4px)}
+    .portrait-frame{position:relative;z-index:1;aspect-ratio:1/1;width:100%;overflow:hidden;border-radius:30px;border:1px solid rgba(255,255,255,.2);background:var(--forest);box-shadow:0 28px 75px rgba(0,0,0,.32)}
+    .portrait-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;filter:saturate(.82) contrast(1.045)}
+    .portrait-caption{position:absolute;z-index:2;bottom:16px;inset-inline-start:16px;display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(8,17,14,.78);backdrop-filter:blur(16px);font-size:11px;color:#eff8f1;box-shadow:0 8px 25px rgba(0,0,0,.16)}
+    .caption-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(16,185,129,.13)}
+    .floating-year{position:absolute;z-index:2;top:16px;inset-inline-start:16px;padding:8px 10px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(8,17,14,.68);backdrop-filter:blur(12px);font:700 9px Arial,sans-serif;letter-spacing:.13em;color:#f4f7f4}
+    .hero-side-note{position:absolute;bottom:-28px;inset-inline-end:2px;color:var(--muted);font:9px Arial,sans-serif;letter-spacing:.14em}
 
     .identity-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:115px}
     .identity-cell{padding:22px 24px;border-inline-start:1px solid var(--line);min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:7px}
@@ -152,24 +154,25 @@
     .section-note{max-width:350px;color:var(--muted);font-size:12px;line-height:1.9;margin:0}
 
     .skill-section{margin-bottom:120px}
-    .skill-stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;direction:ltr;box-shadow:var(--shadow)}
-    .skill-stage:before{content:"✳";position:absolute;z-index:-1;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font:clamp(12rem,25vw,25rem)/1 Georgia,serif;color:var(--accent);opacity:.045;pointer-events:none}
-    .skill-stage:after{content:"IDEAS → FORM → IMPACT";position:absolute;z-index:0;bottom:19px;inset-inline:25px;text-align:center;color:var(--muted);font:9px Arial,sans-serif;letter-spacing:.22em;opacity:.65;pointer-events:none}
-    .skill-column{position:relative;padding:48px clamp(22px,4vw,54px) 64px;color:var(--text);display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+    .skill-stage{position:relative;min-height:600px;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:#0a1711;display:grid;grid-template-columns:1fr minmax(190px,.65fr) 1fr;align-items:stretch;direction:ltr;box-shadow:var(--shadow)}
+    .skill-stage:before{content:"";position:absolute;z-index:-2;inset:0;background:url("assets/about-forest.webp") center 42%/cover no-repeat;filter:saturate(.72) brightness(.78);transform:scale(1.015)}
+    .skill-stage:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(4,13,9,.94) 0%,rgba(4,13,9,.75) 25%,rgba(4,13,9,.08) 51%,rgba(4,13,9,.72) 75%,rgba(4,13,9,.94) 100%),linear-gradient(0deg,rgba(4,13,9,.52),transparent 45%)}
+    .skill-column{padding:48px clamp(20px,3.5vw,48px);color:#f5faf6;display:flex;flex-direction:column;justify-content:center;min-width:0}
     html[dir="rtl"] .skill-column{direction:rtl}
     html[dir="rtl"] .skill-column.hard{text-align:right}
-    .skill-column.hard{grid-column:1;text-align:left;align-items:flex-start;border-inline-end:1px solid var(--line)}
-    .skill-column.soft{grid-column:2;text-align:right;align-items:flex-end}
-    .skill-heading{font-size:clamp(2rem,3.5vw,3.5rem);line-height:1;letter-spacing:-.045em;font-weight:800;margin:0 0 30px;display:block}
-    .skill-heading .spark{display:inline-block;margin-inline:7px;color:var(--accent);font-size:.65em;line-height:1}
-    .skill-list{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none;counter-reset:skill; width:100%}
+    .skill-column.hard{grid-column:1;text-align:left;align-items:flex-start}
+    .skill-column.soft{grid-column:3;text-align:right;align-items:flex-end}
+    .skill-heading{font-size:clamp(2.4rem,4vw,4.2rem);line-height:.84;letter-spacing:-.06em;font-weight:800;margin:0 0 28px;display:block}
+    .skill-heading .spark{display:inline-block;margin-inline:7px}
+    .skill-heading .spark{color:#fff;font-size:.75em;line-height:1}
+    .skill-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
     .skill-column.hard .skill-list{align-items:flex-start}
     .skill-column.soft .skill-list{align-items:flex-end}
-    .skill-list li{counter-increment:skill;display:flex;align-items:baseline;gap:12px;font-size:clamp(.98rem,1.45vw,1.22rem);line-height:1.55;font-weight:600;max-width:100%;padding:11px 0;border-bottom:1px solid var(--line);text-wrap:pretty}
-    .skill-list li:before{content:counter(skill,decimal-leading-zero);flex:0 0 auto;color:var(--accent);font:10px Arial,sans-serif;letter-spacing:.08em;opacity:.85}
-    .skill-column.soft .skill-list li{flex-direction:row-reverse}
-    .skill-center-mark{display:none}
-    .skill-footnote{position:absolute;top:20px;inset-inline:25px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:9px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+    .skill-list li{font-size:clamp(1rem,1.7vw,1.42rem);line-height:1.25;font-weight:700;max-width:100%;text-wrap:balance}
+    .skill-column.hard .skill-list li{transform:translateX(-9px)}
+    .skill-column.soft .skill-list li{transform:translateX(9px)}
+    .skill-center-mark{grid-column:2;align-self:end;justify-self:center;margin-bottom:26px;color:rgba(255,255,255,.8);font:10px Arial,sans-serif;letter-spacing:.16em;text-align:center;writing-mode:vertical-rl}
+    .skill-footnote{position:absolute;bottom:18px;left:22px;right:22px;display:flex;justify-content:space-between;gap:15px;color:rgba(255,255,255,.65);font:9px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
 
     .tools-section{margin-bottom:120px}
     .tools-panel{position:relative;border-block:1px solid var(--line);padding:42px 0 38px;overflow:hidden;isolation:isolate}
@@ -236,7 +239,8 @@
       .brand{min-width:0}
       .hero{min-height:0;grid-template-columns:1fr .72fr;gap:35px;padding-top:65px}
       .hero h1{font-size:clamp(2.9rem,6.4vw,4.9rem)}
-      .skill-column{padding:38px 25px 60px}
+      .skill-stage{min-height:530px;grid-template-columns:1fr .35fr 1fr}
+      .skill-column{padding:35px 24px}
       .experience-grid{grid-template-columns:.75fr 1.25fr;gap:45px}
     }
     @media(max-width:700px){
@@ -254,11 +258,11 @@
       .wrap{width:calc(100% - 28px)}
       .hero{grid-template-columns:1fr;gap:35px;padding:44px 0 48px;text-align:center}
       .hero-copy{order:2;display:flex;flex-direction:column;align-items:center}
-      .hero-art{order:1;width:min(66%,270px);padding:8px 8px 25px}
-      .hero-art:before{inset:3% -9% 12% 12%}
-      .hero-art:after{width:76px;height:76px;inset-inline-end:-27px;top:-16px}
-      .portrait-caption{inset-inline-start:-18px;bottom:0;padding:9px 11px;font-size:9px}
-      .floating-year{inset-inline-start:-24px;font-size:8px}
+      .hero-art{order:1;width:min(72%,300px);padding:0;margin:0 7px 16px}
+      .hero-art:before{inset:14px -12px -12px 12px;border-radius:25px}
+      .hero-art:after{width:54px;height:54px;inset-inline-end:-15px;top:-15px;border-radius:16px}
+      .portrait-caption{inset-inline-start:10px;bottom:10px;padding:8px 10px;font-size:9px}
+      .floating-year{inset-inline-start:10px;top:10px;font-size:8px;padding:6px 8px}
       .hero-side-note{display:none}
       .hero-index{margin-bottom:16px}
       .hero h1{font-size:clamp(2.9rem,11vw,4.3rem);line-height:.96}
@@ -275,20 +279,77 @@
       .section-note{margin-top:13px;font-size:11px}
       .skill-section,.tools-section,.experience-section{margin-bottom:80px}
       .learning-section{margin-bottom:58px}
-      /* Mobile skill layout: clean typographic panels, no background image */
-      .skill-stage{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;direction:rtl;border-radius:20px;background:var(--surface)}
-      .skill-stage:before{font-size:clamp(10rem,48vw,17rem);opacity:.035}
-      .skill-stage:after{bottom:13px;inset-inline:15px;font-size:7px;letter-spacing:.13em}
-      .skill-column{width:100%;min-width:0;padding:28px 18px 42px;justify-content:flex-start;align-items:stretch}
-      .skill-column.hard{grid-column:1;grid-row:1;text-align:right;align-items:stretch;border-inline-end:0;border-bottom:1px solid var(--line)}
-      .skill-column.soft{grid-column:1;grid-row:2;text-align:right;align-items:stretch}
-      .skill-heading{width:100%;min-width:0;font-size:clamp(1.55rem,6.4vw,2rem);line-height:1.15;margin-bottom:16px}
-      .skill-list{display:flex;width:100%;min-width:0;gap:0;align-items:stretch}
+      /* Mobile skills: content-driven stacked columns prevent long Persian labels
+         from overflowing or being clipped inside the visual frame. */
+      .skill-stage{
+        min-height:0;
+        grid-template-columns:minmax(0,1fr);
+        grid-template-rows:auto auto auto;
+        direction:rtl;
+        border-radius:20px;
+      }
+      .skill-stage:before{background-position:center 35%}
+      .skill-stage:after{
+        background:linear-gradient(180deg,
+          rgba(4,13,9,.84) 0%,
+          rgba(4,13,9,.91) 48%,
+          rgba(4,13,9,.95) 100%);
+      }
+      .skill-column{
+        width:100%;
+        min-width:0;
+        padding:27px 20px 25px;
+        justify-content:flex-start;
+        align-items:stretch;
+      }
+      .skill-column.hard{grid-column:1;grid-row:1;text-align:right;align-items:stretch}
+      .skill-column.soft{
+        grid-column:1;
+        grid-row:2;
+        text-align:right;
+        align-items:stretch;
+        border-top:1px solid rgba(255,255,255,.17);
+      }
+      .skill-heading{
+        width:100%;
+        min-width:0;
+        font-size:clamp(1.75rem,7vw,2.25rem);
+        line-height:1.08;
+        margin-bottom:17px;
+      }
+      .skill-list{
+        display:flex;
+        width:100%;
+        min-width:0;
+        gap:9px;
+        align-items:stretch;
+      }
       .skill-column.hard .skill-list,.skill-column.soft .skill-list{align-items:stretch}
-      .skill-list li{display:flex;width:100%;min-width:0;max-width:100%;font-size:clamp(.84rem,3.5vw,.98rem);line-height:1.55;text-align:right;white-space:normal;overflow-wrap:anywhere;word-break:normal;transform:none;padding:9px 0;gap:10px}
-      .skill-list li:before{font-size:9px}
+      .skill-list li{
+        display:block;
+        width:100%;
+        min-width:0;
+        max-width:100%;
+        font-size:clamp(.9rem,3.6vw,1rem);
+        line-height:1.55;
+        text-align:right;
+        white-space:normal;
+        overflow-wrap:anywhere;
+        word-break:normal;
+        transform:none;
+      }
       .skill-center-mark{display:none}
-      .skill-footnote{display:none}
+      .skill-footnote{
+        position:relative;
+        grid-column:1;
+        grid-row:3;
+        inset:auto;
+        margin:8px 15px 15px;
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px 14px;
+        font-size:7px;
+      }
       .tools-copy{grid-template-columns:1fr;gap:18px}
       .tools-lead{max-width:100%}
       .tool-cloud{gap:7px}
