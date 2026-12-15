@@ -1,102 +1,102 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage -->
+  
   <url>
     <loc>https://mohammadmahdinaeiji.ir/</loc>
     <priority>1.00</priority>
   </url>
 
-  <!-- Main sections -->
+  
   <url>
     <loc>https://mohammadmahdinaeiji.ir/tools/</loc>
-    <priority>0.90</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/aboutme/</loc>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
   </url>
-  <url>
+  <url><loc>https://mohammadmahdinaeiji.ir/quiz/art-oracle/</loc><priority>0.50</priority></url><url>
     <loc>https://mohammadmahdinaeiji.ir/blog/</loc>
-    <priority>0.85</priority>
+    <priority>0.80</priority>
   </url>
 
-  <!-- Portfolio / project pages -->
+  
   <url>
     <loc>https://mohammadmahdinaeiji.ir/aftabedozd/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/ai_i/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/book/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/caravan/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/duckland/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/hoveid/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/illustration/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/qajarcats/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/typography/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/yozi/</loc>
-    <priority>0.80</priority>
+    <priority>0.65</priority>
   </url>
 
-  <!-- Tools -->
+  
   <url>
     <loc>https://mohammadmahdinaeiji.ir/tools/random-character-roulette/</loc>
-    <priority>0.75</priority>
+    <priority>0.55</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/tools/random-animal-generator/</loc>
-    <priority>0.75</priority>
+    <priority>0.55</priority>
   </url>
 
-  <!-- Quizzes -->
+  
   <url>
     <loc>https://mohammadmahdinaeiji.ir/quiz/</loc>
-    <priority>0.65</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/quiz/animal-charisma/</loc>
-    <priority>0.65</priority>
+    <priority>0.50</priority>
   </url>
 
-  <!-- Blog articles -->
+  
   <url>
     <loc>https://mohammadmahdinaeiji.ir/blog/%D8%A8%D8%B1%DA%AF%D8%B4%D8%AA%D9%86%20%D8%A8%D9%87%20%D9%85%D8%B3%DB%8C%D8%B1%20%D8%AE%D9%84%D8%A7%D9%82%DB%8C%D8%AA%20%D8%A8%D8%A7%20%DA%86%D8%A7%D9%84%D8%B4%20%D8%A7%DB%8C%D9%86%DA%A9%D8%AA%D9%88%D8%A8%D8%B1%20%DB%B2%DB%B0%DB%B2%DB%B6/</loc>
-    <priority>0.65</priority>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/blog/%DA%86%D8%B1%D8%A7%20%D9%87%D9%85%DB%8C%D8%B4%D9%87%20%D8%B9%D9%82%D8%A8%DB%8C%D9%85%D8%9F/</loc>
-    <priority>0.65</priority>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/blog/%D8%A7%DB%8C%D9%86%DA%A9%D8%AA%D9%88%D8%A8%D8%B1/</loc>
-    <priority>0.65</priority>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://mohammadmahdinaeiji.ir/blog/khoone-space/</loc>
-    <priority>0.65</priority>
+    <priority>0.60</priority>
   </url>
 </urlset>
