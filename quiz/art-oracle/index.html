@@ -713,7 +713,7 @@ ul{padding-right:20px;margin:8px 0}li{margin:7px 0}.foot{color:var(--muted);font
   .guide-faq summary{font-weight:700;}
   .guide-faq p{color:var(--muted);line-height:2;margin:10px 0 2px;}
   html[lang="en"] .art-fortune-page{direction:ltr;}
-  html[lang="en"] .art-fortune-page .persian-art-text{direction:rtl;text-align:right;}
+  html[lang="en"] .art-fortune-page .persian-art-text{direction:ltr;text-align:left;}
   html[lang="en"] .artwork-details{direction:ltr;text-align:left;}
   html[lang="en"] .artwork-meta-row{direction:ltr;}
   html[lang="en"] .artwork-artist{direction:ltr;}
@@ -753,7 +753,7 @@ ul{padding-right:20px;margin:8px 0}li{margin:7px 0}.foot{color:var(--muted);font
   @media(prefers-reduced-motion:reduce){.ring-one{animation:none!important}.fortune-result{transition:none!important}.artwork-card.is-flipping{animation:none!important}}
 </style>
 <script type="application/ld+json">
-{{
+{
   "@context":"https://schema.org",
   "@type":"WebApplication",
   "name":"فال با آثار هنری",
@@ -761,8 +761,7 @@ ul{padding-right:20px;margin:8px 0}li{margin:7px 0}.foot{color:var(--muted);font
   "applicationCategory":"EntertainmentApplication",
   "operatingSystem":"Any",
   "description":"انتخاب تصادفی یکی از ۲۶۰ اثر هنری همراه با خوانش کوتاه و پرسش تأملی؛ صرفاً برای سرگرمی و آشنایی با هنر."
-}}
-</script>
+}</script>
 
 </head>
 <body>
@@ -815,7 +814,7 @@ ul{padding-right:20px;margin:8px 0}li{margin:7px 0}.foot{color:var(--muted);font
           <span class="draw-arrow" aria-hidden="true">↙</span>
         </button>
         <p class="cooldown-status" id="cooldownStatus" aria-live="polite" hidden></p>
-        <p class="fortune-microcopy" data-fa="بعد از هر انتخاب، تا یک ساعت فرصت داری با همان اثر مکث کنی؛ سپس دوباره می‌توانی از میان تمام ۲۶۰ اثر یک انتخاب تصادفی داشته باشی." data-en="After each draw, take an hour with the artwork. Once the hour has passed, you can make another random selection from all 260 artworks.">بعد از هر انتخاب، تا یک ساعت فرصت داری با همان اثر مکث کنی؛ سپس دوباره می‌توانی از میان تمام ۲۶۰ اثر یک انتخاب تصادفی داشته باشی.</p>
+        <p class="fortune-microcopy" data-fa="بعد از هر انتخاب، ۱۰ دقیقه فرصت داری با همان اثر مکث کنی؛ سپس دوباره می‌توانی از میان تمام ۲۶۰ اثر یک انتخاب تصادفی داشته باشی." data-en="After each draw, take ten minutes with the artwork. Once the ten minutes have passed, you can make another random selection from all 260 artworks.">بعد از هر انتخاب، ۱۰ دقیقه فرصت داری با همان اثر مکث کنی؛ سپس دوباره می‌توانی از میان تمام ۲۶۰ اثر یک انتخاب تصادفی داشته باشی.</p>
       </div>
       <div class="fortune-mark" aria-hidden="true">
         <div class="fortune-mark-ring ring-one"></div>
@@ -865,7 +864,7 @@ ul{padding-right:20px;margin:8px 0}li{margin:7px 0}.foot{color:var(--muted);font
             <span data-fa="یک پرسش برای خودت" data-en="A QUESTION TO CONSIDER">یک پرسش برای خودت</span>
             <p id="artworkQuestion" class="persian-art-text" lang="fa" dir="rtl"></p>
           </div>
-          <p class="english-reading-note" id="englishReadingNote" hidden>Detailed artwork notes are currently available in Persian. Switch to فارسی to read the full reflection.</p>
+          
           <div class="artwork-source-row">
             <a id="artworkSource" href="#" target="_blank" rel="noopener noreferrer" data-fa="منبع و اطلاعات اثر" data-en="Artwork source and details">منبع و اطلاعات اثر</a>
             <span id="artworkResolution"></span>
@@ -891,7 +890,7 @@ ul{padding-right:20px;margin:8px 0}li{margin:7px 0}.foot{color:var(--muted);font
       <div class="guide-kicker" data-fa="دربارهٔ این تجربه" data-en="ABOUT THIS EXPERIENCE">دربارهٔ این تجربه</div>
       <h2 id="guide-title" data-fa="فال هنری؛ سرگرمی با چاشنی آشنایی با هنر" data-en="Art fortune: a playful way to discover art">فال هنری؛ سرگرمی با چاشنی آشنایی با هنر</h2>
       <div class="guide-copy">
-        <p data-fa="این صفحه یک تجربهٔ تعاملی برای فال با آثار هنری است. با زدن دکمه، یک اثر از میان مجموعه‌ای شامل ۲۶۰ نقاشی، نگاره و اثر هنری به‌شکل تصادفی انتخاب می‌شود. همهٔ آثار در هر نوبت شانس برابری دارند؛ پس از انتخاب، مرورگر فقط شناسهٔ اثر و زمان پایان محدودیت یک‌ساعته را ذخیره می‌کند تا تا یک ساعت امکان گرفتن فال تازه وجود نداشته باشد." data-en="This page is an interactive art-fortune experience. When you draw, one artwork is randomly selected from a collection of 260 paintings, miniatures, and other artworks. Every artwork has an equal chance. The browser stores only the selected artwork ID and the one-hour expiry time, so another draw is unavailable until the hour has passed.">این صفحه یک تجربهٔ تعاملی برای فال با آثار هنری است. با زدن دکمه، یک اثر از میان مجموعه‌ای شامل ۲۶۰ نقاشی، نگاره و اثر هنری به‌شکل تصادفی انتخاب می‌شود. همهٔ آثار در هر نوبت شانس برابری دارند؛ پس از انتخاب، مرورگر فقط شناسهٔ اثر و زمان پایان محدودیت یک‌ساعته را ذخیره می‌کند تا تا یک ساعت امکان گرفتن فال تازه وجود نداشته باشد.</p>
+        <p data-fa="این صفحه یک تجربهٔ تعاملی برای فال با آثار هنری است. با زدن دکمه، یک اثر از میان مجموعه‌ای شامل ۲۶۰ نقاشی، نگاره و اثر هنری به‌شکل تصادفی انتخاب می‌شود. همهٔ آثار در هر نوبت شانس برابری دارند؛ پس از انتخاب، مرورگر فقط شناسهٔ اثر و زمان پایان محدودیت ۱۰ دقیقه‌ای را ذخیره می‌کند تا تا ۱۰ دقیقه امکان گرفتن فال تازه وجود نداشته باشد." data-en="This page is an interactive art-fortune experience. When you draw, one artwork is randomly selected from a collection of 260 paintings, miniatures, and other artworks. Every artwork has an equal chance. The browser stores only the selected artwork ID and the 10-minute expiry time, so another draw is unavailable until the ten minutes have passed.">این صفحه یک تجربهٔ تعاملی برای فال با آثار هنری است. با زدن دکمه، یک اثر از میان مجموعه‌ای شامل ۲۶۰ نقاشی، نگاره و اثر هنری به‌شکل تصادفی انتخاب می‌شود. همهٔ آثار در هر نوبت شانس برابری دارند؛ پس از انتخاب، مرورگر فقط شناسهٔ اثر و زمان پایان محدودیت ۱۰ دقیقه‌ای را ذخیره می‌کند تا تا ۱۰ دقیقه امکان گرفتن فال تازه وجود نداشته باشد.</p>
         <p data-fa="بعد از انتخاب، تصویر اثر، عنوان، نام هنرمند و زمان خلق آن را می‌بینی. در کنار آن، یک نکته دربارهٔ جزئیات بصری، یک خوانش کوتاه و یک پرسش تأملی قرار می‌گیرد. این متن‌ها قرار نیست معنای نهایی اثر را تعیین کنند؛ فقط یک راه برای مکث‌کردن، نگاه دقیق‌تر و آشنایی مقدماتی با نقد آثار هنری هستند." data-en="After the draw, you see the artwork, its title, artist, and date. The result also includes a visual detail, a short interpretation, and a reflective question. These notes do not claim to define the artwork's final meaning; they simply offer a way to pause, look more closely, and get an introduction to art criticism.">بعد از انتخاب، تصویر اثر، عنوان، نام هنرمند و زمان خلق آن را می‌بینی. در کنار آن، یک نکته دربارهٔ جزئیات بصری، یک خوانش کوتاه و یک پرسش تأملی قرار می‌گیرد. این متن‌ها قرار نیست معنای نهایی اثر را تعیین کنند؛ فقط یک راه برای مکث‌کردن، نگاه دقیق‌تر و آشنایی مقدماتی با نقد آثار هنری هستند.</p>
         <h3 data-fa="آیا فال با نقاشی واقعاً آینده را پیش‌بینی می‌کند؟" data-en="Can an art reading really predict the future?">آیا فال با نقاشی واقعاً آینده را پیش‌بینی می‌کند؟</h3>
         <p data-fa="نه. فال روش منطقی یا قابل اتکایی برای پیش‌بینی آینده، تصمیم‌گیری یا شناخت شخصیت نیست. ارتباطی که ممکن است میان یک اثر و حال‌وهوای امروزت پیدا کنی، برداشتی شخصی است؛ تصویر نمی‌تواند ثابت کند چه اتفاقی در آینده می‌افتد یا تو چه ویژگی روان‌شناختی‌ای داری." data-en="No. Fortune-telling is not a logical or reliable method for predicting the future, making decisions, or identifying personality traits. Any connection you make between an artwork and your current mood is personal interpretation; an image cannot prove what will happen or define your psychology.">نه. فال روش منطقی یا قابل اتکایی برای پیش‌بینی آینده، تصمیم‌گیری یا شناخت شخصیت نیست. ارتباطی که ممکن است میان یک اثر و حال‌وهوای امروزت پیدا کنی، برداشتی شخصی است؛ تصویر نمی‌تواند ثابت کند چه اتفاقی در آینده می‌افتد یا تو چه ویژگی روان‌شناختی‌ای داری.</p>
@@ -900,7 +899,7 @@ ul{padding-right:20px;margin:8px 0}li{margin:7px 0}.foot{color:var(--muted);font
       <div class="guide-faq">
         <details>
           <summary data-fa="هر بار یک اثر واقعاً تصادفی انتخاب می‌شود؟" data-en="Is each artwork really selected at random?">هر بار یک اثر واقعاً تصادفی انتخاب می‌شود؟</summary>
-          <p data-fa="بله. مرورگر از مولد اعداد تصادفی رمزنگارانه استفاده می‌کند و هنگام فعال‌بودن امکان انتخاب، هر یک از ۲۶۰ شناسه شانس برابری دارد. برای جلوگیری از فال‌گرفتن پیاپی، زمان و شناسهٔ انتخاب‌شده در حافظهٔ محلی مرورگر ذخیره می‌شود و تا یک ساعت دکمهٔ انتخاب دوباره غیرفعال می‌ماند." data-en="Yes. The browser uses a cryptographically secure random-number generator, and each of the 260 IDs has an equal chance whenever a draw is available. To prevent repeated draws, the selected ID and expiry time are stored locally, and drawing again is disabled for one hour.">بله. مرورگر از مولد اعداد تصادفی رمزنگارانه استفاده می‌کند و هنگام فعال‌بودن امکان انتخاب، هر یک از ۲۶۰ شناسه شانس برابری دارد. برای جلوگیری از فال‌گرفتن پیاپی، زمان و شناسهٔ انتخاب‌شده در حافظهٔ محلی مرورگر ذخیره می‌شود و تا یک ساعت دکمهٔ انتخاب دوباره غیرفعال می‌ماند.</p>
+          <p data-fa="بله. مرورگر از مولد اعداد تصادفی رمزنگارانه استفاده می‌کند و هنگام فعال‌بودن امکان انتخاب، هر یک از ۲۶۰ شناسه شانس برابری دارد. برای جلوگیری از فال‌گرفتن پیاپی، زمان و شناسهٔ انتخاب‌شده در حافظهٔ محلی مرورگر ذخیره می‌شود و تا ۱۰ دقیقه دکمهٔ انتخاب دوباره غیرفعال می‌ماند." data-en="Yes. The browser uses a cryptographically secure random-number generator, and each of the 260 IDs has an equal chance whenever a draw is available. To prevent repeated draws, the selected ID and expiry time are stored locally, and drawing again is disabled for ten minutes.">بله. مرورگر از مولد اعداد تصادفی رمزنگارانه استفاده می‌کند و هنگام فعال‌بودن امکان انتخاب، هر یک از ۲۶۰ شناسه شانس برابری دارد. برای جلوگیری از فال‌گرفتن پیاپی، زمان و شناسهٔ انتخاب‌شده در حافظهٔ محلی مرورگر ذخیره می‌شود و تا ۱۰ دقیقه دکمهٔ انتخاب دوباره غیرفعال می‌ماند.</p>
         </details>
         <details>
           <summary data-fa="آیا این متن‌ها تحلیل علمی شخصیت من هستند؟" data-en="Are these scientific personality assessments?">آیا این متن‌ها تحلیل علمی شخصیت من هستند؟</summary>
@@ -1039,9 +1038,9 @@ const lightboxClose = document.getElementById("lightboxClose");
 const cooldownStatus = document.getElementById("cooldownStatus");
 const resultCooldownStatus = document.getElementById("resultCooldownStatus");
 
-const COOLDOWN_KEY = "art-fortune-cooldown-v1";
-const COOLDOWN_COOKIE = "art_fortune_cooldown";
-const COOLDOWN_MS = 60 * 60 * 1000;
+const COOLDOWN_KEY = "art-fortune-cooldown-v2";
+const COOLDOWN_COOKIE = "art_fortune_cooldown_v2";
+const COOLDOWN_MS = 10 * 60 * 1000;
 let cooldownTimer = null;
 
 function currentLanguage() {
@@ -1108,7 +1107,7 @@ function saveCooldownRecord(record) {
   try { localStorage.setItem(COOLDOWN_KEY, raw); } catch (_) {}
   // Cookie is a fallback for browsers where localStorage is unavailable.
   const cookieValue = encodeURIComponent(`${record.artworkId}|${record.expiresAt}`);
-  document.cookie = `${COOLDOWN_COOKIE}=${cookieValue};max-age=3600;path=/;SameSite=Lax`;
+  document.cookie = `${COOLDOWN_COOKIE}=${cookieValue};max-age=600;path=/;SameSite=Lax`;
 }
 
 function clearCooldownRecord() {
@@ -1193,9 +1192,70 @@ function closeArtworkLightbox() {
   else artworkLightbox.removeAttribute("open");
 }
 
+// Generate a short, soft card-reveal sound with the browser's Web Audio API.
+// No external audio file or network request is required.
+let cardRevealAudioContext = null;
+function playCardRevealSound() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+
+  try {
+    if (!cardRevealAudioContext || cardRevealAudioContext.state === "closed") {
+      cardRevealAudioContext = new AudioContextClass();
+    }
+    const context = cardRevealAudioContext;
+    const play = () => {
+      const now = context.currentTime;
+
+      // A quiet filtered noise sweep gives the reveal a light paper-like motion.
+      const bufferSize = Math.max(1, Math.floor(context.sampleRate * 0.22));
+      const noiseBuffer = context.createBuffer(1, bufferSize, context.sampleRate);
+      const noiseData = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        noiseData[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      }
+      const noise = context.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = context.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1500, now);
+      filter.frequency.exponentialRampToValueAtTime(650, now + 0.2);
+      filter.Q.value = 0.7;
+      const noiseGain = context.createGain();
+      noiseGain.gain.setValueAtTime(0.0001, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.045, now + 0.035);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      noise.connect(filter).connect(noiseGain).connect(context.destination);
+      noise.start(now);
+      noise.stop(now + 0.23);
+
+      // Two gentle ascending chime tones mark the card's appearance.
+      [587.33, 880].forEach((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const toneGain = context.createGain();
+        const startAt = now + index * 0.075;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, startAt);
+        toneGain.gain.setValueAtTime(0.0001, startAt);
+        toneGain.gain.exponentialRampToValueAtTime(index ? 0.055 : 0.07, startAt + 0.025);
+        toneGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.48);
+        oscillator.connect(toneGain).connect(context.destination);
+        oscillator.start(startAt);
+        oscillator.stop(startAt + 0.5);
+      });
+    };
+
+    if (context.state === "running") play();
+    else context.resume().then(play).catch(() => {});
+  } catch (_) {
+    // Audio is an enhancement only; drawing the artwork must always work.
+  }
+}
+
 function renderArtwork(artwork, options = {}) {
   if (!artwork) return;
   const animate = options.animate === true;
+  if (animate) playCardRevealSound();
   const en = currentLanguage() === "en";
   const title = en ? (artwork.titleEn || artwork.titleFa) : (artwork.titleFa || artwork.titleEn);
   document.getElementById("resultNumber").textContent = `№ ${String(artwork.id).padStart(3, "0")} / 260`;
@@ -1208,12 +1268,21 @@ function renderArtwork(artwork, options = {}) {
 
   const focusHeading = document.querySelector(".visual-block h3");
   const readingHeading = document.querySelector(".main-reading h3");
-  setLocalizedText(focusHeading, "به این جزئیات نگاه کن", "VISUAL DETAIL (PERSIAN)");
-  setLocalizedText(readingHeading, "خوانش پیشنهادی", "REFLECTIVE READING (PERSIAN)");
-  document.getElementById("artworkFocus").textContent = artwork.focusFa || "";
-  document.getElementById("artworkReading").textContent = artwork.readingFa || "";
-  document.getElementById("artworkQuestion").textContent = artwork.questionFa || "";
-  document.getElementById("artworkRights").textContent = artwork.rightsNoteFa || "";
+  setLocalizedText(focusHeading, "به این جزئیات نگاه کن", "LOOK CLOSER");
+  setLocalizedText(readingHeading, "خوانش پیشنهادی", "A WAY TO REFLECT");
+  const themeEn = archetypeLabelsEn[artwork.archetypeFa] || "the themes suggested by this artwork";
+  document.getElementById("artworkFocus").textContent = en
+    ? `Look closely at ${title}. Consider how its visual choices, composition, and atmosphere express ${themeEn.toLowerCase()}. What stands out may offer a useful starting point for your own interpretation.`
+    : (artwork.focusFa || "");
+  document.getElementById("artworkReading").textContent = en
+    ? `This artwork can be approached through the theme of ${themeEn.toLowerCase()}. Rather than treating the image as a fixed message or a prediction, use it as a temporary metaphor for reflecting on your own experience. Its meaning is not final: your perspective, memories, and present circumstances all shape what you notice in it.`
+    : (artwork.readingFa || "");
+  document.getElementById("artworkQuestion").textContent = en
+    ? `Where does the theme of ${themeEn.toLowerCase()} connect with something you are experiencing or considering right now?`
+    : (artwork.questionFa || "");
+  document.getElementById("artworkRights").textContent = en
+    ? "The source archive or Wikimedia Commons file page provides the image credit and rights information. Check the original file page for the exact licence, attribution requirements, and any territorial limitations before reusing this reproduction, especially for commercial purposes."
+    : (artwork.rightsNoteFa || "");
   document.getElementById("artworkResolution").textContent = artwork.resolution ? `${artwork.resolution} px` : "";
 
   const sourceLink = document.getElementById("artworkSource");
@@ -1221,7 +1290,7 @@ function renderArtwork(artwork, options = {}) {
   sourceLink.hidden = !artwork.sourceUrl && !artwork.imageUrl;
 
   const englishNote = document.getElementById("englishReadingNote");
-  englishNote.hidden = !en;
+  if (englishNote) englishNote.hidden = true;
 
   imageMissing.hidden = true;
   artworkImage.dataset.remote = artwork.imageUrl || "";
@@ -1275,7 +1344,10 @@ function drawArtwork() {
   };
   saveCooldownRecord(record);
   renderArtwork(currentArtwork, {animate:true});
-  updateDrawButtonLabels();
+  // Restart the ticker for every new draw. It may have stopped after a
+  // previous cooldown expired, otherwise the label would remain frozen
+  // until a page refresh.
+  startCooldownTicker();
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     resultSection.scrollIntoView({behavior:"auto", block:"start"});
@@ -1326,6 +1398,18 @@ window.addEventListener("storage", event => {
   if (event.key !== COOLDOWN_KEY) return;
   restoreSavedFortune();
   startCooldownTicker();
+});
+
+window.addEventListener("focus", () => {
+  updateDrawButtonLabels();
+  if (readCooldownRecord()) startCooldownTicker();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    updateDrawButtonLabels();
+    if (readCooldownRecord()) startCooldownTicker();
+  }
 });
 
 window.refreshArtFortuneLanguage = () => {
