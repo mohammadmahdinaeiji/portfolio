@@ -616,7 +616,11 @@
         @media(max-width:900px){
             .nav-links{display:none}
             .menu-btn{display:grid}
-            .brand{min-width:0}
+            /* Keep the brand at the far right and group language + controls at the far left. */
+            .nav-inner{justify-content:space-between;gap:8px}
+            .brand{min-width:0;margin-inline-end:0}
+            .lang-toggle{flex:none;margin-inline-end:auto;}
+            .nav-actions{flex:none;margin-inline-start:0}
             .brand-copy span{display:none}
             .hero{grid-template-columns:1fr;min-height:auto;padding-top:66px;text-align:center;gap:34px}
             .hero-copy{display:flex;flex-direction:column;align-items:center}
@@ -636,17 +640,34 @@
             .blog-card-grid{grid-template-columns:1fr 1fr}
         }
 
+        @media(max-width:340px){
+            .brand-copy strong{font-size:9px}
+            .brand-mark{width:27px;height:27px}
+            .brand{gap:5px}
+            .lang-toggle{gap:2px}
+            .lang-toggle button{padding:5px 2px;font-size:9px;gap:3px}
+            .lang-toggle button img{width:16px;height:12px}
+            .nav-actions{gap:5px}
+            .icon-btn,.menu-btn{width:36px;height:36px}
+        }
+
         @media(max-width:600px){
             :root{--nav-h:64px}
             .site-nav{top:9px;right:9px;left:9px;height:64px;border-radius:18px}
             .nav-inner{padding:8px 10px}
-            .brand-mark{width:40px;height:40px;border-radius:12px}
-            .brand-copy strong{font-size:13px}
+            /* Keep the site icon inline beside the name on mobile. */
+            .brand{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;min-width:0;flex:0 1 auto;white-space:nowrap}
+            .brand-mark{width:32px;height:32px;border-radius:9px;flex:none}
+            .brand-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+            .brand-copy strong{font-size:11px;line-height:1.2;white-space:nowrap;text-align:start}
             .lang-toggle button{padding:6px 3px;font-size:10px}
             .lang-toggle button img{width:19px;height:14px}
             .icon-btn,.menu-btn{width:40px;height:40px}
             main{padding-top:calc(var(--nav-h) + 20px)}
-            .hero{width:min(100% - 28px,1180px);padding:48px 0 58px;gap:27px}
+            .hero{width:min(100% - 28px,1180px);padding:30px 0 58px;gap:27px;display:block;position:relative}
+            .hero-copy{padding-top:clamp(205px,58vw,235px)}
+            .hero-visual{position:absolute;top:0;left:0;right:0;width:100%;height:auto;display:flex;justify-content:center;align-items:flex-start;z-index:1}
+            .hero-art{width:min(190px,48vw);aspect-ratio:1/1;border-radius:22px}
             .hero-topline{margin-bottom:18px}
             .hero-index{font-size:8px}
             .hero h1{margin:0 0 12px;font-size:clamp(2.85rem,11vw,4.4rem);line-height:1.12}
@@ -654,7 +675,6 @@
             .hero-bio{font-size:13px;line-height:2;text-align:center}
             .hero-actions{justify-content:center;gap:8px;margin-top:22px;width:100%}
             .hero-actions .btn{min-height:44px;padding:0 14px;font-size:12px;flex:0 1 auto}
-            .hero-art{width:min(310px,82vw);aspect-ratio:1/1;border-radius:25px}
             .work,.contact-section,footer{width:calc(100% - 28px)}
             .section-head{display:block}
             .section-desc{margin-top:12px}
