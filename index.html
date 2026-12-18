@@ -670,7 +670,7 @@
             .icon-btn,.menu-btn{width:40px;height:40px}
             main{padding-top:calc(var(--nav-h) + 20px)}
             .hero{width:min(100% - 28px,1180px);padding:30px 0 58px;gap:27px;display:block;position:relative}
-            .hero-copy{padding-top:clamp(205px,58vw,235px)}
+            .hero-copy{padding-top:0}
             .hero-visual{position:absolute;top:0;left:0;right:0;width:100%;height:auto;display:flex;justify-content:center;align-items:flex-start;z-index:1}
             .hero-art{width:min(190px,48vw);aspect-ratio:1/1;border-radius:22px}
             .hero-topline{margin-bottom:18px}
@@ -884,8 +884,27 @@
         }
 
 
-    </style>
+    
+/* Consistent mobile navigation: controls stay grouped on the left, brand on the right. */
+@media(max-width:900px){
+ .nav-inner{display:flex!important;flex-direction:row!important;direction:ltr!important;justify-content:space-between!important;align-items:center!important;gap:7px!important}
+ .lang-toggle{order:1!important;flex:0 0 auto!important;margin:0!important}
+ .nav-actions{order:2!important;flex:0 0 auto!important;margin:0!important}
+ .brand{order:3!important;flex:0 1 auto!important;min-width:0!important;margin:0!important;direction:ltr!important}
+ .brand-copy{min-width:0!important}
+ .brand-copy strong{max-width:clamp(78px,29vw,145px);overflow:hidden;text-overflow:ellipsis}
+ .nav-links{order:4!important}
+ .nav-links.mobile-open{display:flex!important;position:absolute!important;top:calc(100% + 8px)!important;right:0!important;left:0!important;width:auto!important;max-height:min(70vh,520px);overflow-y:auto;flex-direction:column!important;align-items:stretch!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--surface)!important;box-shadow:var(--shadow)!important;z-index:50!important}
+ .nav-links.mobile-open a{text-align:center!important}
+}
+@media(max-width:360px){.nav-inner{gap:4px!important}.brand-copy strong{max-width:76px;font-size:10px!important}.lang-toggle button{padding-inline:2px!important}.nav-actions{gap:4px!important}.icon-btn,.menu-btn{width:36px!important;height:36px!important}}
 
+/* Mobile hero artwork sits between the introduction line and the name. */
+.hero-visual-mobile{display:none}
+@media(max-width:600px){.hero-visual-mobile{display:flex;position:relative;justify-content:center;align-items:center;width:100%;margin:0 auto 22px;z-index:2}.hero-visual-mobile .hero-art{width:min(170px,43vw);aspect-ratio:1;border-radius:22px}.hero-visual-desktop{display:none!important}.hero-visual{display:none!important}.hero-copy{padding-top:0!important}}
+</style>
+
+    <link rel="canonical" href="https://mohammadmahdinaeiji.ir/">
 </head>
 
 <body>
@@ -952,7 +971,7 @@
                 </div>
             </div>
 
-            <div class="hero-visual" aria-hidden="true">
+            <div class="hero-visual hero-visual-desktop" aria-hidden="true">
                 <div class="hero-art">
                     <img class="hero-art-image" src="images/iconsite.webp"
                          alt="" width="1254" height="1254" fetchpriority="high" decoding="async">
