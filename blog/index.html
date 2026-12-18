@@ -699,8 +699,18 @@ body.light .contact-menu a:hover{
   }
 }
 </script>
+<style id="site-page-transition-styles">
+/* Lightweight site-wide page transition */
+#site-page-transition{position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent,#10b981) 19%,transparent),transparent 58%),linear-gradient(135deg,rgba(8,12,16,.08),rgba(8,12,16,.28));transform:scale(1.025);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
+body.page-transitioning{pointer-events:none;animation:sitePageExit .36s cubic-bezier(.22,.75,.25,1) forwards}
+body.page-transitioning #site-page-transition{animation:siteOverlayExit .36s cubic-bezier(.22,.75,.25,1) forwards}
+@keyframes sitePageExit{to{opacity:.12;transform:translateY(-5px) scale(.994);filter:blur(1.5px)}}
+@keyframes siteOverlayExit{0%{opacity:0;transform:scale(1.025);backdrop-filter:blur(0)}45%{opacity:1;transform:scale(1);backdrop-filter:blur(3px)}100%{opacity:0;transform:scale(.99);backdrop-filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#site-page-transition,body.page-transitioning{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body><div class="progress" id="progress"></div>
+<body>
+<div id="site-page-transition" aria-hidden="true"></div><div class="progress" id="progress"></div>
 <header class="site-nav" id="siteNav">
 <div class="nav-inner">
 <a aria-label="Portfolio" class="brand" href="https://mohammadmahdinaeiji.ir/">
@@ -809,5 +819,25 @@ function applyLanguage(lang){const safe=lang==='en'?'en':'fa';const pageTitle=do
 buttons.forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));applyLanguage(getCookie()||'fa');
 })();
 </script>
+
+<script id="site-page-transition-script">
+(() => {
+ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduceMotion||!document.body)return;
+ const EXIT_MS=360;let navigating=false;
+ document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||navigating)return;
+  const link=event.target&&event.target.closest?event.target.closest('a[href]'):null;
+  if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+  let dest;try{dest=new URL(link.href,location.href)}catch(_){return}
+  if(!/^https?:$/.test(dest.protocol)||dest.origin!==location.origin)return;
+  const current=new URL(location.href);if(dest.pathname===current.pathname&&dest.search===current.search)return;
+  navigating=true;event.preventDefault();document.body.classList.add('page-transitioning');
+  window.setTimeout(()=>location.assign(dest.href),EXIT_MS);
+ },true);
+ window.addEventListener('pageshow',()=>{navigating=false;document.body.classList.remove('page-transitioning')});
+})();
+</script>
+
 </body>
 </html>
