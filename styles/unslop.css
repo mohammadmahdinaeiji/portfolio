@@ -127,3 +127,10 @@ hr { border-color: var(--line); }
   .hero-actions { gap: 8px; }
   .btn { min-height: 42px; }
 }
+
+/* Scroll/entrance reveals should not hide content or animate it into view. */
+.reveal, .reveal-up, .fade-in, .fade-up, .animate-on-scroll {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
