@@ -1,0 +1,6 @@
+/* Consistent project-page return actions. */
+.project-return-actions{width:min(1180px,calc(100% - 40px))!important;margin:34px auto 76px!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important}
+.project-return-actions .project-return{min-height:48px!important;min-width:190px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:0 20px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--surface)!important;color:var(--text)!important;text-decoration:none!important;font-weight:700!important;transition:transform .22s,border-color .22s,background .22s!important}
+.project-return-actions .project-return.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.project-return-actions .project-return:hover{transform:translateY(-3px);border-color:var(--accent)!important}
+@media(max-width:600px){.project-return-actions{width:calc(100% - 28px)!important;gap:8px!important}.project-return-actions .project-return{min-width:0!important;flex:1 1 145px!important;padding:0 12px!important;font-size:12px!important}}
