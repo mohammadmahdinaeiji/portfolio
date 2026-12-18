@@ -1,0 +1,154 @@
+/* Mobile navigation layout — desktop styles remain untouched. */
+@media (max-width: 760px) {
+  .site-nav {
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    height: 80px !important;
+    border-radius: 20px !important;
+    z-index: 5000 !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .nav-inner {
+    display: grid !important;
+    grid-template-columns: 46px 42px auto minmax(0, 1fr) 40px;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 100% !important;
+    padding: 8px 10px !important;
+    box-sizing: border-box;
+  }
+
+  /* Let the brand mark and wordmark occupy separate grid cells. */
+  .brand {
+    display: contents !important;
+    min-width: 0 !important;
+  }
+
+  .brand-mark {
+    grid-column: 2;
+    grid-row: 1;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+
+  .brand-copy {
+    grid-column: 4;
+    grid-row: 1;
+    display: block !important;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .brand-copy strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px !important;
+    line-height: 1.2;
+  }
+
+  .brand-copy span { display: none !important; }
+
+  .nav-links { display: none; }
+
+  .lang-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 3px !important;
+    margin: 0 !important;
+    min-width: 0;
+  }
+
+  .lang-toggle button {
+    min-height: 38px;
+    padding: 6px 5px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 7px !important;
+    font-size: 10px !important;
+    gap: 3px !important;
+    transform: none !important;
+  }
+
+  .lang-toggle button img {
+    width: 16px !important;
+    height: 12px !important;
+  }
+
+  .lang-toggle > span { display: none; }
+
+  .nav-actions { display: contents !important; }
+
+  .menu-btn {
+    grid-column: 1;
+    grid-row: 1;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 16px !important;
+    font-size: 19px;
+    transform: none !important;
+  }
+
+  .icon-btn {
+    grid-column: 5;
+    grid-row: 1;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    transform: none !important;
+  }
+
+  .menu-btn:hover, .icon-btn:hover,
+  .lang-toggle button:hover { transform: none !important; }
+
+  /* The existing menu script still controls when the dropdown is shown. */
+  .nav-links.mobile-open {
+    display: flex !important;
+    position: absolute !important;
+    top: 88px !important;
+    right: 10px !important;
+    left: 10px !important;
+    width: auto !important;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    padding: 10px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px !important;
+    background: var(--surface) !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,.2) !important;
+    box-sizing: border-box;
+  }
+
+  .nav-links.mobile-open a {
+    width: auto;
+    padding: 11px 13px !important;
+    border-radius: 9px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-inner {
+    grid-template-columns: 42px 36px auto minmax(0, 1fr) 36px;
+    gap: 5px !important;
+    padding-right: 7px !important;
+    padding-left: 7px !important;
+  }
+  .menu-btn { width: 42px !important; height: 46px !important; }
+  .brand-mark { width: 36px !important; height: 36px !important; }
+  .icon-btn { width: 36px !important; height: 36px !important; }
+  .brand-copy strong { font-size: 11px !important; }
+  .lang-toggle button { padding: 5px 4px !important; }
+}
