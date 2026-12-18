@@ -892,8 +892,13 @@ body.light .animal-colour-swatch{border-color:rgba(10,15,25,.24)}
   "operatingSystem": "Any"
 }
 </script>
+<style id="site-page-transition-styles">
+/* Lightweight site-wide page transition */
+#site-page-transition{position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent,#10b981) 19%,transparent),transparent 58%),linear-gradient(135deg,rgba(8,12,16,.08),rgba(8,12,16,.28));transform:scale(1.025);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}body.page-transitioning{pointer-events:none;animation:sitePageExit .36s cubic-bezier(.22,.75,.25,1) forwards}body.page-transitioning #site-page-transition{animation:siteOverlayExit .36s cubic-bezier(.22,.75,.25,1) forwards}@keyframes sitePageExit{to{opacity:.12;transform:translateY(-5px) scale(.994);filter:blur(1.5px)}}@keyframes siteOverlayExit{0%{opacity:0;transform:scale(1.025);backdrop-filter:blur(0)}45%{opacity:1;transform:scale(1);backdrop-filter:blur(3px)}100%{opacity:0;transform:scale(.99);backdrop-filter:blur(0)}}@media(prefers-reduced-motion:reduce){#site-page-transition,body.page-transitioning{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<div id="site-page-transition" aria-hidden="true"></div>
 <div class="progress" id="progress"></div>
 <header class="site-nav" id="siteNav">
 <div class="nav-inner">
@@ -1391,5 +1396,8 @@ restoreChallengeFromUrl();
 renderSlots();renderFilters();syncRouletteControls();
 })();
 </script>
+
+<script id="site-page-transition-script">(()=>{const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!document.body)return;let busy=false;document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||busy)return;const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;let u;try{u=new URL(a.href,location.href)}catch(_){return}if(!/^https?:$/.test(u.protocol)||u.origin!==location.origin)return;const cur=new URL(location.href);if(u.pathname===cur.pathname&&u.search===cur.search)return;busy=true;e.preventDefault();document.body.classList.add('page-transitioning');setTimeout(()=>location.assign(u.href),360)},true);addEventListener('pageshow',()=>{busy=false;document.body.classList.remove('page-transitioning')})})();</script>
+
 </body>
 </html>
