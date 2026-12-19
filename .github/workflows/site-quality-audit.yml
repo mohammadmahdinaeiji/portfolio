@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p .audit-tools audit-results
           cd .audit-tools
-          npm init -y
+          printf '{"name":"site-audit-tools","version":"1.0.0","private":true}\n' > package.json
           npm install --no-save playwright @axe-core/playwright
 
       - name: Install Chromium
