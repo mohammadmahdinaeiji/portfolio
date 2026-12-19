@@ -1,9 +1,4 @@
 User-agent: *
-Disallow: /fonts/
-Disallow: /js/
-Disallow: /assets/
 Allow: /
-sitemap: https://mohammadmahdinaeiji.github.io/portfolio/sitemap.xml
 
-
-
+Sitemap: https://mohammadmahdinaeiji.ir/sitemap.xml
