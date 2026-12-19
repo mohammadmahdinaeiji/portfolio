@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: site-quality-audit-\${{ github.ref }}
+  group: site-quality-audit-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -216,7 +216,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: site-quality-audit-\${{ github.run_number }}
+          name: site-quality-audit-${{ github.run_number }}
           path: audit-results/
           if-no-files-found: warn
           retention-days: 30
