@@ -653,7 +653,27 @@ body.light .contact-menu a:hover{
 .next-page{width:min(1180px,calc(100% - 40px));margin:0 auto 70px;display:flex;justify-content:flex-end}
 .next-page a{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-decoration:none;transition:.25s}
 .next-page a:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.5);background:var(--surface-2)}
+/* TEMPORARY ILLUSTRATION UPDATE MODE — remove this rule to restore the gallery. */
+.about-gallery{display:none!important}
+.illustration-update-notice{
+  width:min(1180px,calc(100% - 40px));
+  min-height:220px;
+  margin:0 auto 70px;
+  padding:48px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  text-align:center;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:var(--surface);
+}
+.illustration-update-notice p{margin:0;font-size:clamp(22px,4vw,34px);font-weight:800;color:var(--text)}
+.illustration-update-notice span{font-size:14px;color:var(--muted)}
 @media(max-width:600px){
+ .illustration-update-notice{width:calc(100% - 28px);min-height:190px;margin-bottom:48px;padding:32px 18px}
  .about-page{padding-top:calc(var(--nav-h) + 20px)}
  .about-header,.about-gallery,.next-page,.contact-section,footer{width:calc(100% - 28px)}
  .about-header{padding:45px 0 5px;margin-bottom:35px}
@@ -752,6 +772,16 @@ body.light .contact-menu a:hover{
 <p class="about-subtitle" data-fa="مجموعه‌ای از آثار تصویرسازی با تمرکز بر زبان گرافیکی و روایت بصری." data-en="A collection of illustration works exploring graphic style and visual storytelling.">مجموعه‌ای از آثار تصویرسازی با تمرکز بر زبان گرافیکی و روایت بصری.</p>
 </header>
 
+<!-- TEMPORARY ILLUSTRATION UPDATE MODE
+     To restore this page later: remove the .illustration-update-notice block below,
+     remove the display:none rule for .about-gallery in the TEMPORARY block in <style>,
+     and remove this comment. The original gallery markup is preserved below.
+-->
+<section class="illustration-update-notice" role="status">
+  <p data-fa="این صفحه در حال به‌روزرسانی است." data-en="This page is currently being updated.">این صفحه در حال به‌روزرسانی است.</p>
+  <span data-fa="به‌زودی با آثار جدید برمی‌گردم." data-en="I'll be back soon with updated work.">به‌زودی با آثار جدید برمی‌گردم.</span>
+</section>
+<!-- TEMPORARILY DISABLED GALLERY — restore by removing this comment wrapper.
 <section class="about-gallery" aria-label="نمونه‌کار طراحی تصویرسازی">
   <div class="about-frame"><img src="images/illustration (2).webp" alt="Project artwork by Mohammadmahdi Naeiji" loading="lazy" decoding="async"></div>
   <div class="about-frame"><img src="images/illustration (3).webp" alt="Project artwork by Mohammadmahdi Naeiji" loading="lazy" decoding="async"></div>
@@ -759,12 +789,9 @@ body.light .contact-menu a:hover{
   <div class="about-frame"><img src="images/illustration (5).webp" alt="Project artwork by Mohammadmahdi Naeiji" loading="lazy" decoding="async"></div>
   <div class="about-frame"><img src="images/illustration (6).webp" alt="Project artwork by Mohammadmahdi Naeiji" loading="lazy" decoding="async"></div>
 </section>
+-->
 
-<div class="next-page">
-  <a href="https://mohammadmahdinaeiji.ir/" class="project-home-link">
-    <span data-fa="بازگشت به صفحه اصلی" data-en="Back to Home">بازگشت به صفحه اصلی</span><span aria-hidden="true">↗</span>
-  </a>
-</div>
+<!-- The standalone "Back to Home" link was intentionally removed as requested. -->
 </main>
 
 <section class="contact-section">

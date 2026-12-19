@@ -278,6 +278,19 @@
             color:#fff;font-size:17px;transition:.3s
         }
         .project-card:hover .card-arrow{transform:translate(-3px,3px);background:#0b6346;border-color:#0b6346}
+        /* TEMPORARY ILLUSTRATION CARD STATE — scoped; remove the class and this block when reactivating. */
+        .project-card.is-temporarily-unavailable{cursor:not-allowed;pointer-events:none}
+        .project-card.is-temporarily-unavailable img{filter:grayscale(.85) brightness(.48)}
+        .project-card.is-temporarily-unavailable:hover{transform:none;box-shadow:none;border-color:var(--line)}
+        .project-card.is-temporarily-unavailable .card-arrow{display:none}
+        .card-unavailable-notice{
+            position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;
+            align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;
+            color:#fff;background:rgba(10,12,15,.58);backdrop-filter:blur(5px);
+            -webkit-backdrop-filter:blur(5px);pointer-events:none
+        }
+        .card-unavailable-notice strong{font-size:clamp(15px,2vw,20px);font-weight:800}
+        .card-unavailable-notice span{font-size:12px;opacity:.82}
         .project-card.is-hidden{display:none}
         .empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);display:none}
 
@@ -1068,9 +1081,18 @@
                     </div>
                 </a>
 
-                <a class="project-card" data-categories="illustration" data-search="تصویرسازی illustration book personal" href="https://mohammadmahdinaeiji.ir/projects/illustration">
+                <!-- TEMPORARILY UNAVAILABLE CARD
+                     To reactivate: remove the "is-temporarily-unavailable" class,
+                     restore href="https://mohammadmahdinaeiji.ir/projects/illustration",
+                     remove aria-disabled and tabindex, and delete .card-unavailable-notice.
+                -->
+                <a class="project-card is-temporarily-unavailable" data-categories="illustration" data-search="تصویرسازی illustration book personal" aria-disabled="true" tabindex="-1">
                     <img src="images/illustration.webp" alt="Illustration / تصویرسازی" loading="lazy" decoding="async">
-                    <span class="card-arrow">↗</span>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                    <div class="card-unavailable-notice" role="status">
+                        <strong data-fa="این صفحه در حال آپدیته" data-en="This page is being updated">این صفحه در حال آپدیته</strong>
+                        <span data-fa="فعلاً در دسترس نیست" data-en="Currently unavailable">فعلاً در دسترس نیست</span>
+                    </div>
                     <div class="card-info">
                         <div class="card-meta"><span class="card-category">ILLUSTRATION</span><span class="card-index">07</span></div>
                         <span class="card-title" data-fa="تصویرسازی" data-en="Illustration">تصویرسازی</span>
