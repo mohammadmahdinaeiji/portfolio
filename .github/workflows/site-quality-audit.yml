@@ -1,0 +1,235 @@
+name: Site Quality Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: site-quality-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    name: Browser, links, responsive and accessibility audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prepare isolated audit dependencies
+        run: |
+          mkdir -p .audit-tools audit-results
+          cd .audit-tools
+          npm init -y
+          npm install --no-save playwright @axe-core/playwright
+
+      - name: Install Chromium
+        run: |
+          cd .audit-tools
+          npx playwright install --with-deps chromium
+
+      - name: Start local static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory . > /tmp/site-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              echo "Local site is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/site-server.log
+          exit 1
+
+      - name: Create audit runner
+        run: |
+          cat > .audit-tools/audit.mjs <<'EOF'
+          import { chromium } from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import fs from 'node:fs/promises';
+
+          const BASE_URL = process.env.AUDIT_BASE_URL || 'https://mohammadmahdinaeiji.ir';
+          const ROUTES = [
+            '/', '/aboutme/', '/projects/', '/tools/', '/blog/',
+            '/quiz/animal-charisma/', '/tools/random-animal-generator/',
+            '/404.html',
+            '/projects/yozi/', '/projects/typography/', '/projects/illustration/',
+            '/projects/qajarcats/', '/projects/hoveid/', '/projects/duckland/',
+            '/projects/caravan/', '/projects/book/', '/projects/ai_i/',
+            '/projects/aftabedozd/'
+          ];
+
+          const results = {
+            startedAt: new Date().toISOString(),
+            baseUrl: BASE_URL,
+            routes: [],
+            internalLinks: [],
+            summary: {},
+          };
+          const browser = await chromium.launch({ headless: true });
+          const internalLinks = new Set();
+
+          async function auditPage(route, device) {
+            const page = await browser.newPage({
+              viewport: device === 'mobile'
+                ? { width: 390, height: 844 }
+                : { width: 1440, height: 1000 },
+              deviceScaleFactor: device === 'mobile' ? 2 : 1,
+              isMobile: device === 'mobile',
+            });
+
+            const errors = [];
+            page.on('pageerror', error => errors.push({ type: 'pageerror', message: error.message }));
+            page.on('requestfailed', request => {
+              try {
+                if (new URL(request.url()).origin === new URL(BASE_URL).origin) {
+                  errors.push({ type: 'requestfailed', url: request.url(), error: request.failure()?.errorText });
+                }
+              } catch {}
+            });
+
+            const record = { route, device, errors, axeViolations: [], duplicateIds: [], brokenImages: [], overflow: null };
+            try {
+              const response = await page.goto(new URL(route, BASE_URL).href, {
+                waitUntil: 'domcontentloaded',
+                timeout: 45000,
+              });
+              record.status = response?.status() ?? null;
+              record.finalUrl = page.url();
+              record.title = await page.title();
+              record.htmlLang = await page.locator('html').getAttribute('lang');
+              record.hasViewport = await page.locator('meta[name="viewport"]').count() > 0;
+              record.hasDescription = await page.locator('meta[name="description"]').count() > 0;
+              record.canonicalCount = await page.locator('link[rel="canonical"]').count();
+
+              record.duplicateIds = await page.locator('[id]').evaluateAll(nodes => {
+                const counts = new Map();
+                for (const node of nodes) counts.set(node.id, (counts.get(node.id) || 0) + 1);
+                return [...counts.entries()].filter(([, count]) => count > 1).map(([id, count]) => ({ id, count }));
+              });
+
+              record.brokenImages = await page.locator('img').evaluateAll(images =>
+                images.filter(img => img.complete && img.naturalWidth === 0)
+                  .map(img => ({ src: img.currentSrc || img.src, alt: img.alt }))
+              );
+
+              record.overflow = await page.evaluate(() => ({
+                documentWidth: document.documentElement.scrollWidth,
+                viewportWidth: document.documentElement.clientWidth,
+                hasHorizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+              }));
+
+              const hrefs = await page.locator('a[href]').evaluateAll(nodes => nodes.map(a => a.getAttribute('href')).filter(Boolean));
+              for (const href of hrefs) {
+                try {
+                  const url = new URL(href, BASE_URL);
+                  if (url.origin === new URL(BASE_URL).origin) {
+                    url.hash = '';
+                    if (url.pathname) internalLinks.add(url.href);
+                  }
+                } catch {}
+              }
+
+              if (device === 'desktop') {
+                const axe = await new AxeBuilder({ page }).withTags([
+                  'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'
+                ]).analyze();
+                record.axeViolations = axe.violations.map(v => ({
+                  id: v.id, impact: v.impact, description: v.description,
+                  help: v.help, nodes: v.nodes.length,
+                }));
+
+                const languageControls = await page.locator('[data-lang]').count();
+                record.languageControlsFound = languageControls;
+                if (languageControls > 0) {
+                  const en = page.locator('[data-lang="en"]').first();
+                  if (await en.count()) {
+                    await en.click({ timeout: 3000 }).catch(() => {});
+                    record.langAfterEnglishClick = await page.locator('html').getAttribute('lang');
+                  }
+                  const fa = page.locator('[data-lang="fa"]').first();
+                  if (await fa.count()) {
+                    await fa.click({ timeout: 3000 }).catch(() => {});
+                    record.langAfterPersianClick = await page.locator('html').getAttribute('lang');
+                  }
+                }
+              }
+            } catch (error) {
+              record.auditError = error.message;
+            }
+
+            record.errors = errors;
+            results.routes.push(record);
+            await page.close();
+          }
+
+          for (const route of ROUTES) {
+            await auditPage(route, 'desktop');
+            await auditPage(route, 'mobile');
+          }
+
+          const linksToCheck = [...internalLinks].slice(0, 300);
+          for (const url of linksToCheck) {
+            try {
+              const response = await fetch(url, { redirect: 'follow' });
+              if (!response.ok) results.internalLinks.push({ url, status: response.status });
+            } catch (error) {
+              results.internalLinks.push({ url, error: error.message });
+            }
+          }
+
+          await browser.close();
+
+          const routeFailures = results.routes.filter(r =>
+            r.status === null || r.status >= 400 || r.auditError ||
+            r.errors.length || r.duplicateIds.length || r.brokenImages.length ||
+            r.overflow?.hasHorizontalOverflow ||
+            (r.device === 'desktop' && r.axeViolations.some(v => ['critical', 'serious'].includes(v.impact)))
+          );
+
+          results.summary = {
+            routeChecks: results.routes.length,
+            uniqueInternalLinksChecked: linksToCheck.length,
+            internalLinkFailures: results.internalLinks.length,
+            failedRouteChecks: routeFailures.length,
+            routeFailureCount: routeFailures.length,
+            completedAt: new Date().toISOString(),
+          };
+
+          await fs.writeFile('audit-results/report.json', JSON.stringify(results, null, 2));
+          console.log(JSON.stringify(results.summary, null, 2));
+
+          if (routeFailures.length || results.internalLinks.length) {
+            console.error('Site quality audit found issues. See audit-results/report.json.');
+            process.exitCode = 1;
+          }
+          EOF
+
+      - name: Run audit
+        env:
+          AUDIT_BASE_URL: http://127.0.0.1:4173
+        run: node .audit-tools/audit.mjs
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-quality-audit-${{ github.run_number }}
+          path: audit-results/
+          if-no-files-found: warn
+          retention-days: 30
