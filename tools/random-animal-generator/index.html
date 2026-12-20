@@ -765,6 +765,30 @@ body.light .animal-colour-swatch{border-color:rgba(10,15,25,.24)}
 @media(max-width:900px){.animal-reference-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.animal-reference-board{padding:12px}.animal-reference-head{align-items:flex-start;flex-direction:column}.animal-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.animal-credit{width:calc(100% - 28px)}}
 
+
+/* Community showcase — isolated styles; does not touch generator controls or state. */
+.animal-community{width:min(1050px,calc(100% - 40px));margin:8px auto 76px;padding:30px;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
+.animal-community-head{max-width:760px;margin-bottom:26px}
+.animal-community-kicker{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.12em}
+.animal-community-title{margin:8px 0 12px;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;font-weight:850}
+.animal-community-copy{margin:0;color:var(--muted);font-size:14px;line-height:2}
+.animal-community-submit{margin:12px 0 0;color:var(--muted);font-size:12px;line-height:2}
+.animal-community-submit a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px;font-weight:700}
+.animal-community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),290px));gap:18px;align-items:start}
+.animal-community-card{min-width:0;padding:10px;border:1px solid var(--line);border-radius:19px;background:var(--surface-2);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.animal-community-card:hover{transform:translateY(-6px);border-color:rgba(16,185,129,.55);box-shadow:0 18px 42px rgba(0,0,0,.2)}
+.animal-community-media{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#080a0c}
+.animal-community-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#080a0c}
+.animal-community-card-info{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px 4px}
+.animal-community-character{font-size:12px;font-weight:750;color:var(--text)}
+.animal-community-handle{margin-top:4px;color:var(--muted);font:600 11px/1.5 Arial,sans-serif;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.animal-community-socials{display:flex;align-items:center;gap:7px}
+.animal-community-social-link{display:none;width:31px;height:31px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;color:var(--muted);transition:color .2s,border-color .2s,background .2s,transform .2s}
+.animal-community-social-link.is-visible{display:flex}
+.animal-community-social-link:hover{color:var(--text);border-color:var(--accent);background:rgba(16,185,129,.1);transform:translateY(-2px)}
+.animal-community-social-link svg{width:16px;height:16px;display:block;fill:currentColor}
+@media(max-width:600px){.animal-community{width:calc(100% - 28px);padding:20px 14px;margin-bottom:55px;border-radius:18px}.animal-community-copy{font-size:13px}.animal-community-grid{grid-template-columns:minmax(0,1fr);justify-items:center}.animal-community-card{width:min(100%,290px)}}
+
 /* Vertical slot-machine reel */
 .animal-slot.is-landed{border-color:rgba(16,185,129,.62);box-shadow:0 0 0 1px rgba(16,185,129,.14),0 0 22px rgba(16,185,129,.10)}
 .animal-slot-value.animal-reel-window{height:48px;min-height:48px;overflow:hidden;position:relative;align-self:center;display:block;line-height:normal;contain:layout paint}
@@ -896,6 +920,35 @@ body.light .animal-colour-swatch{border-color:rgba(10,15,25,.24)}
   <p class="animal-note" data-fa="فیلترها روی همه بخش‌های جانوری از جمله رنگ اثر می‌گذارند؛ ویژگی اضافه از مجموعه‌ای مستقل انتخاب می‌شود. دکمه قفل کنار هر ردیف، نتیجه آن را هنگام «تولید همه» حفظ می‌کند." data-en="Filters affect all animal-based parts, including Colour. Extra uses an independent collection. Lock a row to keep its result when using Generate All.">فیلترها روی همه بخش‌های جانوری از جمله رنگ اثر می‌گذارند؛ ویژگی اضافه از مجموعه‌ای مستقل انتخاب می‌شود. دکمه قفل کنار هر ردیف، نتیجه آن را هنگام «تولید همه» حفظ می‌کند.</p>
  </div>
 </main>
+
+<section class="animal-community" id="animal-community" aria-labelledby="animalCommunityTitle">
+ <div class="animal-community-head">
+  <div class="animal-community-kicker">CREATIVE COMMUNITY</div>
+  <h2 class="animal-community-title" id="animalCommunityTitle" data-fa="کامیونیتی مولد تصادفی حیوانات" data-en="Random Animal Generator Community">کامیونیتی مولد تصادفی حیوانات</h2>
+  <p class="animal-community-copy" data-fa="این ابزار برای تقویت و به چالش کشیدن خلاقیت هنرمندها طراحی شده؛ یک دستورالعمل شانسی از ویژگی‌های مختلف جانوری در اختیارت می‌گذارد تا با تکیه بر تخیل و نگاه شخصی‌ات، یک کاراکتر حیوانی تازه بسازی. اینجا قرار نیست هوش مصنوعی به‌جای تو طراحی کند؛ ایده را تصادف انتخاب می‌کند و ساختن شخصیت، از طراحی تا اجرای نهایی، با خود توست." data-en="This tool is made to spark and challenge artists’ creativity. It gives you a random set of animal traits as a creative brief, inviting you to use your own imagination and visual language to build an original animal character. AI does not create the artwork for you: chance sets the brief, and you bring the character to life through your own design and craft.">این ابزار برای تقویت و به چالش کشیدن خلاقیت هنرمندها طراحی شده؛ یک دستورالعمل شانسی از ویژگی‌های مختلف جانوری در اختیارت می‌گذارد تا با تکیه بر تخیل و نگاه شخصی‌ات، یک کاراکتر حیوانی تازه بسازی. اینجا قرار نیست هوش مصنوعی به‌جای تو طراحی کند؛ ایده را تصادف انتخاب می‌کند و ساختن شخصیت، از طراحی تا اجرای نهایی، با خود توست.</p>
+  <p class="animal-community-submit" data-fa="اگر با این ابزار کار کردی و دوست داری نتیجه‌ات در همین صفحه و کنار آثار بقیه نمایش داده بشه، کارت رو از طریق <a href='https://t.me/Mohammadmahdi_naeiji' target='_blank' rel='noopener'>تلگرام (@Mohammadmahdi_naeiji)</a> یا <a href='https://www.instagram.com/mohammadmahdi_naeiji/' target='_blank' rel='noopener'>اینستاگرام (@Mohammadmahdi_naeiji)</a> برام بفرست." data-en="Created something with the generator? If you’d like your work to be featured on this page alongside other community creations, send it to me via <a href='https://t.me/Mohammadmahdi_naeiji' target='_blank' rel='noopener'>Telegram (@Mohammadmahdi_naeiji)</a> or <a href='https://www.instagram.com/mohammadmahdi_naeiji/' target='_blank' rel='noopener'>Instagram (@Mohammadmahdi_naeiji)</a>.">اگر با این ابزار کار کردی و دوست داری نتیجه‌ات در همین صفحه و کنار آثار بقیه نمایش داده بشه، کارت رو از طریق <a href="https://t.me/Mohammadmahdi_naeiji" target="_blank" rel="noopener">تلگرام (@Mohammadmahdi_naeiji)</a> یا <a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener">اینستاگرام (@Mohammadmahdi_naeiji)</a> برام بفرست.</p>
+ </div>
+ <div class="animal-community-grid" aria-label="Community creations">
+  <article class="animal-community-card">
+   <div class="animal-community-media">
+    <iframe src="https://www.instagram.com/reel/DhGumO5gLn7/embed/" title="Animal Character — Mohammadmahdi Naeiji" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   </div>
+   <div class="animal-community-card-info">
+    <div>
+     <div class="animal-community-character" data-fa="کاراکتر حیوانی" data-en="Animal Character">کاراکتر حیوانی</div>
+     <div class="animal-community-handle">Mohammadmahdi Naeiji</div>
+    </div>
+    <div class="animal-community-socials" aria-label="Social platforms">
+     <!-- Add is-visible and replace # with the supplied profile URL when enabling a platform. -->
+     <a class="animal-community-social-link" href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.5v9.1a6.1 6.1 0 1 1-5.3-6.05v3.2a2.9 2.9 0 1 0 2.1 2.8V2.5h3.2c.2 2.1 1.8 3.8 4.2 4.1z"/></svg></a>
+     <a class="animal-community-social-link" href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm4.5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a>
+     <a class="animal-community-social-link" href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
 <section class="contact-section" id="contact"><div class="contact-box"><div><div class="section-kicker">LET'S CONNECT</div><h2 data-fa="بیایید چیزی خلق کنیم." data-en="Let’s create something.">بیایید چیزی خلق کنیم.</h2><p data-fa="برای همکاری، پروژه یا گفت‌وگو درباره طراحی با من در ارتباط باشید." data-en="For collaborations, projects or a design conversation, get in touch.">برای همکاری، پروژه یا گفت‌وگو درباره طراحی با من در ارتباط باشید.</p></div><div class="socials"><a href="https://www.behance.net/mohammadmahdi_naeiji" target="_blank" rel="noopener" aria-label="Behance"><img src="/images/behance.svg" alt=""></a><a href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/images/linkedin.svg" alt=""></a><a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/instagram.svg" alt=""></a></div></div></section>
 <section class="animal-credit" aria-label="Project credits">
  <p data-fa="ترجمه و بازسازی فارسی؛ نسخه‌ای غیررسمی و ارتقایافته. ایده اصلی از Tuimiz است و این پروژه بر پایه نسخه متن‌باز دارای مجوز MIT اثر gracewqma ساخته شده است."
