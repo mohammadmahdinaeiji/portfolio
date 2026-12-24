@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-fa="با هوش مصنوعی، بر علیه هوش مصنوعی | ابزارهای خلاقیت و طراحی" data-en="Using AI Against AI | Creative Tools and Character Design">با هوش مصنوعی، بر علیه هوش مصنوعی</title>
+<meta name="description" content="چطور با کمک هوش مصنوعی دو ابزار آنلاین برای ایده‌پردازی و طراحی کاراکتر ساختم؛ ابزارهایی که به‌جای تحویل نتیجه‌ی آماده، کمک می‌کنند خودمان دوباره خلق کنیم.">
+<meta name="author" content="محمدمهدی نائیجی">
+<meta name="keywords" content="هوش مصنوعی و آینده بازار کار, تغییرات بازار کار, مهارت‌های مورد نیاز بازار کار, یادگیری مهارت جدید, فرسودگی شغلی, فشار کاری, سرعت زندگی, تعادل کار و زندگی, هوش مصنوعی">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="محمدمهدی نائیجی">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="با هوش مصنوعی، بر علیه هوش مصنوعی | محمدمهدی نائیجی">
+<meta property="og:description" content="چطور با کمک هوش مصنوعی دو ابزار آنلاین برای ایده‌پردازی و طراحی کاراکتر ساختم؛ ابزارهایی که به‌جای تحویل نتیجه‌ی آماده، کمک می‌کنند خودمان دوباره خلق کنیم.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="images/Why%20Are%20We%20Always%20Falling%20Behind%3F.webp">
+<style>
+       @font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Thin.woff2") format("woff2");
+    font-weight:100;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Light.woff2") format("woff2");
+    font-weight:300;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Regular.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Medium.woff2") format("woff2");
+    font-weight:500;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-SemiBold.woff2") format("woff2");
+    font-weight:600;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Bold.woff2") format("woff2");
+    font-weight:700;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-ExtraBold.woff2") format("woff2");
+    font-weight:800;
+    font-style:normal;
+    font-display:swap;
+}
+
+@font-face{
+    font-family:"Peyda";
+    src:url("/fonts/PeydaWebFaNum-Black.woff2") format("woff2");
+    font-weight:900;
+    font-style:normal;
+    font-display:swap;
+}
+        :root{
+            --bg:#0a0c0f;
+            --surface:#111419;
+            --surface-2:#171b21;
+            --text:#f7f8fa;
+            --muted:#9ba3af;
+            --line:rgba(255,255,255,.09);
+            --accent:#10b981;
+            --accent-2:#10b981;
+            --shadow:0 24px 70px rgba(0,0,0,.35);
+            --radius:24px;
+            --nav-h:76px;
+        }
+
+        body.light{
+            --bg:#f5f6f8;
+            --surface:#fff;
+            --surface-2:#eef1f5;
+            --text:#101216;
+            --muted:#626b78;
+            --line:rgba(10,15,25,.1);
+            --shadow:0 24px 70px rgba(25,35,50,.12);
+        }
+
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            margin:0;
+            background:
+                radial-gradient(circle at 80% 8%,rgba(16,185,129,.12),transparent 28rem),
+                radial-gradient(circle at 10% 35%,rgba(16,185,129,.06),transparent 25rem),
+                var(--bg);
+            color:var(--text);
+            font-family:Peyda,sans-serif;
+            transition:background .35s,color .35s;
+            overflow-x:hidden;
+        }
+        a{color:inherit}
+        button{font:inherit}
+        ::selection{background:var(--accent);color:#fff}
+
+        .progress{
+            position:fixed;top:0;right:0;left:0;height:3px;z-index:5000;
+            transform-origin:right center;transform:scaleX(0);
+            background:linear-gradient(90deg,var(--accent-2),var(--accent));
+        }
+
+        /* Navigation */
+        .site-nav{
+            position:fixed;top:14px;right:18px;left:18px;z-index:3000;
+            height:var(--nav-h);border:1px solid var(--line);
+            background:rgba(10,12,15,.72);backdrop-filter:blur(22px);
+            -webkit-backdrop-filter:blur(22px);border-radius:22px;
+            box-shadow:0 10px 40px rgba(0,0,0,.18);
+        }
+        body.light .site-nav{background:rgba(255,255,255,.78)}
+        .nav-inner{height:100%;display:flex;align-items:center;gap:14px;padding:10px 14px}
+        .brand{
+            display:flex;align-items:center;gap:11px;text-decoration:none;min-width:210px;
+        }
+        .brand-mark{
+            width:45px;height:45px;border-radius:14px;display:grid;place-items:center;
+            background:linear-gradient(145deg,var(--accent),#0b6346);
+            color:#fff;font-weight:900;font-size:17px;box-shadow:0 10px 25px rgba(16,185,129,.2)
+        }
+        .favicon-mark{padding:0;overflow:hidden;background:transparent;border:0}
+         .favicon-mark img{width:100%;height:100%;display:block;object-fit:contain}
+         .brand-copy{display:flex;flex-direction:column;line-height:1.1}
+        .brand-copy strong{font-size:15px}
+        .brand-copy span{font-size:11px;color:var(--muted);margin-top:5px}
+        .nav-links{display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
+        .nav-links a{
+            text-decoration:none;padding:10px 12px;border-radius:12px;font-size:13px;
+            color:var(--muted);transition:.25s
+        }
+        .nav-links a:hover,.nav-links a.active{background:var(--surface-2);color:var(--text)}
+        .lang-toggle{
+            display:flex;align-items:center;gap:4px;direction:ltr;
+            white-space:nowrap;margin-inline:4px;
+        }
+        .lang-toggle button{
+            appearance:none;border:0;background:transparent;color:var(--muted);
+            padding:7px 5px;cursor:pointer;display:flex;align-items:center;gap:4px;
+            font-size:11px;font-weight:500;opacity:.72;transition:.2s;
+        }
+        .lang-toggle button.active{color:var(--text);font-weight:700;opacity:1}
+        .lang-toggle button:hover{color:var(--text);transform:translateY(-1px)}
+        .lang-toggle button img{
+            width:21px;height:16px;object-fit:cover;border-radius:2px;
+        }
+        .lang-toggle > span{color:var(--muted);opacity:.45;font-size:11px}
+        .nav-actions{display:flex;align-items:center;gap:8px}
+        .icon-btn,.menu-btn{
+            width:44px;height:44px;border:1px solid var(--line);border-radius:13px;
+            background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;
+            transition:.25s
+        }
+        .icon-btn:hover,.menu-btn:hover{transform:translateY(-2px);border-color:rgba(16,185,129,.5)}
+        body.light .icon-btn{background:#10b981;border-color:#10b981;color:#fff}
+        body.light .icon-btn:hover{background:#0b6346;border-color:#0b6346}
+        .icon-btn img{width:20px;height:20px}
+        .menu-btn{display:none}
+
+        /* Hero */
+        main{padding-top:calc(var(--nav-h) + 40px)}
+        .hero{
+            width:min(1180px,calc(100% - 40px));margin:auto;min-height:650px;
+            display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:50px;
+            padding:80px 0 90px;position:relative;
+        }
+        .hero::before{
+            content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+            border:1px solid var(--line);right:22%;top:18%;pointer-events:none
+        }
+        .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent-2);font-size:13px;font-weight:600}
+        .eyebrow i{width:35px;height:1px;background:var(--accent);display:block}
+        .hero h1{
+            font-size:clamp(3rem,7vw,6.8rem);line-height:.94;letter-spacing:-.055em;
+            margin:22px 0 18px;font-weight:900;max-width:850px
+        }
+        .hero h1 span{color:var(--text);-webkit-text-stroke:0;opacity:1}
+        .hero-role{font-size:clamp(1.1rem,2vw,1.55rem);color:var(--muted);margin:0 0 24px;font-weight:300}
+        .hero-bio{max-width:680px;color:var(--muted);font-size:16px;line-height:2;text-align:justify}
+        .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+        .btn{
+            min-height:48px;padding:0 21px;border-radius:14px;text-decoration:none;
+            display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);
+            transition:.25s;font-weight:600;font-size:14px
+        }
+        .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 12px 30px rgba(16,185,129,.2)}
+        .btn.primary:hover{transform:translateY(-3px);background:#0b6346;border-color:#0b6346;filter:none}
+        .btn.ghost:hover{background:var(--surface-2);transform:translateY(-3px)}
+        .hero-visual{display:flex;justify-content:center;position:relative}
+        .portrait-wrap{position:relative;width:min(360px,75vw);aspect-ratio:4/5}
+        .portrait-wrap::before{
+            content:"";position:absolute;inset:-18px;border:1px solid var(--line);
+            border-radius:36px;transform:rotate(5deg)
+        }
+        .portrait-wrap::after{
+            content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:30px;
+            background:var(--accent);opacity:.12;z-index:-1
+        }
+        .portrait{
+            width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;
+            box-shadow:var(--shadow)
+        }
+        .floating-tag{
+            position:absolute;bottom:20px;right:-25px;padding:12px 16px;border:1px solid var(--line);
+            border-radius:16px;background:rgba(17,20,25,.82);backdrop-filter:blur(14px);
+            font-size:12px;color:var(--text)
+        }
+        body.light .floating-tag{background:rgba(255,255,255,.88)}
+
+        /* Stats */
+        .stats{width:min(1180px,calc(100% - 40px));margin:0 auto 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+        .stat{padding:23px;border:1px solid var(--line);background:var(--surface);border-radius:18px}
+        .stat strong{font-size:28px;font-weight:800;display:block}
+        .stat span{font-size:12px;color:var(--muted)}
+
+        /* Work */
+        .work{width:min(1180px,calc(100% - 40px));margin:auto;padding-bottom:100px}
+        .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+        .section-kicker{color:var(--accent-2);font-size:12px;font-weight:700}
+        .section-title{font-size:clamp(2rem,4vw,3.3rem);margin:5px 0 0;font-weight:900;letter-spacing:-.04em}
+        .section-desc{color:var(--muted);font-size:13px;max-width:430px;line-height:1.9}
+        .toolbar{
+            display:flex;align-items:center;justify-content:space-between;gap:15px;
+            padding:10px;border:1px solid var(--line);background:var(--surface);
+            border-radius:18px;margin-bottom:18px;position:sticky;top:105px;z-index:20
+        }
+        .filters{display:flex;gap:6px;flex-wrap:wrap}
+        .filter{
+            border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:11px;
+            cursor:pointer;font-size:12px;transition:.2s
+        }
+        .filter:hover,.filter.active{background:var(--surface-2);color:var(--text)}
+        .search{
+            width:210px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);
+            outline:0;border-radius:11px;padding:10px 12px;font-size:12px
+        }
+        .search:focus{border-color:rgba(16,185,129,.6)}
+
+        .gallery{
+            display:grid;grid-template-columns:repeat(12,1fr);gap:14px;
+        }
+        .project-card{
+            grid-column:span 3;min-height:330px;position:relative;overflow:hidden;
+            border-radius:22px;border:1px solid var(--line);background:var(--surface);
+            text-decoration:none;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s;
+        }
+        .project-card:nth-child(1),.project-card:nth-child(4){grid-column:span 3}
+        .project-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(16,185,129,.45)}
+        .project-card img{
+            width:100%;height:100%;min-height:330px;object-fit:cover;display:block;
+            transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s
+        }
+        .project-card:hover img{transform:scale(1.055);filter:saturate(1.08)}
+        .project-card::after{
+            content:"";position:absolute;inset:0;
+            background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.08) 65%,transparent);
+            z-index:1
+        }
+        .card-info{position:absolute;right:20px;left:20px;bottom:18px;z-index:2;color:#fff}
+        .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+        .card-index{font-size:10px;opacity:.7;direction:ltr}
+        .card-category{font-size:10px;padding:4px 8px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(0,0,0,.15)}
+        .card-title{font-size:20px;font-weight:800;display:block}
+        .card-subtitle{font-size:11px;opacity:.72;display:block;margin-top:4px}
+        .card-arrow{
+            position:absolute;top:18px;left:18px;z-index:3;width:38px;height:38px;border-radius:50%;
+            display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);
+            color:#fff;font-size:17px;transition:.3s
+        }
+        .project-card:hover .card-arrow{transform:translate(-3px,3px);background:#0b6346;border-color:#0b6346}
+        .project-card.is-hidden{display:none}
+        .empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);display:none}
+
+        /* Contact */
+.contact-section{
+    width:min(1180px,calc(100% - 40px));
+    margin:0 auto 70px
+}
+
+.contact-box{
+    border:1px solid var(--line);
+    border-radius:28px;
+    background:
+        linear-gradient(135deg,rgba(16,185,129,.13),transparent 55%),
+        var(--surface);
+    padding:45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px
+}
+
+.contact-box h2{
+    font-size:clamp(1.8rem,4vw,3.4rem);
+    margin:0 0 10px;
+    font-weight:900
+}
+
+.contact-box p{
+    margin:0;
+    color:var(--muted);
+    font-size:13px
+}
+
+.socials{
+    display:flex;
+    gap:8px
+}
+
+.socials a{
+    width:48px;
+    height:48px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:var(--surface-2);
+    display:grid;
+    place-items:center;
+    transition:.25s
+}
+
+body.light .socials a{
+    background:#10b981;
+    border-color:#10b981;
+    color:#fff
+}
+
+body.light .socials a:hover{
+    transform:translateY(-4px);
+    background:#0b6346;
+    border-color:#0b6346
+}
+
+.socials img{
+    width:22px;
+    height:22px
+}
+
+.contact-fab{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    z-index:2000;
+    width:54px;
+    height:54px;
+    border:0;
+    border-radius:18px;
+    background:var(--accent);
+    display:grid;
+    place-items:center;
+    box-shadow:0 15px 35px rgba(16,185,129,.3);
+    cursor:pointer;
+    transition:.25s
+}
+
+.contact-fab:hover{
+    transform:translateY(-4px) rotate(-4deg)
+}
+
+.contact-fab img{
+    width:23px;
+    filter:brightness(0) invert(1)
+}
+
+.contact-menu{
+    position:fixed;
+    bottom:88px;
+    right:22px;
+    z-index:1999;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(12px);
+    transition:.25s
+}
+
+.contact-menu.open{
+    opacity:1;
+    pointer-events:auto;
+    transform:none
+}
+
+.contact-menu a{
+    width:48px;
+    height:48px;
+    border-radius:15px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    display:grid;
+    place-items:center;
+    box-shadow:var(--shadow)
+}
+
+body.light .contact-menu a{
+    background:#10b981;
+    border-color:#10b981;
+    color:#fff
+}
+
+body.light .contact-menu a:hover{
+    background:#0b6346;
+    border-color:#0b6346;
+    color:#fff
+}
+
+.contact-menu img{
+    width:22px;
+    height:22px
+}
+
+        footer{width:min(1180px,calc(100% - 40px));margin:auto;padding:25px 0 45px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}
+         .footer-socials{display:flex;align-items:center;gap:7px}
+         .footer-socials a{width:34px;height:34px;border-radius:10px;background:#10b981;border:1px solid #10b981;display:grid;place-items:center;transition:.25s}
+         .footer-socials a:hover{background:#0b6346;border-color:#0b6346;transform:translateY(-3px)}
+         .footer-socials img{width:16px;height:16px;filter:brightness(0) invert(1)}
+
+        .contact-fab{
+            position:fixed;bottom:22px;right:22px;z-index:2000;width:54px;height:54px;border:0;border-radius:18px;
+            background:var(--accent);display:grid;place-items:center;box-shadow:0 15px 35px rgba(16,185,129,.3);cursor:pointer;transition:.25s
+        }
+        .contact-fab:hover{transform:translateY(-4px) rotate(-4deg)}
+        .contact-fab img{width:23px;filter:brightness(0) invert(1)}
+        .contact-menu{
+            position:fixed;bottom:88px;right:22px;z-index:1999;display:flex;flex-direction:column;gap:8px;
+            opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s
+        }
+        .contact-menu.open{opacity:1;pointer-events:auto;transform:none}
+        .contact-menu a{
+            width:48px;height:48px;border-radius:15px;background:var(--surface);border:1px solid var(--line);
+            display:grid;place-items:center;box-shadow:var(--shadow)
+        }
+        body.light .contact-menu a{background:#10b981;border-color:#10b981;color:#fff}
+        body.light .contact-menu a:hover{background:#0b6346;border-color:#0b6346;color:#fff}
+        .contact-menu img{width:22px;height:22px}
+
+        .toast{
+            position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);z-index:6000;
+            padding:11px 17px;border:1px solid var(--line);border-radius:13px;background:var(--surface);
+            box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;font-size:12px
+        }
+        .toast.show{opacity:1;transform:translate(-50%,0)}
+
+        @media(max-width:900px){
+            .nav-links{display:none}
+            .menu-btn{display:grid}
+            .brand{min-width:0}
+            .brand-copy span{display:none}
+            .hero{grid-template-columns:1fr;min-height:auto;padding-top:70px;text-align:center}
+            .hero-copy{display:flex;flex-direction:column;align-items:center}
+            .hero h1{font-size:clamp(3.2rem,13vw,5.5rem)}
+            .hero-bio{text-align:center}
+            .hero-visual{order:-1}
+            .portrait-wrap{width:230px}
+            .stats{margin-bottom:60px}
+            .project-card{grid-column:span 6!important}
+            .toolbar{top:90px;align-items:stretch;flex-direction:column}
+            .search{width:100%}
+            .filters{overflow:auto;flex-wrap:nowrap}
+            .filter{white-space:nowrap}
+        }
+
+        @media(max-width:600px){
+            :root{--nav-h:64px}
+            .site-nav{top:9px;right:9px;left:9px;height:64px;border-radius:18px}
+            .nav-inner{padding:8px 10px}
+            .brand-mark{width:40px;height:40px;border-radius:12px}
+            .brand-copy strong{font-size:13px}
+            .lang-toggle button{padding:6px 3px;font-size:10px}
+            .lang-toggle button img{width:19px;height:14px}
+            .icon-btn,.menu-btn{width:40px;height:40px}
+            main{padding-top:calc(var(--nav-h) + 20px)}
+            .hero{width:min(100% - 28px,1180px);padding:55px 0 65px}
+            .hero h1{margin-top:17px}
+            .hero-bio{font-size:14px;line-height:1.9}
+            .hero-actions{justify-content:center}
+            .stats{width:calc(100% - 28px);grid-template-columns:1fr;margin-bottom:50px}
+            .stat{padding:17px}
+            .work,.contact-section,footer{width:calc(100% - 28px)}
+            .section-head{display:block}
+            .section-desc{margin-top:12px}
+            .gallery{gap:10px}
+            .project-card{grid-column:span 12!important;min-height:380px}
+            .project-card img{min-height:380px}
+            .contact-box{padding:28px 22px;display:block}
+            .socials{margin-top:22px}
+            footer{display:block}
+            footer span{display:block;margin-top:8px}
+            .contact-fab{
+                right:14px;
+                bottom:14px
+            }
+
+            .contact-menu{
+                right:14px;
+                bottom:80px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+        }
+
+.about-page{padding-top:calc(var(--nav-h) + 40px)}
+.about-header{width:min(1180px,calc(100% - 40px));margin:0 auto 55px;padding:55px 0 10px}
+.about-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.about-title{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.95;margin:10px 0 12px;font-weight:900;letter-spacing:-.055em}
+.about-subtitle{margin:0;color:var(--muted);font-size:16px}
+.about-gallery{width:min(1000px,calc(100% - 40px));margin:0 auto 80px;display:flex;flex-direction:column;gap:18px}
+.about-frame{width:100%;aspect-ratio:297/210;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.about-frame:hover{transform:translateY(-5px)}
+.about-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.next-page{width:min(1180px,calc(100% - 40px));margin:0 auto 70px;display:flex;justify-content:flex-end}
+.next-page a{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-decoration:none;transition:.25s}
+.next-page a:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.5);background:var(--surface-2)}
+@media(max-width:600px){
+ .about-page{padding-top:calc(var(--nav-h) + 20px)}
+ .about-header,.about-gallery,.next-page,.contact-section,footer{width:calc(100% - 28px)}
+ .about-header{padding:45px 0 5px;margin-bottom:35px}
+ .about-gallery{gap:10px}
+ .about-frame{border-radius:16px}
+}
+@media(max-width:900px){
+ .nav-links.mobile-open{
+   display:flex;position:absolute;top:calc(100% + 8px);right:0;left:0;
+   flex-direction:column;align-items:stretch;padding:10px;
+   border:1px solid var(--line);border-radius:18px;background:var(--surface);
+   box-shadow:var(--shadow);z-index:20
+ }
+ .nav-links.mobile-open a{text-align:center}
+}
+
+/* Caravan page — same visual system as About Me */
+.about-page{padding-top:calc(var(--nav-h) + 40px)}
+.about-header{width:min(1180px,calc(100% - 40px));margin:0 auto 55px;padding:55px 0 10px;text-align:right}
+.about-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.about-title{font-size:clamp(2.5rem,6vw,5.4rem);line-height:1.05;margin:10px 0 12px;font-weight:900;letter-spacing:-.055em}
+.about-subtitle{margin:0;color:var(--muted);font-size:16px}
+.about-gallery{width:min(1000px,calc(100% - 40px));margin:0 auto 80px;display:flex;flex-direction:column;gap:18px}
+.about-frame{width:100%;aspect-ratio:297/210;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.about-frame:hover{transform:translateY(-5px)}
+.about-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.next-page{width:min(1180px,calc(100% - 40px));margin:0 auto 70px;display:flex;justify-content:flex-end}
+.next-page a{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-decoration:none;transition:.25s}
+.next-page a:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.5);background:var(--surface-2)}
+@media(max-width:600px){.about-page{padding-top:calc(var(--nav-h) + 20px)}.about-header,.about-gallery,.next-page,.contact-section,footer{width:calc(100% - 28px)}.about-header{padding:45px 0 5px;margin-bottom:35px}.about-title{font-size:clamp(2.4rem,12vw,4rem)}.about-gallery{gap:10px}.about-frame{border-radius:16px}}
+
+/* Hoveid page sizing/content */
+.about-page{padding-top:calc(var(--nav-h) + 40px)}
+.about-header{width:min(1180px,calc(100% - 40px));margin:0 auto 55px;padding:55px 0 10px;text-align:right}
+.about-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.about-title{font-size:clamp(2.5rem,6vw,5.4rem);line-height:1.05;margin:10px 0 12px;font-weight:900;letter-spacing:-.055em}
+.about-subtitle{margin:0;color:var(--muted);font-size:16px}
+.about-gallery{width:min(1000px,calc(100% - 40px));margin:0 auto 80px;display:flex;flex-direction:column;gap:18px}
+.about-frame{width:100%;aspect-ratio:297/210;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.about-frame:hover{transform:translateY(-5px)}
+.about-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.next-page{width:min(1180px,calc(100% - 40px));margin:0 auto 70px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.next-page a{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-decoration:none;transition:.25s}
+.next-page a:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.5);background:var(--surface-2)}
+@media(max-width:600px){
+ .about-page{padding-top:calc(var(--nav-h) + 20px)}
+ .about-header,.about-gallery,.next-page,.contact-section,footer{width:calc(100% - 28px)}
+ .about-header{padding:45px 0 5px;margin-bottom:35px}
+ .about-title{font-size:clamp(2.4rem,12vw,4rem)}
+ .about-gallery{gap:10px}
+ .about-frame{border-radius:16px}
+}
+
+        /* Blog page */
+        .blog-page{padding-top:calc(var(--nav-h) + 40px)}
+        .blog-header{
+            width:min(1180px,calc(100% - 40px));
+            margin:0 auto 42px;
+            padding:55px 0 5px;
+            text-align:right;
+        }
+        .blog-kicker{
+            color:var(--accent);
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:.08em;
+        }
+        .blog-title{
+            font-size:clamp(3rem,7vw,6rem);
+            line-height:.95;
+            margin:10px 0 16px;
+            font-weight:900;
+            letter-spacing:-.055em;
+        }
+        .blog-subtitle{
+            margin:0;
+            color:var(--muted);
+            font-size:16px;
+            line-height:2;
+            max-width:700px;
+        }
+        .blog-grid{
+            width:min(1180px,calc(100% - 40px));
+            margin:0 auto 90px;
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:18px;
+            align-items:start;
+        }
+        .blog-card{
+            min-width:0;
+            display:block;
+            color:inherit;
+            text-decoration:none;
+            border:1px solid var(--line);
+            border-radius:22px;
+            overflow:hidden;
+            background:var(--surface);
+            transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s;
+        }
+        .blog-card:hover{
+            transform:translateY(-7px);
+            box-shadow:var(--shadow);
+            border-color:rgba(16,185,129,.45);
+        }
+        .blog-cover{
+            width:100%;
+            aspect-ratio:4/3;
+            overflow:hidden;
+            background:var(--surface-2);
+        }
+        .blog-cover img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+            transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;
+        }
+        .blog-card:hover .blog-cover img{
+            transform:scale(1.045);
+            filter:saturate(1.06);
+        }
+        .blog-card-body{padding:18px 18px 20px}
+        .blog-meta{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:10px;
+            margin-bottom:9px;
+            color:var(--muted);
+            font-size:10px;
+        }
+        .blog-category{
+            color:var(--accent);
+            font-weight:700;
+        }
+        .blog-title-card{
+            margin:0;
+            font-size:20px;
+            line-height:1.5;
+            font-weight:800;
+        }
+        .blog-excerpt{
+            margin:8px 0 0;
+            color:var(--muted);
+            font-size:12px;
+            line-height:1.9;
+        }
+        @media(max-width:900px){
+            .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        }
+        @media(max-width:600px){
+            .blog-page{padding-top:calc(var(--nav-h) + 20px)}
+            .blog-header,.blog-grid,.contact-section,footer{width:calc(100% - 28px)}
+            .blog-header{padding:45px 0 5px;margin-bottom:30px}
+            .blog-title{font-size:clamp(2.7rem,13vw,4.2rem)}
+            .blog-subtitle{font-size:14px;line-height:1.9}
+            .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:65px}
+            .blog-card{border-radius:16px}
+            .blog-card-body{padding:12px 12px 14px}
+            .blog-title-card{font-size:15px;line-height:1.55}
+            .blog-excerpt{font-size:10px;line-height:1.8}
+            .blog-meta{font-size:9px;margin-bottom:6px}
+        }
+
+/* Inktober article page */
+.article-page{
+    padding-top:calc(var(--nav-h) + 28px);
+    padding-bottom:70px;
+}
+.article-wrap{
+    width:min(1080px,calc(100% - 40px));
+    margin:0 auto;
+}
+.breadcrumb{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+    color:var(--muted);
+    font-size:12px;
+    margin:18px 0 28px;
+}
+.breadcrumb a{
+    text-decoration:none;
+    transition:.2s;
+}
+.breadcrumb a:hover{color:var(--text)}
+.breadcrumb .sep{opacity:.45}
+.article-head{
+    max-width:900px;
+    margin-bottom:32px;
+}
+.article-kicker{
+    color:var(--accent);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+.article-title{
+    font-size:clamp(2.8rem,7vw,6rem);
+    line-height:.98;
+    letter-spacing:-.055em;
+    margin:0 0 17px;
+    font-weight:900;
+}
+.article-intro{
+    color:var(--muted);
+    font-size:15px;
+    line-height:2;
+    max-width:760px;
+    margin:0;
+}
+.article-cover{
+    width:100%;
+    aspect-ratio:4/3;
+    border:1px solid var(--line);
+    border-radius:24px;
+    overflow:hidden;
+    background:var(--surface);
+    box-shadow:var(--shadow);
+    margin:0 0 48px;
+}
+.article-cover img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+}
+.article-content{
+    width:min(760px,100%);
+    margin:0 auto;
+}
+.article-content h2{
+    font-size:clamp(1.65rem,3vw,2.35rem);
+    line-height:1.35;
+    margin:52px 0 18px;
+    font-weight:800;
+    letter-spacing:-.025em;
+}
+.article-content h2:first-child{margin-top:0}
+.article-content p{
+    color:var(--text);
+    font-size:16px;
+    line-height:2.15;
+    margin:0 0 21px;
+    text-align:justify;
+}
+.article-content .article-image{
+    width:100%;
+    margin:38px 0 42px;
+}
+.article-image-frame{
+    width:100%;
+    aspect-ratio:1/1;
+    border:1px solid var(--line);
+    border-radius:22px;
+    overflow:hidden;
+    background:var(--surface);
+    box-shadow:var(--shadow);
+}
+.article-image-frame img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+}
+.article-image figcaption{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+    margin-top:11px;
+    text-align:right;
+}
+.article-image figcaption strong{
+    color:var(--text);
+    font-weight:600;
+}
+
+/* Inktober artwork video gallery */
+.inktober-video-pair{width:min(900px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:42px auto 50px}
+.inktober-video-card{min-width:0;margin:0}
+.inktober-video-frame{width:100%;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#050607;box-shadow:var(--shadow)}
+.inktober-video-frame video,.inktober-video-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.inktober-video-card figcaption,.inktober-wide-video figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:12px;letter-spacing:.02em}
+.inktober-video-card figcaption strong,.inktober-wide-video figcaption strong{color:var(--text);font-weight:700;font-size:13px}
+.inktober-video-card figcaption span,.inktober-wide-video figcaption span{color:var(--accent);font-size:11px;font-weight:700;direction:ltr}
+.inktober-wide-video{width:min(900px,100%);margin:42px auto 50px}
+.inktober-wide-video .inktober-video-frame{aspect-ratio:5/4}
+@media(max-width:600px){.inktober-video-pair{gap:10px;margin:32px auto 38px}.inktober-video-frame{border-radius:14px}.inktober-video-card figcaption,.inktober-wide-video figcaption{gap:6px;font-size:10px;flex-wrap:wrap}.inktober-video-card figcaption strong,.inktober-wide-video figcaption strong{font-size:11px}.inktober-wide-video{margin:32px auto 38px}}
+
+.article-end{
+    width:min(760px,100%);
+    margin:55px auto 0;
+    padding-top:25px;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:12px;
+    line-height:2;
+}
+@media(max-width:600px){
+    .article-page{padding-top:calc(var(--nav-h) + 18px);padding-bottom:45px}
+    .article-wrap{width:calc(100% - 28px)}
+    .breadcrumb{font-size:10px;margin:12px 0 22px}
+    .article-title{font-size:clamp(2.6rem,14vw,4.2rem)}
+    .article-intro{font-size:13px;line-height:1.9}
+    .article-cover{border-radius:16px;margin-bottom:35px}
+    .article-content h2{font-size:1.55rem;margin-top:42px}
+    .article-content p{font-size:14px;line-height:2}
+    .article-image-frame{border-radius:16px}
+}
+
+.lang-en-text{direction:ltr;text-align:left}
+.article-content [data-en]{transition:none}
+.article-image figcaption span{color:inherit}
+
+/* Inktober interaction CTA */
+.inktober-cta{
+    width:min(760px,100%);
+    margin:42px auto 0;
+    padding:28px 30px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:
+        linear-gradient(135deg,rgba(16,185,129,.11),transparent 65%),
+        var(--surface);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;
+}
+.inktober-cta:hover{
+    transform:translateY(-4px);
+    border-color:rgba(16,185,129,.45);
+    box-shadow:var(--shadow);
+}
+.inktober-cta-copy{min-width:0}
+.inktober-cta-kicker{
+    color:var(--accent);
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:7px;
+    letter-spacing:.04em;
+}
+.inktober-cta h3{
+    margin:0 0 7px;
+    font-size:20px;
+    font-weight:800;
+}
+.inktober-cta p{
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+.inktober-cta-btn{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:46px;
+    padding:0 17px;
+    border-radius:13px;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    border:1px solid var(--accent);
+    transition:.25s;
+    white-space:nowrap;
+}
+.inktober-cta-btn:hover{
+    transform:translateY(-2px);
+    background:#0b6346;
+    border-color:#0b6346;
+}
+.inktober-cta-btn img{
+    width:18px;
+    height:18px;
+    filter:brightness(0) invert(1);
+}
+@media(max-width:600px){
+    .inktober-cta{
+        display:block;
+        padding:23px 20px;
+        border-radius:18px;
+    }
+    .inktober-cta-btn{
+        width:100%;
+        margin-top:18px;
+    }
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "چرا همیشه عقبیم؟",
+  "alternativeHeadline": "Why Are We Always Falling Behind?",
+  "description": "چطور با کمک هوش مصنوعی دو ابزار آنلاین برای ایده‌پردازی و طراحی کاراکتر ساختم؛ ابزارهایی که به‌جای تحویل نتیجه‌ی آماده، کمک می‌کنند خودمان دوباره خلق کنیم.",
+  "inLanguage": ["fa", "en"],
+  "author": {
+    "@type": "Person",
+    "name": "محمدمهدی نائیجی",
+    "url": "https://mohammadmahdinaeiji.ir/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "محمدمهدی نائیجی"
+  },
+  "image": "cover.svg",
+  "articleSection": "زندگی و کار",
+  "keywords": ["هوش مصنوعی و آینده بازار کار", "تغییرات بازار کار", "مهارت‌آموزی", "فرسودگی شغلی", "تعادل کار و زندگی"]
+}
+</script>
+<link rel="canonical" href="https://mohammadmahdinaeiji.ir/blog/ai-against-ai/">
+  <link rel="stylesheet" href="/styles/mobile-nav.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-nav" id="siteNav">
+<div class="nav-inner">
+<a class="brand" href="https://mohammadmahdinaeiji.ir/" aria-label="Portfolio">
+<span class="brand-mark favicon-mark"><img src="/images/iconsite.webp" alt="MN"></span>
+<span class="brand-copy"><strong>Mohammadmahdi Naeiji</strong><span>Graphic Designer · Portfolio</span></span>
+</a>
+<nav class="nav-links" id="navLinks" aria-label="Main navigation">
+<a href="https://mohammadmahdinaeiji.ir/" data-fa="خانه" data-en="Home">خانه</a>
+<a href="https://mohammadmahdinaeiji.ir/#work" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a>
+<a href="https://mohammadmahdinaeiji.ir/aboutme" data-fa="درباره من" data-en="About me" data-href-fa="https://mohammadmahdinaeiji.ir/aboutme" data-href-en="https://mohammadmahdinaeiji.ir/aboutme">درباره من</a>
+<a href="#contact" data-fa="تماس" data-en="Contact" data-href-fa="#contact" data-href-en="#contact">تماس</a>
+</nav>
+<div class="lang-toggle" id="langToggle" aria-label="Language"><button type="button" data-lang="en" class="active"><img src="/images/gb.png" alt="English Flag"> EN</button><span>/</span><button type="button" data-lang="fa"> <img src="/images/ir.png" alt="Farsi Flag"> FA</button></div>
+<div class="nav-actions"><a class="mobile-contact-btn" href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.8A2.8 2.8 0 0 1 7.8 2h1.1a1.4 1.4 0 0 1 1.35 1.05l.65 2.6a1.4 1.4 0 0 1-.7 1.58l-1.3.74a14.7 14.7 0 0 0 6.13 6.13l.74-1.3a1.4 1.4 0 0 1 1.58-.7l2.6.65A1.4 1.4 0 0 1 21 14.1v1.1a2.8 2.8 0 0 1-2.8 2.8h-.7C9.5 18 6 11.8 5 5.5z"/></svg></a><button class="icon-btn" id="themeToggle" aria-label="تغییر تم"><img src="/images/sun.svg" alt=""></button><button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button></div>
+</div></header>
+
+<main id="top" class="article-page">
+  <div class="article-wrap">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="https://mohammadmahdinaeiji.ir/" data-fa="خانه" data-en="Home">خانه</a>
+      <span class="sep">-</span>
+      <a href="https://mohammadmahdinaeiji.ir/blog/" data-fa="وبلاگ" data-en="Blog">وبلاگ</a>
+      <span class="sep">-</span>
+      <span data-fa="یادداشت شخصی" data-en="Personal Essay">یادداشت شخصی</span>
+    </nav>
+    <header class="article-head">
+      <div class="article-kicker" data-fa="BLOG / خلاقیت و فناوری" data-en="BLOG / CREATIVITY & TECHNOLOGY">BLOG / خلاقیت و فناوری</div>
+      <h1 class="article-title" data-fa="با هوش مصنوعی، بر علیه هوش مصنوعی" data-en="Why Are We Always Falling Behind?">چرا همیشه عقبیم؟</h1>
+      <p class="article-intro" data-fa="هوش مصنوعی، تغییرات بازار کار و فشار یادگیری مداوم؛ چرا همیشه احساس می‌کنیم از زندگی و کار عقب مانده‌ایم؟" data-en="AI, a changing job market, and the pressure to keep learning: why do we always feel left behind?">هوش مصنوعی، تغییرات بازار کار و فشار یادگیری مداوم؛ چرا همیشه احساس می‌کنیم از زندگی و کار عقب مانده‌ایم؟</p>
+    </header>
+    <figure class="article-cover">
+      <img src="images/Why%20Are%20We%20Always%20Falling%20Behind%3F.webp" alt="تصویری مفهومی درباره فشار سرعت زندگی، تغییرات بازار کار و احساس عقب‌ماندگی" title="Why Are We Always Falling Behind?" loading="eager" fetchpriority="high" decoding="async">
+    </figure>
+    <article class="article-content">
+<p data-fa="چند وقتیه بیشتر از قبل به تأثیر شبکه‌های اجتماعی و هوش مصنوعی روی تمرکز و خلاقیتمون فکر می‌کنم. هر روز ساعت‌ها بین تصاویر، ویدئوها و محتواهای مختلف اسکرول می‌کنیم؛ از یه ایده به ایده‌ی بعدی می‌ریم و در نهایت وقتی می‌خوایم خودمون چیزی خلق کنیم، گاهی نمی‌دونیم از کجا شروع کنیم." data-en="Lately, I’ve been thinking more about how social media and AI affect our focus and creativity. We spend hours scrolling through images, videos, and all kinds of content, jumping from one idea to the next. Then, when it’s time to make something ourselves, sometimes we have no idea where to begin.">چند وقتیه بیشتر از قبل به تأثیر شبکه‌های اجتماعی و هوش مصنوعی روی تمرکز و خلاقیتمون فکر می‌کنم. هر روز ساعت‌ها بین تصاویر، ویدئوها و محتواهای مختلف اسکرول می‌کنیم؛ از یه ایده به ایده‌ی بعدی می‌ریم و در نهایت وقتی می‌خوایم خودمون چیزی خلق کنیم، گاهی نمی‌دونیم از کجا شروع کنیم.</p>
+
+<p data-fa="از طرف دیگه، هوش مصنوعی هم هر روز بیشتر وارد فرایندهای خلاقانه شده. حالا برای پیدا کردن ایده، طراحی تصویر یا حتی ساخت یک کاراکتر، ابزارهای زیادی داریم که می‌تونن در چند ثانیه نتیجه‌ای آماده تحویلمون بدن." data-en="At the same time, AI is becoming more deeply embedded in creative work. We have countless tools that can deliver a ready-made result in seconds, whether we need an idea, an image, or even a character.">از طرف دیگه، هوش مصنوعی هم هر روز بیشتر وارد فرایندهای خلاقانه شده. حالا برای پیدا کردن ایده، طراحی تصویر یا حتی ساخت یک کاراکتر، ابزارهای زیادی داریم که می‌تونن در چند ثانیه نتیجه‌ای آماده تحویلمون بدن.</p>
+
+<p data-fa="اما همیشه برام یه سؤال وجود داشته: وقتی همه‌چیز آماده و سریع در اختیارمونه، چه اتفاقی برای تجربه‌ی فکر کردن، آزمون و خطا و پیدا کردن ایده‌های شخصی خودمون می‌افته؟" data-en="But one question keeps coming back to me: when everything is instantly available, what happens to the experience of thinking, experimenting, making mistakes, and discovering ideas of our own?">اما همیشه برام یه سؤال وجود داشته: وقتی همه‌چیز آماده و سریع در اختیارمونه، چه اتفاقی برای تجربه‌ی فکر کردن، آزمون و خطا و پیدا کردن ایده‌های شخصی خودمون می‌افته؟</p>
+
+<p data-fa="همین دغدغه باعث شد به فکر ساخت دو ابزار آنلاین برای ایده‌پردازی و طراحی کاراکتر بیفتم؛ ابزارهایی که قرار نیست به‌جای ما طراحی کنن، بلکه قراره کمک کنن از مسیرهای تکراری همیشگی فاصله بگیریم." data-en="That concern led me to build two online tools for ideation and character design. They are not meant to design on our behalf; they are meant to help us step outside our familiar creative routines.">همین دغدغه باعث شد به فکر ساخت دو ابزار آنلاین برای ایده‌پردازی و طراحی کاراکتر بیفتم؛ ابزارهایی که قرار نیست به‌جای ما طراحی کنن، بلکه قراره کمک کنن از مسیرهای تکراری همیشگی فاصله بگیریم.</p>
+
+<h2 data-fa="چرا این روزها بیشتر دچار آرت‌بلاک می‌شیم؟" data-en="Why Does Creative Block Feel More Common Now?">چرا این روزها بیشتر دچار آرت‌بلاک می‌شیم؟</h2>
+
+<p data-fa="فکر می‌کنم یکی از مشکلاتی که این روزها بیشتر باهاش مواجهیم، مصرف بی‌وقفه‌ی محتواست. مدام داریم تصویر می‌بینیم، ویدئو تماشا می‌کنیم، کارهای هنرمندهای مختلف رو دنبال می‌کنیم و از یه محتوای کوتاه به محتوای بعدی می‌ریم. شاید در ظاهر کلی چیز جدید می‌بینیم، ولی وقتی نوبت به خلق کردن خودمون می‌رسه، گاهی ذهنمون خالی می‌شه." data-en="I think one of the problems we face more often today is our constant consumption of content. We keep looking at images, watching videos, following other artists, and moving from one short piece of content to the next. We may be seeing plenty of new things, yet when it is time to create, our minds can suddenly feel empty.">فکر می‌کنم یکی از مشکلاتی که این روزها بیشتر باهاش مواجهیم، مصرف بی‌وقفه‌ی محتواست. مدام داریم تصویر می‌بینیم، ویدئو تماشا می‌کنیم، کارهای هنرمندهای مختلف رو دنبال می‌کنیم و از یه محتوای کوتاه به محتوای بعدی می‌ریم. شاید در ظاهر کلی چیز جدید می‌بینیم، ولی وقتی نوبت به خلق کردن خودمون می‌رسه، گاهی ذهنمون خالی می‌شه.</p>
+
+<p data-fa="برای من آرت‌بلاک همیشه به معنی نداشتن ایده یا استعداد نبوده. بعضی وقت‌ها فقط اون‌قدر اطلاعات و تصویر وارد ذهنم شده که دیگه فضای کافی برای فکر کردن و شکل گرفتن ایده‌های شخصی باقی نمونده." data-en="For me, creative block has never necessarily meant a lack of ideas or talent. Sometimes so much information and so many images have entered my mind that barely any room is left for my own thoughts to take shape.">برای من آرت‌بلاک همیشه به معنی نداشتن ایده یا استعداد نبوده. بعضی وقت‌ها فقط اون‌قدر اطلاعات و تصویر وارد ذهنم شده که دیگه فضای کافی برای فکر کردن و شکل گرفتن ایده‌های شخصی باقی نمونده.</p>
+
+<p data-fa="هوش مصنوعی هم می‌تونه این وضعیت رو پیچیده‌تر کنه. نه اینکه لزوماً دشمن خلاقیت باشه، ولی وقتی عادت کنیم برای هر مسئله‌ای سریع‌ترین جواب آماده رو بگیریم، ممکنه کم‌کم لذت تجربه کردن و پیدا کردن راه‌حل‌های شخصی رو از دست بدیم." data-en="AI can make this situation more complicated. That does not mean it is necessarily the enemy of creativity. But if we get used to choosing the fastest ready-made answer for every problem, we may gradually lose the pleasure of experimenting and finding our own solutions.">هوش مصنوعی هم می‌تونه این وضعیت رو پیچیده‌تر کنه. نه اینکه لزوماً دشمن خلاقیت باشه، ولی وقتی عادت کنیم برای هر مسئله‌ای سریع‌ترین جواب آماده رو بگیریم، ممکنه کم‌کم لذت تجربه کردن و پیدا کردن راه‌حل‌های شخصی رو از دست بدیم.</p>
+
+<p data-fa="من خودم هم از هوش مصنوعی استفاده می‌کنم و جالبه که هر دو ابزاری که می‌خوام معرفی کنم، با کمک هوش مصنوعی ساخته شدن. تفاوتشون اینه که به‌جای اینکه نتیجه‌ی نهایی طراحی رو تحویلت بدن، فقط نقطه‌ی شروع رو برات تغییر می‌دن." data-en="I use AI myself, and interestingly, both tools I’m about to introduce were built with its help. The difference is that instead of handing you a finished design, they simply change your starting point.">من خودم هم از هوش مصنوعی استفاده می‌کنم و جالبه که هر دو ابزاری که می‌خوام معرفی کنم، با کمک هوش مصنوعی ساخته شدن. تفاوتشون اینه که به‌جای اینکه نتیجه‌ی نهایی طراحی رو تحویلت بدن، فقط نقطه‌ی شروع رو برات تغییر می‌دن.</p>
+
+<h2 data-fa="ایده‌ی ساخت رولت تصادفی کاراکتر از کجا اومد؟" data-en="Where Did Random Character Roulette Come From?">ایده‌ی ساخت رولت تصادفی کاراکتر از کجا اومد؟</h2>
+
+<p data-fa="مدتی پیش داشتم دوره‌ی طراحی کاراکتر Project City Character Design Sprint رو می‌دیدم. توی بخشی از این دوره که با طراحی‌های Bill Otomo ارتباط داشت، یه روش جالب برای ایده‌پردازی دیدم: برای انتخاب ویژگی‌های مختلف یک کاراکتر از تاس استفاده می‌شد. به‌جای اینکه تمام تصمیم‌های طراحی از قبل مشخص بشن، انتخاب سه پارامتر مختلف به شانس سپرده می‌شد." data-en="A while ago, I was watching Project City’s Character Design Sprint. In a section connected to Bill Otomo’s design work, I came across an interesting ideation method: dice were used to choose character traits. Instead of deciding every detail in advance, the selection of three parameters was left to chance.">مدتی پیش داشتم دوره‌ی طراحی کاراکتر Project City Character Design Sprint رو می‌دیدم. توی بخشی از این دوره که با طراحی‌های Bill Otomo ارتباط داشت، یه روش جالب برای ایده‌پردازی دیدم: برای انتخاب ویژگی‌های مختلف یک کاراکتر از تاس استفاده می‌شد. به‌جای اینکه تمام تصمیم‌های طراحی از قبل مشخص بشن، انتخاب سه پارامتر مختلف به شانس سپرده می‌شد.</p>
+
+<p data-fa="همین ایده خیلی برام جذاب بود. وقتی کاراکتر طراحی می‌کنیم، ناخودآگاه سراغ چیزهایی می‌ریم که از قبل می‌شناسیم یا بهشون علاقه داریم؛ برای همین ممکنه طراحی‌های جدیدمون هم شبیه تجربه‌های قبلیمون بشن. انتخاب تصادفی می‌تونه ما رو با ترکیب‌هایی روبه‌رو کنه که هیچ‌وقت خودمون سراغشون نمی‌رفتیم." data-en="I found this idea fascinating. When designing characters, we often gravitate toward things we already know or like, so new designs can end up resembling our previous work. Random choices can lead us to combinations we would never have chosen ourselves.">همین ایده خیلی برام جذاب بود. وقتی کاراکتر طراحی می‌کنیم، ناخودآگاه سراغ چیزهایی می‌ریم که از قبل می‌شناسیم یا بهشون علاقه داریم؛ برای همین ممکنه طراحی‌های جدیدمون هم شبیه تجربه‌های قبلیمون بشن. انتخاب تصادفی می‌تونه ما رو با ترکیب‌هایی روبه‌رو کنه که هیچ‌وقت خودمون سراغشون نمی‌رفتیم.</p>
+
+<p data-fa="تصور کن باید شخصیتی طراحی کنی که ویژگی‌های ظاهری عجیبی داره، شخصیتش با ظاهرش تضاد داره و در یک جهان کاملاً متفاوت زندگی می‌کنه. این ترکیب شاید اول عجیب باشه، ولی درست همین‌جاست که فرایند خلاقانه شروع می‌شه. با خودم فکر کردم چرا این ایده رو به یک ابزار آنلاین تبدیل نکنم؟" data-en="Imagine designing a character with unusual physical traits, a personality that contradicts its appearance, and a life in a completely different world. It may seem strange at first, but that is exactly where the creative process begins. I wondered: why not turn this idea into an online tool?">تصور کن باید شخصیتی طراحی کنی که ویژگی‌های ظاهری عجیبی داره، شخصیتش با ظاهرش تضاد داره و در یک جهان کاملاً متفاوت زندگی می‌کنه. این ترکیب شاید اول عجیب باشه، ولی درست همین‌جاست که فرایند خلاقانه شروع می‌شه. با خودم فکر کردم چرا این ایده رو به یک ابزار آنلاین تبدیل نکنم؟</p>
+
+<h2 data-fa="رولت تصادفی کاراکتر؛ ابزاری برای ایده‌پردازی شخصیت" data-en="Random Character Roulette: A Tool for Character Ideation">رولت تصادفی کاراکتر؛ ابزاری برای ایده‌پردازی شخصیت</h2>
+
+<p><a href="https://mohammadmahdinaeiji.ir/tools/random-character-roulette/" data-fa="مشاهده رولت تصادفی کاراکتر" data-en="Try Random Character Roulette">مشاهده رولت تصادفی کاراکتر</a></p>
+<p data-fa="اولین نتیجه‌ی این ایده، ابزار Random Character Roulette یا همون رولت تصادفی کاراکتر بود. توی این ابزار می‌تونی از بین مجموعه‌ای از موضوعات و پارامترهای طراحی، ترکیب‌های تصادفی بگیری و ازشون برای طراحی یک شخصیت جدید استفاده کنی؛ از نقش و ویژگی‌های شخصیتی گرفته تا جهان بصری، گونه، سیلوئت، لباس و جرقه‌های داستانی." data-en="The first result was Random Character Roulette. It lets you generate random combinations from a collection of themes and design parameters, then use them to develop a new character—from role and personality traits to visual world, species, silhouette, clothing, and story prompts.">اولین نتیجه‌ی این ایده، ابزار Random Character Roulette یا همون رولت تصادفی کاراکتر بود. توی این ابزار می‌تونی از بین مجموعه‌ای از موضوعات و پارامترهای طراحی، ترکیب‌های تصادفی بگیری و ازشون برای طراحی یک شخصیت جدید استفاده کنی؛ از نقش و ویژگی‌های شخصیتی گرفته تا جهان بصری، گونه، سیلوئت، لباس و جرقه‌های داستانی.</p>
+
+<p data-fa="هر بخش به‌صورت مستقل قابل رندوم شدنه. می‌تونی نتیجه‌ی یک قسمت رو قفل کنی تا هنگام تولید ترکیب جدید تغییر نکنه، فقط یک ویژگی خاص رو دوباره انتخاب کنی یا دسته‌های اختیاری رو فعال و غیرفعال کنی. حتی تمام گزینه‌ها به دو زبان فارسی و انگلیسی در دسترس‌اند." data-en="Each section can be randomized independently. You can lock a result so it stays unchanged, reroll just one trait, or enable and disable optional categories. Every option is available in both Persian and English.">هر بخش به‌صورت مستقل قابل رندوم شدنه. می‌تونی نتیجه‌ی یک قسمت رو قفل کنی تا هنگام تولید ترکیب جدید تغییر نکنه، فقط یک ویژگی خاص رو دوباره انتخاب کنی یا دسته‌های اختیاری رو فعال و غیرفعال کنی. حتی تمام گزینه‌ها به دو زبان فارسی و انگلیسی در دسترس‌اند.</p>
+
+<p data-fa="ایده این نیست که ابزار یک کاراکتر کامل و آماده بهت بده؛ می‌خوام چند قطعه‌ی نامرتبط رو کنار هم بذاره تا تو بینشون ارتباط پیدا کنی. شاید ترکیبی که در نگاه اول هیچ منطقی نداره، بعد از چند دقیقه فکر کردن تبدیل به یک ایده‌ی جذاب بشه." data-en="The goal is not to give you a complete, ready-made character. The tool puts unrelated pieces together and leaves you to find a connection between them. A combination that makes no sense at first might become an exciting design idea after a little thought.">ایده این نیست که ابزار یک کاراکتر کامل و آماده بهت بده؛ می‌خوام چند قطعه‌ی نامرتبط رو کنار هم بذاره تا تو بینشون ارتباط پیدا کنی. شاید ترکیبی که در نگاه اول هیچ منطقی نداره، بعد از چند دقیقه فکر کردن تبدیل به یک ایده‌ی جذاب بشه.</p>
+
+<h2 data-fa="مولد تصادفی حیوانات؛ برای ساخت موجودات خیالی" data-en="Random Animal Generator: Creating Imaginary Creatures">مولد تصادفی حیوانات؛ برای ساخت موجودات خیالی</h2>
+
+<p><a href="https://mohammadmahdinaeiji.ir/tools/random-animal-generator/" data-fa="مشاهده مولد تصادفی حیوانات" data-en="Try Random Animal Generator">مشاهده مولد تصادفی حیوانات</a></p>
+<p data-fa="ابزار دوم از یک تجربه‌ی متفاوت شروع شد. یه مدت پیش با یک ابزار خارجی به اسم Tuimiz Animal Generator آشنا شدم که ویژگی‌های مختلف حیوانات رو به‌صورت تصادفی با هم ترکیب می‌کرد؛ مثلاً سر یک حیوان، گوش‌های یک حیوان دیگه، پاهای یک گونه‌ی متفاوت و رنگ بدن یک موجود دیگه." data-en="The second tool began with a different experience. I came across an external project called Tuimiz Animal Generator, which randomly combines traits from different animals—for example, one animal’s head, another’s ears, a different species’ legs, and yet another creature’s body colour.">ابزار دوم از یک تجربه‌ی متفاوت شروع شد. یه مدت پیش با یک ابزار خارجی به اسم Tuimiz Animal Generator آشنا شدم که ویژگی‌های مختلف حیوانات رو به‌صورت تصادفی با هم ترکیب می‌کرد؛ مثلاً سر یک حیوان، گوش‌های یک حیوان دیگه، پاهای یک گونه‌ی متفاوت و رنگ بدن یک موجود دیگه.</p>
+
+<p data-fa="ایده‌اش رو خیلی دوست داشتم، ولی جای یک نسخه‌ی فارسی با امکانات بیشتر خالی بود. برای همین تصمیم گرفتم نسخه‌ی خودم رو بسازم و امکانات بیشتری بهش اضافه کنم." data-en="I really liked the concept, but felt there was room for a Persian version with more features. So I decided to build my own version and expand its capabilities.">ایده‌اش رو خیلی دوست داشتم، ولی جای یک نسخه‌ی فارسی با امکانات بیشتر خالی بود. برای همین تصمیم گرفتم نسخه‌ی خودم رو بسازم و امکانات بیشتری بهش اضافه کنم.</p>
+
+<p data-fa="در مولد تصادفی حیوانات می‌تونی ۱۱ ویژگی مختلف رو به‌صورت تصادفی انتخاب کنی. هر ویژگی رو جداگانه تغییر بدی یا قفل کنی، گروه‌های جانوری موردنظرت رو فیلتر کنی و برای شناخت بهتر ویژگی‌های انتخاب‌شده، از رفرنس‌های تصویری استفاده کنی. در نهایت با ترکیبی متفاوت از ویژگی‌های جانوری روبه‌رو می‌شی که می‌تونه نقطه‌ی شروع طراحی یک کاراکتر حیوانی یا موجود خیالی باشه." data-en="With Random Animal Generator, you can randomize 11 different traits, change or lock each one individually, filter the animal groups you want, and use visual references to understand the selected features. The result is an unusual mix of animal traits that can become the starting point for an animal character or imaginary creature.">در مولد تصادفی حیوانات می‌تونی ۱۱ ویژگی مختلف رو به‌صورت تصادفی انتخاب کنی. هر ویژگی رو جداگانه تغییر بدی یا قفل کنی، گروه‌های جانوری موردنظرت رو فیلتر کنی و برای شناخت بهتر ویژگی‌های انتخاب‌شده، از رفرنس‌های تصویری استفاده کنی. در نهایت با ترکیبی متفاوت از ویژگی‌های جانوری روبه‌رو می‌شی که می‌تونه نقطه‌ی شروع طراحی یک کاراکتر حیوانی یا موجود خیالی باشه.</p>
+
+<p data-fa="ایده‌ی اولیه‌ی این پروژه از Tuimiz گرفته شده و نسخه‌ی ساخته‌شده، بازسازی فارسی و توسعه‌یافته‌ی اون با استفاده از یک پیاده‌سازی متن‌باز دارای مجوز MIT است." data-en="The original concept comes from Tuimiz. My version is a Persian adaptation with additional features, built using an open-source implementation released under the MIT License.">ایده‌ی اولیه‌ی این پروژه از Tuimiz گرفته شده و نسخه‌ی ساخته‌شده، بازسازی فارسی و توسعه‌یافته‌ی اون با استفاده از یک پیاده‌سازی متن‌باز دارای مجوز MIT است.</p>
+
+<h2 data-fa="چطور از ابزارهای تصادفی برای طراحی کاراکتر استفاده کنیم؟" data-en="How to Use Random Tools for Character Design">چطور از ابزارهای تصادفی برای طراحی کاراکتر استفاده کنیم؟</h2>
+
+<p data-fa="به نظرم بهترین روش استفاده از این ابزارها این نیست که هر نتیجه‌ای بهت دادن، بدون فکر اجراش کنی. می‌تونی ازشون به‌عنوان یک تمرین طراحی استفاده کنی:" data-en="I don’t think the best way to use these tools is to blindly follow whatever they generate. Instead, treat them as a design exercise:">به نظرم بهترین روش استفاده از این ابزارها این نیست که هر نتیجه‌ای بهت دادن، بدون فکر اجراش کنی. می‌تونی ازشون به‌عنوان یک تمرین طراحی استفاده کنی:</p>
+
+<ul><li data-fa="ابزار موردنظرت رو باز کن و چند ویژگی تصادفی انتخاب کن." data-en="Open the tool and generate a few random traits.">ابزار موردنظرت رو باز کن و چند ویژگی تصادفی انتخاب کن.</li><li data-fa="بعضی از ویژگی‌ها رو قفل کن و فقط بخش‌های دیگه رو تغییر بده." data-en="Lock some traits and reroll only the others.">بعضی از ویژگی‌ها رو قفل کن و فقط بخش‌های دیگه رو تغییر بده.</li><li data-fa="سعی کن بین ویژگی‌های انتخاب‌شده یک ارتباط منطقی یا حتی غیرمنطقی اما جالب پیدا کنی." data-en="Try to find a connection between the traits—logical or wonderfully illogical.">سعی کن بین ویژگی‌های انتخاب‌شده یک ارتباط منطقی یا حتی غیرمنطقی اما جالب پیدا کنی.</li><li data-fa="چند اتود سریع بزن و بدون فکر کردن به نتیجه‌ی نهایی، شکل‌های مختلف رو امتحان کن." data-en="Make quick sketches and explore different shapes without worrying about the final result too early.">چند اتود سریع بزن و بدون فکر کردن به نتیجه‌ی نهایی، شکل‌های مختلف رو امتحان کن.</li><li data-fa="در نهایت از بین اتودها، یک ایده رو انتخاب کن و بهش هویت بصری بده." data-en="Choose one idea from your sketches and give it a visual identity.">در نهایت از بین اتودها، یک ایده رو انتخاب کن و بهش هویت بصری بده.</li></ul>
+<p data-fa="این تمرین می‌تونه برای طراحی کاراکتر، تصویرسازی، طراحی موجودات خیالی و حتی پیدا کردن ایده برای پروژه‌های شخصی مفید باشه." data-en="This exercise can be useful for character design, illustration, creature design, and finding a starting point for personal projects.">این تمرین می‌تونه برای طراحی کاراکتر، تصویرسازی، طراحی موجودات خیالی و حتی پیدا کردن ایده برای پروژه‌های شخصی مفید باشه.</p>
+
+<h2 data-fa="آیا این ابزارها با هوش مصنوعی برایت تصویر می‌سازند؟" data-en="Do These Tools Generate Images with AI?">آیا این ابزارها با هوش مصنوعی برایت تصویر می‌سازند؟</h2>
+
+<p data-fa="نه دقیقاً. هوش مصنوعی در فرایند ساخت خود ابزارها به من کمک کرده، اما وظیفه‌ی این دو ابزار تولید تصویر نهایی نیست. این ابزارها با انتخاب تصادفی ویژگی‌ها و ترکیب موضوعات مختلف، یک نقطه‌ی شروع در اختیارت می‌ذارن. تصمیم‌گیری درباره‌ی فرم، تناسبات، شخصیت، جزئیات و اجرای نهایی همچنان با خودته." data-en="Not exactly. AI helped me build the tools, but their purpose is not to generate finished images. By randomly selecting traits and combining ideas, they give you a starting point. Decisions about form, proportions, personality, details, and final execution are still yours.">نه دقیقاً. هوش مصنوعی در فرایند ساخت خود ابزارها به من کمک کرده، اما وظیفه‌ی این دو ابزار تولید تصویر نهایی نیست. این ابزارها با انتخاب تصادفی ویژگی‌ها و ترکیب موضوعات مختلف، یک نقطه‌ی شروع در اختیارت می‌ذارن. تصمیم‌گیری درباره‌ی فرم، تناسبات، شخصیت، جزئیات و اجرای نهایی همچنان با خودته.</p>
+
+<p data-fa="به نظرم این استفاده از فناوری جذاب‌تره؛ وقتی به‌جای حذف کردن فرایند خلاقانه، کمک می‌کنه تجربه‌های تازه‌ای داشته باشیم." data-en="To me, this is a more interesting use of technology: instead of removing the creative process, it helps us have new experiences within it.">به نظرم این استفاده از فناوری جذاب‌تره؛ وقتی به‌جای حذف کردن فرایند خلاقانه، کمک می‌کنه تجربه‌های تازه‌ای داشته باشیم.</p>
+
+<h2 data-fa="این تازه شروع ماجراست!" data-en="This Is Only the Beginning!">این تازه شروع ماجراست!</h2>
+
+<p data-fa="این دو ابزار اولین قدم از مجموعه‌ای هستن که دوست دارم به‌مرور توی سایتم گسترششون بدم. ایده‌ام اینه که بخش ابزارها کم‌کم تبدیل بشه به مجموعه‌ای از ابزارهای کاربردی برای ایده‌پردازی، تجربه کردن و باز کردن مسیرهای تازه در فرایند طراحی." data-en="These two tools are the first step in a collection I’d like to expand on my website. My goal is for the tools section to grow into a set of practical resources for ideation, experimentation, and discovering new directions in design.">این دو ابزار اولین قدم از مجموعه‌ای هستن که دوست دارم به‌مرور توی سایتم گسترششون بدم. ایده‌ام اینه که بخش ابزارها کم‌کم تبدیل بشه به مجموعه‌ای از ابزارهای کاربردی برای ایده‌پردازی، تجربه کردن و باز کردن مسیرهای تازه در فرایند طراحی.</p>
+
+<p data-fa="هنوز کلی ایده برای ابزارهای جدید دارم، ولی دوست دارم این مسیر فقط بر اساس ایده‌های خودم پیش نره. اگر تو هم پیشنهادی برای ساخت یک ابزار جدید داری، یا فکر می‌کنی یکی از ابزارهای فعلی به امکانات بیشتری نیاز داره، خوشحال می‌شم نظرت رو بدونم. می‌تونی از طریق تلگرام بهم پیام بدی:" data-en="I still have plenty of ideas for new tools, but I don’t want this journey to be shaped only by my own ideas. If you have a suggestion for a new tool, or think an existing tool needs another feature, I’d love to hear from you. You can message me on Telegram:">هنوز کلی ایده برای ابزارهای جدید دارم، ولی دوست دارم این مسیر فقط بر اساس ایده‌های خودم پیش نره. اگر تو هم پیشنهادی برای ساخت یک ابزار جدید داری، یا فکر می‌کنی یکی از ابزارهای فعلی به امکانات بیشتری نیاز داره، خوشحال می‌شم نظرت رو بدونم. می‌تونی از طریق تلگرام بهم پیام بدی:</p>
+
+<p><a href="https://t.me/Mohammadmahdinaeijipv"><strong data-fa="محمدمهدی نائیجی در تلگرام" data-en="Mohammad Mahdi Naeiji on Telegram">محمدمهدی نائیجی در تلگرام</strong></a></p>
+<p data-fa="شاید پیشنهاد تو تبدیل به ابزار بعدی سایت بشه. اگر این ابزارها رو امتحان کردی، پیشنهاد می‌کنم فقط به دیدن نتیجه‌ی تصادفی اکتفا نکنی. یک مداد یا قلم دیجیتال بردار و سعی کن واقعاً چیزی باهاش بسازی. قرار نیست هوش مصنوعی یا یک الگوریتم تصادفی خلاقیت رو بهت بده؛ فقط گاهی یک تلنگر کوچیک لازمه تا خودت دوباره شروع کنی." data-en="Maybe your suggestion will become the next tool on the site. If you try these tools, don’t stop at looking at the random result. Pick up a pencil or digital pen and actually make something. AI or a random algorithm cannot give you creativity; sometimes all you need is a small nudge to start creating again.">شاید پیشنهاد تو تبدیل به ابزار بعدی سایت بشه. اگر این ابزارها رو امتحان کردی، پیشنهاد می‌کنم فقط به دیدن نتیجه‌ی تصادفی اکتفا نکنی. یک مداد یا قلم دیجیتال بردار و سعی کن واقعاً چیزی باهاش بسازی. قرار نیست هوش مصنوعی یا یک الگوریتم تصادفی خلاقیت رو بهت بده؛ فقط گاهی یک تلنگر کوچیک لازمه تا خودت دوباره شروع کنی.</p>
+</article>
+    <div class="article-end"
+      data-fa="یادداشتی شخصی درباره سرعت زندگی، انتظارات دنیای کار و فرصتی که برای خودِ زندگی باقی می‌ماند."
+      data-en="A personal reflection on the pace of life, the expectations of the working world, and the time we have left to simply live.">
+      یادداشتی شخصی درباره سرعت زندگی، انتظارات دنیای کار و فرصتی که برای خودِ زندگی باقی می‌ماند.
+    </div>
+  </div>
+</main>
+
+<section class="contact-section" id="contact">
+  <div class="contact-box">
+    <div>
+      <div class="section-kicker" data-fa="بیایید در ارتباط باشیم" data-en="LET'S CONNECT">بیایید در ارتباط باشیم</div>
+      <h2 data-fa="بیایید چیزی خلق کنیم." data-en="Let’s create something.">بیایید چیزی خلق کنیم.</h2>
+      <p data-fa="برای همکاری، پروژه یا گفت‌وگو درباره طراحی با من در ارتباط باشید." data-en="For collaborations, projects or a design conversation, get in touch.">برای همکاری، پروژه یا گفت‌وگو درباره طراحی با من در ارتباط باشید.</p>
+    </div>
+    <div class="socials">
+      <a href="https://www.behance.net/mohammadmahdi_naeiji" target="_blank" rel="noopener" aria-label="Behance"><img src="/images/behance.svg" alt=""></a>
+      <a href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/images/linkedin.svg" alt=""></a>
+      <a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/instagram.svg" alt=""></a>
+    </div>
+  </div>
+</section>
+<footer><div class="footer-socials"><a href="https://www.behance.net/mohammadmahdi_naeiji" target="_blank" rel="noopener"><img src="/images/behance.svg" alt="Behance"></a><a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener"><img src="/images/instagram.svg" alt="Instagram"></a><a href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener"><img src="/images/linkedin.svg" alt="LinkedIn"></a></div><span data-fa="© 1404 محمدمهدی نائیجی. کلیه حقوق محفوظ است." data-en="© 2025 Mohammadmahdi Naeiji. All rights reserved.">© 1404 محمدمهدی نائیجی. کلیه حقوق محفوظ است.</span></footer>
+<div class="contact-menu" id="contactMenu"><a href="https://www.behance.net/mohammadmahdi_naeiji" target="_blank" rel="noopener" aria-label="Behance"><img src="/images/behance.svg" alt=""></a><a href="https://www.linkedin.com/in/mohammad-mahdi-naeiji/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/images/linkedin.svg" alt=""></a><a href="https://www.instagram.com/mohammadmahdi_naeiji/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/instagram.svg" alt=""></a></div>
+<button class="contact-fab" id="contactFab" aria-label="باز کردن راه‌های ارتباطی"><img src="/images/contact.svg" alt=""></button>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const body=document.body, progress=document.getElementById('progress'), themeToggle=document.getElementById('themeToggle'), themeIcon=themeToggle?.querySelector('img'), menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks'), contactFab=document.getElementById('contactFab'), contactMenu=document.getElementById('contactMenu'), langToggle=document.getElementById('langToggle');
+const savedTheme=localStorage.getItem('portfolio-theme'); if(savedTheme==='light') body.classList.add('light');
+function updateThemeIcon(){if(themeIcon) themeIcon.src=body.classList.contains('light')?'/images/moon.svg':'/images/sun.svg'} updateThemeIcon();
+themeToggle?.addEventListener('click',()=>{body.classList.toggle('light');localStorage.setItem('portfolio-theme',body.classList.contains('light')?'light':'dark');updateThemeIcon()});
+menuBtn?.addEventListener('click',()=>{const open=navLinks.classList.toggle('mobile-open');menuBtn.setAttribute('aria-expanded',String(open)); if(open){navLinks.style.display='flex';navLinks.style.position='absolute';navLinks.style.top='72px';navLinks.style.right='0';navLinks.style.left='0';navLinks.style.padding='10px';navLinks.style.flexDirection='column';navLinks.style.background='var(--surface)';navLinks.style.border='1px solid var(--line)';navLinks.style.borderRadius='18px'}else navLinks.removeAttribute('style')});
+navLinks?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=900){navLinks.classList.remove('mobile-open');navLinks.removeAttribute('style');menuBtn?.setAttribute('aria-expanded','false')}}));
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')'} addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+contactFab?.addEventListener('click',()=>contactMenu?.classList.toggle('open'));document.addEventListener('click',e=>{if(!contactFab?.contains(e.target)&&!contactMenu?.contains(e.target))contactMenu?.classList.remove('open')});
+const buttons=langToggle?.querySelectorAll('button')||[], targets=document.querySelectorAll('[data-fa][data-en]');
+function setCookie(lang){const d=new Date();d.setTime(d.getTime()+365*864e5);document.cookie=`lang=${lang};expires=${d.toUTCString()};path=/portfolio;SameSite=Lax`}
+function getCookie(){return document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith('lang='))?.slice(5)||null}
+function applyLanguage(lang){const safe=lang==='en'?'en':'fa';buttons.forEach(b=>b.classList.toggle('active',b.dataset.lang===safe));targets.forEach(el=>{if(el.dataset[safe]!==undefined)el.innerHTML=el.dataset[safe]; if(el.dataset.hrefEn){el.href=safe==='en'?el.dataset.hrefEn:(el.dataset.hrefFa||el.getAttribute('href')||'#')}}); document.documentElement.lang=safe;document.documentElement.dir=safe==='fa'?'rtl':'ltr';document.body.classList.toggle('lang-en',safe==='en');setCookie(safe)}
+buttons.forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));applyLanguage(getCookie()||'fa');
+})();
+</script>
+<script id="portfolio-language-persistence">(()=>{const K='portfolio-language',ck=()=>document.cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith('lang='))?.slice(5),save=l=>{try{localStorage.setItem(K,l)}catch(e){}document.cookie='lang='+l+'; Max-Age=31536000; Path=/; SameSite=Lax'},apply=v=>{const l=v==='en'?'en':'fa';document.querySelectorAll('[data-fa][data-en]').forEach(e=>{if(e.dataset[l]!==undefined)e.innerHTML=e.dataset[l]});document.querySelectorAll('[data-aria-fa][data-aria-en]').forEach(e=>e.setAttribute('aria-label',e.dataset['aria'+(l==='en'?'En':'Fa')]));document.querySelectorAll('[data-alt-fa][data-alt-en]').forEach(e=>e.alt=e.dataset['alt'+(l==='en'?'En':'Fa')]);const t=document.querySelector('title');if(t){const x=t.dataset[l]??t.dataset['title'+(l==='en'?'En':'Fa')];if(x)t.textContent=x}const m=document.querySelector('meta[name="description"]');if(m){const x=m.dataset['meta'+(l==='en'?'En':'Fa')];if(x)m.content=x}document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.classList.toggle('lang-en',l==='en');document.querySelectorAll('button[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l))};let l='fa';try{l=localStorage.getItem(K)||ck()||'fa'}catch(e){l=ck()||'fa'}apply(l);document.addEventListener('click',e=>{const b=e.target.closest?.('button[data-lang]');if(b){save(b.dataset.lang);apply(b.dataset.lang)}},true);window.setPortfolioLanguagePersistent=l=>{save(l);apply(l)}})();</script>
+</body>
+</html>
