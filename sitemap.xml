@@ -11,6 +11,10 @@
   </url>
 
   <url>
+    <loc>https://mohammadmahdinaeiji.ir/store/</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://mohammadmahdinaeiji.ir/tools/</loc>
     <priority>0.75</priority>
   </url>
