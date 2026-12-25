@@ -944,7 +944,7 @@
         .store-price-row strong{grid-column:2;grid-row:1}
         @media(max-width:600px){.store-currency-toggle button{font-size:11px;min-height:36px}.store-product-action{min-height:32px}}
 
-        .store-global-currency{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);white-space:nowrap}
+        .store-global-currency{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);white-space:nowrap}
         .store-global-currency button{border:0;border-radius:8px;padding:8px 11px;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
         .store-global-currency button.active{background:var(--accent);color:#fff}
         .store-price-group[hidden]{display:none!important}
@@ -956,7 +956,7 @@
         .store-card-cta{margin-top:14px}
         .store-card-cta a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:800;transition:filter .2s,transform .2s}
         .store-card-cta a:hover{filter:brightness(1.08);transform:translateY(-1px)}
-        @media(max-width:900px){.store-global-currency{order:3}.store-global-currency button{padding:7px 8px;font-size:10px}}
+        @media(max-width:900px){.store-global-currency button{padding:7px 8px;font-size:10px}}
 </style>
 
     <link rel="canonical" href="https://mohammadmahdinaeiji.ir/store/">
@@ -977,10 +977,6 @@
 
             <nav class="nav-links" id="navLinks" aria-label="Main navigation">
                 <a href="https://mohammadmahdinaeiji.ir/" data-section="top" data-fa="خانه" data-en="Home">خانه</a>
-                <div class="store-global-currency" role="group" aria-label="Currency">
-                    <button type="button" class="active" data-store-currency="toman" aria-pressed="true" data-fa="خرید تومانی" data-en="Toman">خرید تومانی</button>
-                    <button type="button" data-store-currency="usd" aria-pressed="false" data-fa="خرید دلاری" data-en="USD">خرید دلاری</button>
-                </div>
                 <a href="https://mohammadmahdinaeiji.ir/#work" data-section="work" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a>
                 <a href="https://mohammadmahdinaeiji.ir/aboutme" data-section="about" data-fa="درباره من" data-en="About me">درباره من</a>
                 <a href="https://mohammadmahdinaeiji.ir/tools/" data-section="tools" data-fa="ابزارها" data-en="Tools">ابزارها</a>
@@ -1030,6 +1026,10 @@
                        data-en="My artworks on Khoone are available in USD for buyers outside Iran and in toman for buyers inside Iran.">
                         آثار من در Khoone هم به‌صورت دلاری برای خریداران خارج از ایران و هم به‌صورت تومانی برای خریداران داخل ایران قابل خرید هستند.
                     </p>
+                    <div class="store-global-currency" role="group" aria-label="Currency">
+                        <button type="button" class="active" data-store-currency="toman" aria-pressed="true" data-fa="خرید تومانی" data-en="Toman">خرید تومانی</button>
+                        <button type="button" data-store-currency="usd" aria-pressed="false" data-fa="خرید دلاری" data-en="USD">خرید دلاری</button>
+                    </div>
                 </div>
             </div>
 
