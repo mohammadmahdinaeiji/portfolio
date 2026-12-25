@@ -932,6 +932,17 @@
         .store-price-row a:hover{color:var(--accent)}
         .store-price-row strong{white-space:nowrap;font-size:12px;font-weight:800;direction:ltr}
         @media(max-width:600px){.store-card--priced .store-card-title{font-size:14px}.store-price-group{padding:9px}.store-price-row{font-size:10px;gap:5px}.store-price-row strong{font-size:10px}.store-price-heading{font-size:11px}}
+
+        .store-currency-toggle{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 10px;padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+        .store-currency-toggle button{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+        .store-currency-toggle button.active{background:var(--accent);color:#fff}
+        .store-price-group[hidden]{display:none!important}
+        .store-price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:8px}
+        .store-price-row .store-product-name{min-width:0}
+        .store-product-action{grid-column:1/-1;justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:9px;background:var(--accent);color:#fff!important;text-decoration:none;font-size:11px;font-weight:800;transition:filter .2s,transform .2s}
+        .store-product-action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+        .store-price-row strong{grid-column:2;grid-row:1}
+        @media(max-width:600px){.store-currency-toggle button{font-size:11px;min-height:36px}.store-product-action{min-height:32px}}
 </style>
 
     <link rel="canonical" href="https://mohammadmahdinaeiji.ir/store/">
@@ -1010,31 +1021,39 @@
                     <div class="store-artwork-frame portrait"><img class="store-artwork" src="/store/images/khoone-artwork-1.webp" alt="The Daughter of Yalda" loading="lazy" decoding="async"></div>
                     <h3 class="store-card-title" data-fa="دختر انار" data-en="The Daughter of Yalda">دختر انار</h3>
                     <div class="store-prices">
-                        <section class="store-price-group" aria-label="Prices in Iran">
+                        <div class="store-currency-toggle" role="group" aria-label="Choose currency">
+                            <button type="button" class="active" data-currency-toggle="toman" aria-pressed="true" data-fa="خرید تومانی" data-en="Buy in toman">خرید تومانی</button>
+                            <button type="button" data-currency-toggle="usd" aria-pressed="false" data-fa="خرید دلاری" data-en="Buy in USD">خرید دلاری</button>
+                        </div>
+                        <section class="store-price-group" data-currency-panel="toman" aria-label="Prices in Iran">
                             <h4 class="store-price-heading" data-fa="خرید داخل ایران · تومان" data-en="Inside Iran · Toman">خرید داخل ایران · تومان</h4>
-                            <div class="store-price-row"><a href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>۳۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>۱٬۵۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>۵۰۰٬۰۰۰ تومان</strong></div>
+                            <div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>۳۰۰٬۰۰۰ تومان</strong><a class="store-product-action" href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>۱٬۵۰۰٬۰۰۰ تومان</strong><a class="store-product-action" href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>۵۰۰٬۰۰۰ تومان</strong><a class="store-product-action" href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div>
                         </section>
-                        <section class="store-price-group" aria-label="Prices outside Iran">
+                        <section class="store-price-group" data-currency-panel="usd" aria-label="Prices outside Iran">
                             <h4 class="store-price-heading" data-fa="خرید خارج از ایران · دلار" data-en="Outside Iran · USD">خرید خارج از ایران · دلار</h4>
-                            <div class="store-price-row"><a href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>$6.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>$30.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>$10.00</strong></div>
+                            <div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>$6.00</strong><a class="store-product-action" href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>$30.00</strong><a class="store-product-action" href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>$10.00</strong><a class="store-product-action" href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div>
                         </section>
                     </div>
-                </article>
+                    </article>
 
                 <article class="store-card store-card--priced">
                     <div class="store-artwork-frame portrait"><img class="store-artwork" src="/store/images/khoone-artwork-2.webp" alt="Where Her Hair Becomes the Night" loading="lazy" decoding="async"></div>
                     <h3 class="store-card-title" data-fa="بلندتر از یلدا" data-en="Where Her Hair Becomes the Night">بلندتر از یلدا</h3>
                     <div class="store-prices">
-                        <section class="store-price-group" aria-label="Prices in Iran">
+                        <div class="store-currency-toggle" role="group" aria-label="Choose currency">
+                            <button type="button" class="active" data-currency-toggle="toman" aria-pressed="true" data-fa="خرید تومانی" data-en="Buy in toman">خرید تومانی</button>
+                            <button type="button" data-currency-toggle="usd" aria-pressed="false" data-fa="خرید دلاری" data-en="Buy in USD">خرید دلاری</button>
+                        </div>
+                        <section class="store-price-group" data-currency-panel="toman" aria-label="Prices in Iran">
                             <h4 class="store-price-heading" data-fa="خرید داخل ایران · تومان" data-en="Inside Iran · Toman">خرید داخل ایران · تومان</h4>
-                            <div class="store-price-row"><a href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>۳۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>۱٬۵۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>۵۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="تابلو قاب‌شده" data-en="Framed Art">تابلو قاب‌شده</a><strong>۵٬۰۰۰٬۰۰۰ تومان</strong></div>
+                            <div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>۳۰۰٬۰۰۰ تومان</strong><a class="store-product-action" href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>۱٬۵۰۰٬۰۰۰ تومان</strong><a class="store-product-action" href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>۵۰۰٬۰۰۰ تومان</strong><a class="store-product-action" href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="تابلو قاب‌شده" data-en="Framed Art">تابلو قاب‌شده</a><strong>۵٬۰۰۰٬۰۰۰ تومان</strong><a class="store-product-action" href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div>
                         </section>
-                        <section class="store-price-group" aria-label="Prices outside Iran">
+                        <section class="store-price-group" data-currency-panel="usd" aria-label="Prices outside Iran">
                             <h4 class="store-price-heading" data-fa="خرید خارج از ایران · دلار" data-en="Outside Iran · USD">خرید خارج از ایران · دلار</h4>
-                            <div class="store-price-row"><a href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>$6.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>$30.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>$10.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="تابلو قاب‌شده" data-en="Framed Art">تابلو قاب‌شده</a><strong>$100.00</strong></div>
+                            <div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>$6.00</strong><a class="store-product-action" href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>$30.00</strong><a class="store-product-action" href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>$10.00</strong><a class="store-product-action" href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div><div class="store-price-row"><a class="store-product-name" href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="تابلو قاب‌شده" data-en="Framed Art">تابلو قاب‌شده</a><strong>$100.00</strong><a class="store-product-action" href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="خرید محصول" data-en="Buy product">خرید محصول</a></div>
                         </section>
                     </div>
-                </article>
+                    </article>
             </div>
 
         </section>
@@ -1081,5 +1100,25 @@
 })();
 </script>
 <script id="portfolio-language-persistence">(()=>{const K='portfolio-language',ck=()=>document.cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith('lang='))?.slice(5),save=l=>{try{localStorage.setItem(K,l)}catch(e){}document.cookie='lang='+l+'; Max-Age=31536000; Path=/; SameSite=Lax'},apply=v=>{const l=v==='en'?'en':'fa';document.querySelectorAll('[data-fa][data-en]').forEach(e=>{if(e.dataset[l]!==undefined)e.innerHTML=e.dataset[l]});document.querySelectorAll('[data-aria-fa][data-aria-en]').forEach(e=>e.setAttribute('aria-label',e.dataset['aria'+(l==='en'?'En':'Fa')]));document.querySelectorAll('[data-alt-fa][data-alt-en]').forEach(e=>e.alt=e.dataset['alt'+(l==='en'?'En':'Fa')]);const t=document.querySelector('title');if(t){const x=t.dataset[l]??t.dataset['title'+(l==='en'?'En':'Fa')];if(x)t.textContent=x}const m=document.querySelector('meta[name="description"]');if(m){const x=m.dataset['meta'+(l==='en'?'En':'Fa')];if(x)m.content=x}document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.classList.toggle('lang-en',l==='en');document.querySelectorAll('button[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l))};let l='fa';try{l=localStorage.getItem(K)||ck()||'fa'}catch(e){l=ck()||'fa'}apply(l);document.addEventListener('click',e=>{const b=e.target.closest?.('button[data-lang]');if(b){save(b.dataset.lang);apply(b.dataset.lang)}},true);window.setPortfolioLanguagePersistent=l=>{save(l);apply(l)}})();</script>
+
+<script id="store-currency-selector">
+(()=> {
+ document.querySelectorAll('.store-card--priced').forEach(card=>{
+   const buttons=card.querySelectorAll('[data-currency-toggle]');
+   const panels=card.querySelectorAll('[data-currency-panel]');
+   const setCurrency=value=>{
+     buttons.forEach(button=>{
+       const active=button.dataset.currencyToggle===value;
+       button.classList.toggle('active',active);
+       button.setAttribute('aria-pressed',String(active));
+     });
+     panels.forEach(panel=>{panel.hidden=panel.dataset.currencyPanel!==value;});
+   };
+   buttons.forEach(button=>button.addEventListener('click',()=>setCurrency(button.dataset.currencyToggle)));
+   setCurrency('toman');
+ });
+})();
+</script>
+
 </body>
 </html>
