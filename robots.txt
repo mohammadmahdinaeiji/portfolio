@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /nfc/
 
 Sitemap: https://mohammadmahdinaeiji.ir/sitemap.xml
