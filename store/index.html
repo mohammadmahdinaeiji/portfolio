@@ -919,6 +919,19 @@
 /* Mobile hero artwork sits between the introduction line and the name. */
 .hero-visual-mobile{display:none}
 @media(max-width:600px){.hero-visual-mobile{display:flex;position:relative;justify-content:center;align-items:center;width:100%;margin:0 auto 22px;z-index:2}.hero-visual-mobile .hero-art{width:min(170px,43vw);aspect-ratio:1;border-radius:22px}.hero-visual-desktop{display:none!important}.hero-visual{display:none!important}.hero-copy{padding-top:0!important}}
+
+        .store-card--priced{display:flex;flex-direction:column;gap:0}
+        .store-card--priced .store-artwork-frame{flex:none}
+        .store-card--priced .store-card-title{margin:14px 3px 10px;font-size:16px;font-weight:800;line-height:1.6}
+        .store-prices{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+        .store-price-group{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+        .store-price-heading{margin:0 0 7px;font-size:12px;font-weight:800;color:var(--text)}
+        .store-price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.5}
+        .store-price-row:first-of-type{border-top:0}
+        .store-price-row a{color:var(--muted);text-decoration:none}
+        .store-price-row a:hover{color:var(--accent)}
+        .store-price-row strong{white-space:nowrap;font-size:12px;font-weight:800;direction:ltr}
+        @media(max-width:600px){.store-card--priced .store-card-title{font-size:14px}.store-price-group{padding:9px}.store-price-row{font-size:10px;gap:5px}.store-price-row strong{font-size:10px}.store-price-heading{font-size:11px}}
 </style>
 
     <link rel="canonical" href="https://mohammadmahdinaeiji.ir/store/">
@@ -986,46 +999,44 @@
                 <div class="store-intro-copy">
                     <p data-fa="آثار من در Khoone هم به‌صورت دلاری برای خریداران خارج از ایران و هم به‌صورت تومانی برای خریداران داخل ایران قابل خرید هستند."
                        data-en="My artworks on Khoone are available in USD for buyers outside Iran and in toman for buyers inside Iran.">
-                        در فروشگاه Khoone می‌توانید مجموعه‌ای از آثار من را ببینید و نسخه موردعلاقه‌تان را تهیه کنید.
+                        آثار من در Khoone هم به‌صورت دلاری برای خریداران خارج از ایران و هم به‌صورت تومانی برای خریداران داخل ایران قابل خرید هستند.
                     </p>
                 </div>
             </div>
 
             <div class="store-grid">
-                <article class="store-card store-card--portrait">
-                     <div class="store-artwork-frame portrait">
-                         <img class="store-artwork"
-                              src="/store/images/khoone-artwork-1.webp"
-                              alt="The Pomegranate Girl — دختر انار"
-                              loading="lazy"
-                              decoding="async">
-                         <div class="store-overlay">
-                             <h3 class="store-card-title" data-fa="دختر انار" data-en="The Pomegranate Girl">دختر انار</h3>
-                             <a class="store-buy" href="https://khoone.org/portfolio/mohammadmahdinaeiji" target="_blank" rel="noopener">Buy product</a>
-                         </div>
-                     </div>
-                 </article>
 
-                <article class="store-card">
-                    <div class="store-artwork-frame landscape">
-                        <img class="store-artwork"
-                             src="/store/images/khoone-artwork-2.webp"
-                             alt="Longer Than Yalda — بلندتر از یلدا"
-                             loading="lazy"
-                             decoding="async">
+                <article class="store-card store-card--priced">
+                    <div class="store-artwork-frame portrait"><img class="store-artwork" src="/store/images/khoone-artwork-1.webp" alt="The Daughter of Yalda" loading="lazy" decoding="async"></div>
+                    <h3 class="store-card-title" data-fa="دختر انار" data-en="The Daughter of Yalda">دختر انار</h3>
+                    <div class="store-prices">
+                        <section class="store-price-group" aria-label="Prices in Iran">
+                            <h4 class="store-price-heading" data-fa="خرید داخل ایران · تومان" data-en="Inside Iran · Toman">خرید داخل ایران · تومان</h4>
+                            <div class="store-price-row"><a href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>۳۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>۱٬۵۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>۵۰۰٬۰۰۰ تومان</strong></div>
+                        </section>
+                        <section class="store-price-group" aria-label="Prices outside Iran">
+                            <h4 class="store-price-heading" data-fa="خرید خارج از ایران · دلار" data-en="Outside Iran · USD">خرید خارج از ایران · دلار</h4>
+                            <div class="store-price-row"><a href="https://khoone.org/product/7163/the-daughter-of-yalda-postcard-1941" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>$6.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7164/the-daughter-of-yalda-photographic-print-1941" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>$30.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7162/the-daughter-of-yalda-greeting-card-1941" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>$10.00</strong></div>
+                        </section>
                     </div>
-                    <h3 class="store-card-title" data-fa="بلندتر از یلدا" data-en="Longer Than Yalda">بلندتر از یلدا</h3>
-                    <a class="store-buy" href="https://khoone.org/portfolio/mohammadmahdinaeiji" target="_blank" rel="noopener">Buy product</a>
                 </article>
 
-                <article class="store-card store-coming-soon">
-                    <div class="store-loading-frame" role="status" aria-live="polite">
-                        <span class="store-spinner" aria-hidden="true"></span>
-                        <p data-fa="آثار بیشتری به‌زودی اضافه خواهد شد"
-                           data-en="More artworks will be added soon.">آثار بیشتری به‌زودی اضافه خواهد شد</p>
+                <article class="store-card store-card--priced">
+                    <div class="store-artwork-frame portrait"><img class="store-artwork" src="/store/images/khoone-artwork-2.webp" alt="Where Her Hair Becomes the Night" loading="lazy" decoding="async"></div>
+                    <h3 class="store-card-title" data-fa="بلندتر از یلدا" data-en="Where Her Hair Becomes the Night">بلندتر از یلدا</h3>
+                    <div class="store-prices">
+                        <section class="store-price-group" aria-label="Prices in Iran">
+                            <h4 class="store-price-heading" data-fa="خرید داخل ایران · تومان" data-en="Inside Iran · Toman">خرید داخل ایران · تومان</h4>
+                            <div class="store-price-row"><a href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>۳۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>۱٬۵۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>۵۰۰٬۰۰۰ تومان</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="تابلو قاب‌شده" data-en="Framed Art">تابلو قاب‌شده</a><strong>۵٬۰۰۰٬۰۰۰ تومان</strong></div>
+                        </section>
+                        <section class="store-price-group" aria-label="Prices outside Iran">
+                            <h4 class="store-price-heading" data-fa="خرید خارج از ایران · دلار" data-en="Outside Iran · USD">خرید خارج از ایران · دلار</h4>
+                            <div class="store-price-row"><a href="https://khoone.org/product/7168/where-her-hair-becomes-the-night-postcard-1942" target="_blank" rel="noopener" data-fa="کارت‌پستال" data-en="Postcard">کارت‌پستال</a><strong>$6.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7167/where-her-hair-becomes-the-night-photographic-print-1942" target="_blank" rel="noopener" data-fa="چاپ عکس" data-en="Photographic Print">چاپ عکس</a><strong>$30.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7166/where-her-hair-becomes-the-night-greeting-card-1942" target="_blank" rel="noopener" data-fa="کارت تبریک" data-en="Greeting Card">کارت تبریک</a><strong>$10.00</strong></div><div class="store-price-row"><a href="https://khoone.org/product/7165/where-her-hair-becomes-the-night-framed-art-1942" target="_blank" rel="noopener" data-fa="تابلو قاب‌شده" data-en="Framed Art">تابلو قاب‌شده</a><strong>$100.00</strong></div>
+                        </section>
                     </div>
                 </article>
             </div>
+
         </section>
 </main>
 <footer>
