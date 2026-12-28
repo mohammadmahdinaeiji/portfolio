@@ -934,6 +934,48 @@
             background:#F7F8F7 !important;
         }
         body.light .tools-cover-index{color:rgba(20,28,24,.48)}
+
+        /* Iran connectivity notice — homepage only */
+        .network-notice{
+            position:fixed;top:104px;left:50%;transform:translateX(-50%);
+            z-index:4500;width:min(560px,calc(100% - 28px));
+            display:flex;align-items:center;gap:14px;padding:16px 16px 16px 14px;
+            color:var(--text);background:var(--surface);
+            border:1px solid var(--line);border-radius:18px;
+            box-shadow:0 18px 55px rgba(0,0,0,.24);
+            opacity:1;visibility:visible;
+            transition:opacity .25s ease,transform .25s ease,visibility .25s;
+        }
+        .network-notice.is-closing{
+            opacity:0;visibility:hidden;transform:translate(-50%,-8px);pointer-events:none;
+        }
+        .network-notice-mark{
+            width:38px;height:38px;flex:none;display:grid;place-items:center;
+            border-radius:12px;background:rgba(16,185,129,.12);color:var(--accent);
+            font-size:19px;font-weight:800;
+        }
+        .network-notice-copy{min-width:0;flex:1}
+        .network-notice-copy p{margin:0;font-size:13px;line-height:1.9;color:var(--text)}
+        .network-notice-copy small{display:block;margin-top:3px;color:var(--muted);font:11px/1.6 system-ui,sans-serif}
+        .network-notice-close{
+            flex:none;min-width:82px;min-height:38px;padding:0 12px;
+            border:1px solid var(--line);border-radius:11px;
+            background:var(--surface-2);color:var(--text);
+            font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+            transition:background .2s,border-color .2s;
+        }
+        .network-notice-close:hover{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.1)}
+        @media(max-width:600px){
+            .network-notice{top:98px;gap:10px;padding:12px;border-radius:15px}
+            .network-notice-mark{width:34px;height:34px;border-radius:10px}
+            .network-notice-copy p{font-size:12px;line-height:1.75}
+            .network-notice-copy small{font-size:10px}
+            .network-notice-close{min-width:72px;min-height:36px;padding:0 9px;font-size:11px}
+        }
+        @media(prefers-reduced-motion:reduce){
+            .network-notice,.network-notice-close{transition:none}
+        }
+
 </style>
 
     <link rel="canonical" href="https://mohammadmahdinaeiji.ir/">
@@ -946,6 +988,18 @@
 
 
     <div class="progress" id="progress"></div>
+
+    <div class="network-notice" id="networkNotice" role="status" aria-live="polite">
+        <div class="network-notice-mark" aria-hidden="true">!</div>
+        <div class="network-notice-copy">
+            <p data-fa="با توجه به محدودیت‌های اعمال‌شده بر اینترنت و اختلال در دسترسی به سرورهای کلادفلر از داخل ایران، برای تجربه‌ی بهتر پیشنهاد می‌کنیم از VPN استفاده کنید."
+               data-en="Due to internet restrictions and connectivity issues with Cloudflare servers from Iran, we recommend using a VPN for a better experience.">با توجه به محدودیت‌های اعمال‌شده بر اینترنت و اختلال در دسترسی به سرورهای کلادفلر از داخل ایران، برای تجربه‌ی بهتر پیشنهاد می‌کنیم از VPN استفاده کنید.</p>
+            <small data-fa="این پیام پس از چند ثانیه به‌صورت خودکار بسته می‌شود."
+                   data-en="This notice will close automatically in a few seconds.">این پیام پس از چند ثانیه به‌صورت خودکار بسته می‌شود.</small>
+        </div>
+        <button class="network-notice-close" id="networkNoticeClose" type="button"
+                data-fa="بستن (۵)" data-en="Close (5)" aria-label="بستن اعلان">بستن (۵)</button>
+    </div>
 
     <header class="site-nav" id="siteNav">
         <div class="nav-inner">
@@ -2399,6 +2453,50 @@
 
 
 
+
+<script id="network-notice-countdown">
+(()=> {
+    const notice = document.getElementById("networkNotice");
+    const closeButton = document.getElementById("networkNoticeClose");
+    if (!notice || !closeButton) return;
+
+    let remaining = 5;
+    let timer = null;
+    const labels = {
+        fa: value => `بستن (${value.toLocaleString("fa-IR")})`,
+        en: value => `Close (${value})`
+    };
+
+    function updateLabel() {
+        const lang = document.documentElement.lang === "en" ? "en" : "fa";
+        closeButton.textContent = labels[lang](remaining);
+    }
+
+    function closeNotice() {
+        if (timer !== null) window.clearInterval(timer);
+        notice.classList.add("is-closing");
+        window.setTimeout(() => notice.remove(), 280);
+    }
+
+    closeButton.addEventListener("click", closeNotice);
+    updateLabel();
+
+    timer = window.setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+            closeNotice();
+            return;
+        }
+        updateLabel();
+    }, 1000);
+
+    document.addEventListener("click", event => {
+        if (event.target.closest?.("button[data-lang]")) {
+            window.setTimeout(updateLabel, 0);
+        }
+    });
+})();
+</script>
 
 <script id="portfolio-language-persistence">(()=>{const K='portfolio-language',ck=()=>document.cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith('lang='))?.slice(5),save=l=>{try{localStorage.setItem(K,l)}catch(e){}document.cookie='lang='+l+'; Max-Age=31536000; Path=/; SameSite=Lax'},apply=v=>{const l=v==='en'?'en':'fa';document.querySelectorAll('[data-fa][data-en]').forEach(e=>{if(e.dataset[l]!==undefined)e.innerHTML=e.dataset[l]});document.querySelectorAll('[data-aria-fa][data-aria-en]').forEach(e=>e.setAttribute('aria-label',e.dataset['aria'+(l==='en'?'En':'Fa')]));document.querySelectorAll('[data-alt-fa][data-alt-en]').forEach(e=>e.alt=e.dataset['alt'+(l==='en'?'En':'Fa')]);const t=document.querySelector('title');if(t){const x=t.dataset[l]??t.dataset['title'+(l==='en'?'En':'Fa')];if(x)t.textContent=x}const m=document.querySelector('meta[name="description"]');if(m){const x=m.dataset['meta'+(l==='en'?'En':'Fa')];if(x)m.content=x}document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.classList.toggle('lang-en',l==='en');document.querySelectorAll('button[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l))};let l='fa';try{l=localStorage.getItem(K)||ck()||'fa'}catch(e){l=ck()||'fa'}apply(l);document.addEventListener('click',e=>{const b=e.target.closest?.('button[data-lang]');if(b){save(b.dataset.lang);apply(b.dataset.lang)}},true);window.setPortfolioLanguagePersistent=l=>{save(l);apply(l)}})();</script>
 </body>
