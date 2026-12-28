@@ -2139,11 +2139,15 @@
 
         function updateAutoplay() {
             stopAutoplay();
-            if (!isInView || isFocused || document.hidden || reducedMotion.matches || originalCount <= visibleCount) return;
+            if (document.body.classList.contains("home-gate-pending") || !isInView || isFocused || document.hidden || reducedMotion.matches || originalCount <= visibleCount) return;
             autoplayTimer = window.setInterval(next, AUTOPLAY_INTERVAL);
         }
 
         function revealCards() {
+            if (document.body.classList.contains("home-gate-pending")) {
+                document.addEventListener("portfolio-home-revealed", revealCards, { once: true });
+                return;
+            }
             if (section.classList.contains("blog-has-revealed")) return;
             section.classList.add("blog-is-revealing");
             originalCards.forEach((card, index) => {
@@ -2399,11 +2403,15 @@
 
         function updateAutoplay() {
             stopAutoplay();
-            if (!isInView || isFocused || document.hidden || reducedMotion.matches) return;
+            if (document.body.classList.contains("home-gate-pending") || !isInView || isFocused || document.hidden || reducedMotion.matches) return;
             autoplayTimer = window.setInterval(next, AUTOPLAY_INTERVAL);
         }
 
         function revealCards() {
+            if (document.body.classList.contains("home-gate-pending")) {
+                document.addEventListener("portfolio-home-revealed", revealCards, { once: true });
+                return;
+            }
             if (section.classList.contains("tools-has-revealed")) return;
             section.classList.add("tools-is-revealing");
             originalCards.forEach((card, index) => {
@@ -2520,7 +2528,10 @@
 
     function revealHomepage() {
         body.classList.remove("home-gate-pending");
-        requestAnimationFrame(() => body.classList.add("home-content-revealing"));
+        requestAnimationFrame(() => {
+            body.classList.add("home-content-revealing");
+            document.dispatchEvent(new Event("portfolio-home-revealed"));
+        });
     }
 
     function closeNotice() {
