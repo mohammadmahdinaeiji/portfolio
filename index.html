@@ -935,19 +935,19 @@
         }
         body.light .tools-cover-index{color:rgba(20,28,24,.48)}
 
-        /* Iran connectivity notice — homepage only */
+        /* Homepage notice and staged first-load reveal */
         .network-notice{
-            position:fixed;top:104px;left:50%;transform:translateX(-50%);
+            position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
             z-index:4500;width:min(560px,calc(100% - 28px));
-            display:flex;align-items:center;gap:14px;padding:16px 16px 16px 14px;
+            display:flex;align-items:center;gap:14px;padding:18px;
             color:var(--text);background:var(--surface);
             border:1px solid var(--line);border-radius:18px;
             box-shadow:0 18px 55px rgba(0,0,0,.24);
             opacity:1;visibility:visible;
-            transition:opacity .25s ease,transform .25s ease,visibility .25s;
+            transition:opacity .28s ease,transform .28s ease,visibility .28s;
         }
         .network-notice.is-closing{
-            opacity:0;visibility:hidden;transform:translate(-50%,-8px);pointer-events:none;
+            opacity:0;visibility:hidden;transform:translate(-50%,calc(-50% - 10px));pointer-events:none;
         }
         .network-notice-mark{
             width:38px;height:38px;flex:none;display:grid;place-items:center;
@@ -956,7 +956,6 @@
         }
         .network-notice-copy{min-width:0;flex:1}
         .network-notice-copy p{margin:0;font-size:13px;line-height:1.9;color:var(--text)}
-        .network-notice-copy small{display:block;margin-top:3px;color:var(--muted);font:11px/1.6 system-ui,sans-serif}
         .network-notice-close{
             flex:none;min-width:82px;min-height:38px;padding:0 12px;
             border:1px solid var(--line);border-radius:11px;
@@ -965,17 +964,44 @@
             transition:background .2s,border-color .2s;
         }
         .network-notice-close:hover{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.1)}
+        body.home-gate-pending>.site-nav,
+        body.home-gate-pending>main,
+        body.home-gate-pending>footer{
+            opacity:0!important;visibility:hidden!important;
+        }
+        body.home-content-revealing>.site-nav{
+            animation:homeStageReveal .62s cubic-bezier(.2,.75,.25,1) both;
+            animation-delay:0ms;
+        }
+        body.home-content-revealing>main>section{
+            animation:homeStageReveal .68s cubic-bezier(.2,.75,.25,1) both;
+        }
+        body.home-content-revealing>main>.hero{animation-delay:90ms}
+        body.home-content-revealing>main>.work{animation-delay:240ms}
+        body.home-content-revealing>main>.store-section{animation-delay:390ms}
+        body.home-content-revealing>main>.blog-section{animation-delay:540ms}
+        body.home-content-revealing>main>.tools-section{animation-delay:690ms}
+        body.home-content-revealing>main>.contact-section{animation-delay:840ms}
+        body.home-content-revealing>footer{
+            animation:homeStageReveal .62s cubic-bezier(.2,.75,.25,1) both;
+            animation-delay:990ms;
+        }
+        @keyframes homeStageReveal{
+            from{opacity:0;transform:translateY(18px)}
+            to{opacity:1;transform:translateY(0)}
+        }
         @media(max-width:600px){
-            .network-notice{top:98px;gap:10px;padding:12px;border-radius:15px}
+            .network-notice{gap:10px;padding:13px;border-radius:15px}
             .network-notice-mark{width:34px;height:34px;border-radius:10px}
-            .network-notice-copy p{font-size:12px;line-height:1.75}
-            .network-notice-copy small{font-size:10px}
+            .network-notice-copy p{font-size:12px;line-height:1.8}
             .network-notice-close{min-width:72px;min-height:36px;padding:0 9px;font-size:11px}
         }
         @media(prefers-reduced-motion:reduce){
             .network-notice,.network-notice-close{transition:none}
+            body.home-content-revealing>.site-nav,
+            body.home-content-revealing>main>section,
+            body.home-content-revealing>footer{animation:none!important}
         }
-
 </style>
 
     <link rel="canonical" href="https://mohammadmahdinaeiji.ir/">
@@ -984,7 +1010,7 @@
   <link rel="stylesheet" href="/styles/home-mobile-hero.css">
 </head>
 
-<body>
+<body class="home-gate-pending">
 
 
     <div class="progress" id="progress"></div>
@@ -994,11 +1020,9 @@
         <div class="network-notice-copy">
             <p data-fa="با توجه به محدودیت‌های اعمال‌شده بر اینترنت و اختلال در دسترسی به سرورهای کلادفلر از داخل ایران، برای تجربه‌ی بهتر پیشنهاد می‌کنیم از VPN استفاده کنید."
                data-en="Due to internet restrictions and connectivity issues with Cloudflare servers from Iran, we recommend using a VPN for a better experience.">با توجه به محدودیت‌های اعمال‌شده بر اینترنت و اختلال در دسترسی به سرورهای کلادفلر از داخل ایران، برای تجربه‌ی بهتر پیشنهاد می‌کنیم از VPN استفاده کنید.</p>
-            <small data-fa="این پیام پس از چند ثانیه به‌صورت خودکار بسته می‌شود."
-                   data-en="This notice will close automatically in a few seconds.">این پیام پس از چند ثانیه به‌صورت خودکار بسته می‌شود.</small>
-        </div>
+            </div>
         <button class="network-notice-close" id="networkNoticeClose" type="button"
-                data-fa="بستن (۵)" data-en="Close (5)" aria-label="بستن اعلان">بستن (۵)</button>
+                data-fa="بستن (۳)" data-en="Close (3)" aria-label="بستن اعلان">بستن (۵)</button>
     </div>
 
     <header class="site-nav" id="siteNav">
@@ -2458,26 +2482,67 @@
 (()=> {
     const notice = document.getElementById("networkNotice");
     const closeButton = document.getElementById("networkNoticeClose");
-    if (!notice || !closeButton) return;
+    const body = document.body;
+    if (!notice || !closeButton) {
+        body.classList.remove("home-gate-pending");
+        return;
+    }
 
-    let remaining = 5;
-    let timer = null;
-    const labels = {
-        fa: value => `بستن (${value.toLocaleString("fa-IR")})`,
-        en: value => `Close (${value})`
+    const STORAGE_KEY = "portfolio-network-notice-day";
+    const today = (() => {
+        const now = new Date();
+        return [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+    })();
+    const readSeenDay = () => {
+        try {
+            const stored = window.localStorage.getItem(STORAGE_KEY);
+            if (stored) return stored;
+        } catch (_) {}
+        const match = document.cookie.match(/(?:^|;\\s*)portfolio-network-notice-day=([^;]+)/);
+        return match ? decodeURIComponent(match[1]) : "";
     };
+    const rememberToday = () => {
+        try { window.localStorage.setItem(STORAGE_KEY, today); } catch (_) {}
+        document.cookie = "portfolio-network-notice-day=" + encodeURIComponent(today) + "; Max-Age=172800; Path=/; SameSite=Lax";
+    };
+    const labels = {
+        fa: value => "بستن (" + value.toLocaleString("fa-IR") + ")",
+        en: value => "Close (" + value + ")"
+    };
+    let remaining = 3;
+    let timer = null;
+    let isClosed = false;
 
     function updateLabel() {
         const lang = document.documentElement.lang === "en" ? "en" : "fa";
         closeButton.textContent = labels[lang](remaining);
     }
 
-    function closeNotice() {
-        if (timer !== null) window.clearInterval(timer);
-        notice.classList.add("is-closing");
-        window.setTimeout(() => notice.remove(), 280);
+    function revealHomepage() {
+        body.classList.remove("home-gate-pending");
+        requestAnimationFrame(() => body.classList.add("home-content-revealing"));
     }
 
+    function closeNotice() {
+        if (isClosed) return;
+        isClosed = true;
+        if (timer !== null) window.clearInterval(timer);
+        rememberToday();
+        notice.classList.add("is-closing");
+        window.setTimeout(() => {
+            notice.remove();
+            revealHomepage();
+        }, 290);
+    }
+
+    if (readSeenDay() === today) {
+        notice.remove();
+        revealHomepage();
+        return;
+    }
+
+    // Record the impression immediately so refreshes and repeat visits do not show it again today.
+    rememberToday();
     closeButton.addEventListener("click", closeNotice);
     updateLabel();
 
