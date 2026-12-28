@@ -2498,7 +2498,7 @@
             const stored = window.localStorage.getItem(STORAGE_KEY);
             if (stored) return stored;
         } catch (_) {}
-        const match = document.cookie.match(/(?:^|;\\s*)portfolio-network-notice-day=([^;]+)/);
+        const match = document.cookie.match(/(?:^|;\s*)portfolio-network-notice-day=([^;]+)/);
         return match ? decodeURIComponent(match[1]) : "";
     };
     const rememberToday = () => {
