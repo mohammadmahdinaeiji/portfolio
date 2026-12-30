@@ -317,6 +317,12 @@
         .store-intro-copy p{
             margin:0;color:var(--muted);font-size:14px;line-height:2;
         }
+        .store-more-link{
+            display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+            color:var(--accent-2);font-size:13px;font-weight:700;text-decoration:none;
+            transition:opacity .2s ease;
+        }
+        .store-more-link:hover{opacity:.75;text-decoration:underline;text-underline-offset:4px}
         .store-grid{
             display:grid;
             grid-template-columns:repeat(4,minmax(0,1fr));
@@ -1275,10 +1281,16 @@
                      loading="lazy"
                      decoding="async">
                 <div class="store-intro-copy">
-                    <p data-fa="در فروشگاه Khoone می‌توانید مجموعه‌ای از آثار من را ببینید و نسخه موردعلاقه‌تان را تهیه کنید."
-                       data-en="Explore a selection of my work on Khoone and purchase the pieces you love.">
-                        در فروشگاه Khoone می‌توانید مجموعه‌ای از آثار من را ببینید و نسخه موردعلاقه‌تان را تهیه کنید.
+                    <p data-fa="خونه پلتفرمی برای معرفی و خرید آثار هنری هنرمندان مستقل است. در خونه می‌توانید مجموعه‌ای از آثار هنری من را ببینید و نسخه موردعلاقه‌تان را تهیه کنید؛ برای آشنایی بیشتر با خونه پلتفرم، به صفحه اینستاگرام آن سر بزنید."
+                       data-en="Khoone is a platform for discovering and purchasing artworks by independent artists. Explore my artworks on Khoone and find a piece you love. Visit its Instagram page to learn more about the platform.">
+                        خونه پلتفرمی برای معرفی و خرید آثار هنری هنرمندان مستقل است. در خونه می‌توانید مجموعه‌ای از آثار هنری من را ببینید و نسخه موردعلاقه‌تان را تهیه کنید؛ برای آشنایی بیشتر با خونه پلتفرم، به صفحه اینستاگرام آن سر بزنید.
                     </p>
+                    <a class="store-more-link"
+                       href="https://www.instagram.com/khooneplatform/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-fa="اطلاعات بیشتر در اینستاگرام خونه ↗"
+                       data-en="Learn more on Khoone's Instagram ↗">اطلاعات بیشتر در اینستاگرام خونه ↗</a>
                 </div>
             </div>
 
