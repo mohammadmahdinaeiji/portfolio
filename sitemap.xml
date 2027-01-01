@@ -71,6 +71,15 @@
 
   
   <url>
+    <loc>https://mohammadmahdinaeiji.ir/projects/hexo/</loc>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://mohammadmahdinaeiji.ir/projects/picoland/</loc>
+    <priority>0.65</priority>
+  </url>
+
+  <url>
     <loc>https://mohammadmahdinaeiji.ir/tools/random-character-roulette/</loc>
     <priority>0.55</priority>
   </url>
